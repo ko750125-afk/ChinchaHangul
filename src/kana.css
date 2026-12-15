@@ -1,0 +1,56 @@
+.reading-options,.kana-toggle{display:flex;align-items:center;gap:12px}
+.kana-toggle{min-height:36px;gap:7px;flex:none;padding:0 10px 0 12px;border:1px solid var(--line);color:var(--muted);background:#fffefa;border-radius:24px;font-size:13px;font-weight:700}
+.kana-toggle span{background:#8b968e;border-radius:12px;width:29px;height:17px;padding:3px;transition:background-color .16s}
+.kana-toggle span:after{content:"";display:block;background:white;border-radius:50%;height:11px;width:11px;transition:transform .16s}
+.kana-toggle[aria-checked=true]{border-color:#b4cdc0;color:var(--accent)}
+.kana-toggle[aria-checked=true] span{background:var(--accent)}
+.kana-toggle[aria-checked=true] span:after{transform:translateX(12px)}
+.kana{display:block;color:#22634e;font-weight:650;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.speech+.kana{margin-top:-1px}
+.balloon .kana+small,.said-line .kana+small{display:block;margin-top:7px}
+.chapter .kana{font-size:13px;margin-top:2px}
+.chapter a>div{min-width:0}
+.dialogue .reading-options{justify-content:center;margin:0 0 7px}
+.dialogue .reading-options .scene-label{margin:0}
+@media(max-width:620px){
+  .reading-options{gap:8px}
+  .kana-toggle{font-size:12px;gap:6px;padding-inline:9px;min-height:34px}
+  .kana{font-size:14px;line-height:1.45}
+  .scene-library .section-title{flex-wrap:wrap}
+  .scene-library .section-title small{font-size:12px}
+  .balloon .kana+small,.said-line .kana+small{margin-top:5px}
+}
+@media(max-width:485px){
+  .scene-library .section-title h1{font-size:20px;gap:6px}
+  .scene-library .section-title h1 svg{width:21px}
+  .scene-library .section-title small{font-size:11px}
+}
+@media(max-width:410px){
+  .scene-library .section-title{position:relative;padding-bottom:19px}
+  .scene-library .section-title small{position:absolute;bottom:0;left:27px}
+  .scene-library .section-title+.chapter h2{margin-top:12px}
+}
+@media(max-width:360px){
+  .reading-options{gap:6px}
+  .kana{font-size:13px}
+  .dialogue .reading-options .scene-label{padding-inline:8px}
+  .scene-library .section-title h1{font-size:18px}
+}
+@media(max-height:780px) and (max-width:620px){
+  .top:has(+ main .speaking-room) .bar{height:54px}
+  main.wrap:has(.speaking-room){padding-top:8px}
+  .speaking-room .room-heading{margin-bottom:6px}
+  .speaking-room .stage{padding-block:12px}
+  .speaking-room .turn .balloon{padding-block:8px 9px}
+  .speaking-room .turn .kana+small{margin-top:3px}
+  .speaking-room .swap{margin-top:5px}
+  .speaking-room .room-actions{margin-block:8px}
+}
+@media(max-height:680px) and (max-width:620px){
+  .speaking-room .stage h1{font-size:18px}
+  .speaking-room .room-tabs button{padding-block:6px}
+  .speaking-room .speech b{font-size:17px}
+  .speaking-room .primary{min-height:42px}
+  .dialogue .reading-options{margin-bottom:2px}
+  .dialogue .balloon .kana+small{margin-top:2px}
+}
