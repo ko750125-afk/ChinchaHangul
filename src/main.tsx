@@ -61,7 +61,7 @@ export function School(){
   const tools = {voice, flagged, save}
   return <>
     <header className="top"><div className="wrap bar">
-      <a href="#home" className="brand"><img width="46" height="46" src="/art/hori.svg" alt=""/>{siteName}</a>
+      <a href="#home" className="brand"><img width="46" height="46" src="/art/hori-ga-192.png" alt=""/>{siteName}</a>
       <nav aria-label="メインメニュー">
         {navigation.map(({to,label,Icon}) =>
           <a key={to} href={'#'+to} aria-current={(lesson ? 'courses' : page.to)===to?'page':undefined}>

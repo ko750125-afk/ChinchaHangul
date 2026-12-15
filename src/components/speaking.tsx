@@ -97,7 +97,7 @@ export function Speaking({id,voice,spoken,finish}:Props){
     <article className="stage">
       <h1>{title}</h1>
       {done?<div className="said">
-        <img src="/art/hori.svg" alt="ホリ" width="74" height="74"/>
+        <img src="/art/hori-face.webp" alt="ホリ" width="74" height="74"/>
         <h2>おつかれさま！</h2>
         {turns.map((t,i)=>{
           const line=t.answers[choices[i]??0]
@@ -118,7 +118,7 @@ export function Speaking({id,voice,spoken,finish}:Props){
         </div>
         <div className="exchange" aria-live="polite">
           <div className="turn partner">
-            <img src="/art/hori.svg" width="58" height="58" alt="ホリ"/>
+            <img src="/art/hori-face.webp" width="58" height="58" alt="ホリ"/>
             <div className={'balloon'+(voice.active===current.ask.key?' talking':'')}>
               <div className="you">{scene.role}</div>
               {hidden?<button className="listen-ask" onClick={()=>voice.play([current.ask.key])}><Volume2 size={22}/>もう一度聞く</button>:

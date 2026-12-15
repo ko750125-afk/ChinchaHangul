@@ -203,7 +203,7 @@ export function Classroom({lesson,start,complete,...tools}:ClassProps){
        step===4?<Compose {...props} target={listen[0]}/>:
        step<last?<Dialogue no={lesson.no} voice={tools.voice} challenge={step===6} next={next} finishText={ready?'レッスンを終える':'会話を終える'}/>:
        <div className="complete">
-         <img src="/art/hori.svg" width="80" height="80" alt=""/>
+         <img src="/art/hori-face.webp" width="80" height="80" alt=""/>
          <h2>{ready?'よくできました！':'ミニ会話クリア！'}</h2>
          {lesson.items.map(item=><div className="recap" key={item.id}>
            <img src={picture(item)} width="58" height="58" alt=""/><b lang="ko">{item.answer}</b>

@@ -32,7 +32,7 @@ export function Dashboard({finished}:Progress){
       </div>
     </section>
     <div className="shortcuts">
-      <a className="conversation-link" href="#speak"><img src="/art/hori.svg" width="54" height="54" alt=""/><div><b>ひとこと会話</b><small>全12シーン</small></div><ChevronRight size={18}/></a>
+      <a className="conversation-link" href="#speak"><img src="/art/hori-face.webp" width="54" height="54" alt=""/><div><b>ひとこと会話</b><small>全12シーン</small></div><ChevronRight size={18}/></a>
       <a className="garden-link" href="#playground"><Picture motif="butterfly"/><div><b>ハングル広場</b><small>自由に組み立てる</small></div><ChevronRight size={18}/></a>
     </div>
     <section className="courses">

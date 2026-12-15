@@ -46,7 +46,7 @@
 .exchange{margin:24px auto 0;max-width:490px}
 .turn{align-items:flex-start;justify-content:flex-start;gap:13px}
 .turn+.turn{justify-content:flex-end;margin-top:22px}
-.turn>img{background:#fbf3dd;border-radius:50%;padding:6px}
+.turn>img{background:#fbf3dd;border-radius:50%;padding:3px}
 .learner>img{background:#e6f2ec}
 .balloon{min-width:64%;max-width:calc(100% - 75px);background:#f6f6f2;text-align:left;padding:15px 20px 18px;border-radius:5px 22px 22px 22px;border:1px solid #eeede6}
 .learner .balloon{background:color-mix(in srgb,var(--tint) 52%,#fff);border:1px solid var(--tint);border-radius:22px 5px 22px 22px}

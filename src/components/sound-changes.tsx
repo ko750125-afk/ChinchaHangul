@@ -54,7 +54,7 @@ export function ChangePractice({no,voice}:{no:number;voice:Voice}){
       <Kana text={item.kana}/>
       <small>{item.ja}</small>
     </div>
-    <div className="rule-detail"><img src="/art/hori.svg" width="40" height="40" alt=""/><p>{item.why}</p></div>
+    <div className="rule-detail"><img src="/art/hori-face.webp" width="40" height="40" alt=""/><p>{item.why}</p></div>
     <div className="examples-title"><span>例を聞く</span><KanaToggle/></div>
     <div className="example-chips">
       {group.examples.map((e,i)=><button key={e.key} aria-pressed={index===i} lang="ko"

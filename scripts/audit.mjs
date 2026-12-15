@@ -27,8 +27,28 @@ for(const [i,course] of courses.entries()){
   }
 }
 media('/art/class.webp')
-media('/art/hori.svg')
-for(const icon of JSON.parse(readFileSync('public/manifest.webmanifest','utf8')).icons) media(icon.src)
+media('/art/class-mobile.webp')
+media('/art/hori-face.webp')
+function checkIcon(path,size){
+  const png=readFileSync('public'+path)
+  assert.equal(png.toString('ascii',1,4),'PNG',path)
+  assert.equal(png.readUInt32BE(16),size,path)
+  assert.equal(png.readUInt32BE(20),size,path)
+}
+const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'))
+for(const icon of manifest.icons) checkIcon(icon.src,parseInt(icon.sizes,10))
+for(const size of [192,512]){
+  assert.ok(manifest.icons.some(icon=>icon.purpose==='any' && icon.sizes===size+'x'+size))
+}
+const masked=manifest.icons.find(icon=>icon.purpose==='maskable' && icon.sizes==='512x512')
+assert.ok(masked && manifest.icons.every(icon=>icon===masked || icon.src!==masked.src))
+const html=readFileSync('index.html','utf8')
+for(const size of [48,180,192]){
+  const rel=size===180?'apple-touch-icon':'icon'
+  const tag=html.match(new RegExp('<link rel="'+rel+'"[^>]*sizes="'+size+'x'+size+'"[^>]*>'))?.[0]
+  assert.ok(tag,rel+' '+size)
+  checkIcon(tag.match(/href="([^"]+)"/)[1],size)
+}
 assert.equal(words.length,12)
 assert.equal(Object.keys(clips).length,24)
 for(const file in clips) media('/voice/'+file+'.mp3')

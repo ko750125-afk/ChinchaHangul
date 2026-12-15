@@ -177,7 +177,7 @@ export function Playground({voice}:{voice:Voice}){
   }
   return <section className="playground" ref={root}>
     <div className="garden-title">
-      <h1><img src="/art/hori.svg" width="40" height="40" alt=""/>ハングル広場</h1>
+      <h1><img src="/art/hori-face.webp" width="40" height="40" alt=""/>ハングル広場</h1>
       <div>
         <button disabled={!history.length} title="ひとつ戻す" aria-label="ひとつ戻す" onClick={undo}><Undo2 size={19}/></button>
         <button title="選んだ文字を消す" aria-label="選んだ文字を消す" disabled={!selected}
@@ -221,7 +221,7 @@ export function Playground({voice}:{voice:Voice}){
             <span>文字を重ねて絵を片づけよう</span>
           </div>}
           {all && !pieces.length && !wins.length && <div className="tidy-done" aria-hidden="true">
-            <Star fill="#ffdc65" size={19}/><img src="/art/hori.svg" width="82" height="82" alt=""/><Star fill="#ffdc65" size={22}/>
+            <Star fill="#ffdc65" size={19}/><img src="/art/hori-face.webp" width="82" height="82" alt=""/><Star fill="#ffdc65" size={22}/>
           </div>}
           {pieces.map(tile)}
           {wins.map(w=>w.pieces.map(p=><span className="field-tile joined collected" key={w.id+'-'+p.id} style={position(p)} lang="ko">{p.text}</span>))}

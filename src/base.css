@@ -27,6 +27,7 @@ small{color:var(--muted);font-size:14px}
 }
 .bar{height:80px;justify-content:space-between;gap:20px}
 .brand{gap:10px;letter-spacing:-.035em;font-size:26px;color:#213c33;white-space:nowrap}
+.brand img{height:auto;border-radius:23%;box-shadow:0 2px 5px #17452c21,0 0 0 1px #15362a10}
 nav{height:100%;gap:36px;margin-right:4%}
 nav a{justify-content:center;position:relative;height:100%;padding:0 5px;font-size:15px;font-weight:700;gap:9px;color:#52645c;white-space:nowrap}
 nav [aria-current],nav a:hover,.accent,.all-link:hover,.translate:hover{color:var(--accent)}
@@ -123,7 +124,8 @@ main.wrap{padding:30px 0 58px}
 }
 @media(max-width:960px){
  .bar{height:72px}
- .brand{font-size:22px;gap:5px}
+ .scenery{mask-image:linear-gradient(to right,transparent 33%,black 45%)}
+ .brand{font-size:22px;gap:8px}
  .brand img{width:40px}
  nav{gap:12px}
  nav a{font-size:14px;gap:5px}
@@ -161,15 +163,15 @@ main.wrap{padding:30px 0 58px}
  .tag{font-size:11px;padding:4px 8px}
  .welcome{border-radius:22px}
  .welcome-in{padding:22px 4%}
- .scenery{background-position:81% center;mask-image:linear-gradient(to right,transparent 34%,black 49%)}
+ .scenery{background-position:calc(50% + 2vw) center;mask-image:linear-gradient(to right,transparent 34%,black 46%)}
  .start{padding:0 18px;min-height:46px;font-size:14px;gap:8px;border-radius:14px}
  .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
  .wrap{width:calc(100% - 32px)}
  .welcome-in{padding:21px 18px 26px;min-height:248px;justify-content:start}
- .scenery{background-position:calc(75% + 4.6vw) bottom;mask-image:none}
- .scenery:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 88% at 0% 30%,var(--hero) 90%,transparent 100%)}
+ .scenery{background-image:url(/art/class-mobile.webp);background-position:calc(71% + 5vw) bottom;mask-image:none}
+ .scenery:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 62% 100% at 0% 30%,var(--hero) 75%,transparent 100%)}
  .welcome h1{font-size:clamp(24px,5.9vw,32px);margin:11px 0}
  .today{padding:6px 10px;gap:5px;font-size:12px}
  .today svg{height:17px;width:17px}
@@ -209,8 +211,8 @@ main.wrap{padding:30px 0 58px}
 }
 @media(max-width:500px){
  .welcome-in{min-height:clamp(255px,66vw,285px);padding-top:18px}
- .scenery{inset:auto 0 0 0;height:min(49vw,219px);background-position:calc(78% + 9.5vw) bottom;mask-image:linear-gradient(transparent,black 14%)}
- .scenery:before{background:radial-gradient(ellipse 68% 90% at 0% 20%,var(--hero) 90%,transparent 100%)}
+ .scenery{inset:auto 0 0 0;height:min(49vw,219px);background-position:calc(78% + 9.5vw) bottom;mask-image:linear-gradient(transparent,black 18%)}
+ .scenery:before{background:radial-gradient(ellipse 64% 95% at 0% 12%,var(--hero) 75%,transparent 100%)}
  .welcome h1{font-size:clamp(23px,6.3vw,30px);margin:8px 0 10px}
  .start{margin-top:24px}
 }
@@ -218,7 +220,7 @@ main.wrap{padding:30px 0 58px}
  .wrap{width:calc(100% - 24px)}
  .welcome-in{min-height:248px;padding-left:13px}
  .bar{gap:8px}
- .brand{font-size:min(20px,5.7vw)}
+ .brand{font-size:min(20px,5.7vw);gap:6px}
  .brand img{width:36px}
  .speed-toggle{padding:0 9px;font-size:12px;gap:5px}
  .course h3{font-size:15px}

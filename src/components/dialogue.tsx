@@ -37,7 +37,7 @@ export function Dialogue({no,voice,challenge,next,finishText}:Props){
     <h2>{challenge?'ヒントなしで答えよう':'ミニ会話'}</h2>
     <div className="exchange">
       <div className="turn partner">
-        <img width="60" height="60" src="/art/hori.svg" alt="ホリ"/>
+        <img width="60" height="60" src="/art/hori-face.webp" alt="ホリ"/>
         <div className={'balloon'+(playing?' talking':'')}>
           {hidden?<button className="again-prompt" onClick={ask}>
             {playing?<AudioLines size={24}/>:<Volume2 size={23}/>}もう一度聞く
