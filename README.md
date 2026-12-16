@@ -25,7 +25,7 @@ npm run preview -- --host 127.0.0.1 --port 43517 --strictPort
 - 수업 화면은 `#lesson/N`에서 포인트 → `/words` 예문과 단어 → `/dialogue` 회화 → `/check` 확인 문제로 이어진다. 홈과 목차는 이 기기에 저장한 마지막 미완료 과와 단계를 안내한다. 답안, 펜으로 쓴 내용이나 강의 재생 시각을 장기 저장하지 않는다.
 - 소리 연습, 손글씨와 그림 연습은 포인트의 「補足練習」에 있다. 「本編に戻る」로 같은 과에 복귀한다. 연습에 들어갈 때 기존 강의는 일시정지하며, 페이지를 새로 고치지 않은 경우 돌아온 뒤 이어 들을 수 있다. 본 수업 완료는 확인 문제로 기록한다.
 - 60과 모두 포인트 첫 화면에서 일본어 해설과 모션그래픽을 시작할 수 있다. 「授業を聞く」를 누르면 재생하며, 17~20과는 「解説を聞く」로 시작한다. 본문 설명과 문형은 접힌 패널에서 다시 볼 수 있다. 발음 확대창이나 움직임 연습을 열면 강의가 멈추고 닫은 후 직접 이어서 듣는다.
-- 1과의 [대본](src/features/step01-hangul/intro-script.json)과 [장면별 시각](src/features/step01-hangul/intro-timing.json)은 31구간이다. 앞 36.04초의 구성을 유지했다. 일본어 해설은 Gemini Lumi, ‘가방’과 ‘가’를 비롯한 강의의 한국어 시범은 타입캐스트 진희다. [녹음 목록](scripts/lesson-voices.json)은 같은 발화의 재사용 경로와 파일 해시를 기록한다. 정규 60과의 단어·예문·문답, 단어장과 그림 연습, 회화 12개 장면의 질문·기본 답변·다른 답변에서도 진희 녹음을 재생한다. 글자 이름과 개별 음절을 조립하는 연습에는 기존 음성이 일부 남아 있다.
+- 1과의 [대본](src/features/step01-hangul/intro-script.json)과 [장면별 시각](src/features/step01-hangul/intro-timing.json)은 31구간이다. 앞 36.04초의 구성을 유지했다. 일본어 해설은 Gemini Lumi, ‘가방’과 ‘가’를 비롯한 강의의 한국어 시범은 타입캐스트 진희다. [녹음 목록](scripts/lesson-voices.json)은 같은 발화의 재사용 경로와 파일 해시를 기록한다. 정규 60과의 단어·예문·문답, 단어장과 그림 연습, 회화 12개 장면의 질문·기본 답변·다른 답변에서도 진희 녹음을 재생한다. 자음 이름, 글자 쓰기, 19×21개 초성·중성 조합과 받침 조립에도 진희 음원을 사용한다. 중복 발화는 여러 경로에서 같은 녹음을 공유한다. 단독 발음이 불분명한 일부 조합은 진희의 발화에서 초성과 모음·받침을 따로 잘라 연결했다.
 - [시범 강의 편집](scripts/build-guide.py)은 NumPy, pyopenjtalk-plus, FFmpeg로 임시 음성과 시각표만 `output/draft-guide/`에 만든다. 검토받은 1과는 따로 유지한다. 새 강의를 반영할 때 음원과 시각표를 한 쌍으로 바꾸고 MP3의 SHA-256을 시각표에 기재한다. [화면 동작 시각과 단락](src/features/step01-hangul/intro-guide.tsx), 검사에 기록한 도입부 종료 시각을 대조한다. 앱 실행과 빌드에는 합성 서비스나 Python이 필요 없다.
 - 17~20과의 [발음 변화](src/features/step02-pronunciation/change-motion.ts)는 선택할 수 있는 10개 예시마다 일본어 해설과 한국어 소리가 있다. [시각표](src/features/step02-pronunciation/narrations.json)는 자막, 이동 시작과 끝, 한국어 예시 시작 시각과 파일 해시를 보관한다. 「音だけ」로 한국어만 다시 듣는다.
 - 2~16과와 21~60과 중 별도 연출을 가진 22·35·44·51과를 제외한 51개 수업은 각 단계의 `lectures.json`과 `lecture-timing.json`에서 관리한다. [공통 강의](src/features/mini-lessons/lecture.tsx)는 일본어 설명 4장면 후 같은 과의 예문을 들려준다. `starts`는 장면 시작, `spoken`은 한국어 어절 시작과 마지막 발화 종료 시점이다. 단위는 MP3 시작부터의 밀리초다. 발화 구간은 소리 크기에서 찾고 어절 경계는 음절 수와 가까운 쉼을 이용해 추정했다.
@@ -118,6 +118,6 @@ npm run preview -- --host 127.0.0.1 --port 43517 --strictPort
 
 쓰기 자료는 `strokes`에 한 획씩 200×200 좌표로 추가한다. `practice`에 수업 번호로 글자 목록과 처음 보여 줄 글자, 장면, 질문, 대답, 강조할 표현을 등록한다. 음원은 글자의 유니코드 값과 수업 번호를 사용해 `letter-값.mp3`, `prompt-번호.mp3`, `reply-번호.mp3`로 연결한다.
 
-개발 중인 새 항목의 임시 음원은 Windows 한국어 음성 Microsoft Heami Desktop과 FFmpeg가 있는 환경에서 PowerShell 7로 `./scripts/speak-course.ps1 -Step 2` 또는 `./scripts/speak.ps1`을 실행해 만든다. 두 스크립트 모두 등록된 진희 녹음을 보호한다. 등록한 파일이 없어졌다면 Git에서 복원한다. 앱은 완성된 MP3를 사용하며 재생 시 음성 합성 API를 호출하지 않는다.
+개발 중인 새 항목의 임시 음원은 Windows 한국어 음성 Microsoft Heami Desktop과 FFmpeg가 있는 환경에서 PowerShell 7로 `./scripts/speak-course.ps1 -Step 2` 또는 `./scripts/speak.ps1`을 실행해 만든다. 두 스크립트 모두 등록된 진희 녹음을 보호한다. `npm test`는 글자와 조립 연습을 포함해 모든 한국어 발화의 원고와 키, SHA-256을 확인한다. `public/voice`에 남은 미등록 MP3도 오류로 처리한다. 등록한 파일이 없어졌다면 Git에서 복원한다. 앱은 완성된 MP3를 사용하며 재생 시 음성 합성 API를 호출하지 않는다.
 
 Vercel에서는 Vite 프로젝트로 연결한다. 빌드 명령은 `npm run build`이며 출력 폴더는 `dist`다. 배포에는 별도의 API 키나 환경 변수가 필요하지 않다.

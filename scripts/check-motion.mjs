@@ -38,12 +38,15 @@ for(const [line,{sha256,keys}] of Object.entries(recordings)){
     assert.equal(createHash('sha256').update(audio).digest('hex'),sha256,'Reviewed recording replaced: '+line)
   }
 }
-// Course vocabulary, examples, questions, responses and all dialogue variants
-// must have Jinhee audio. Standalone spelling drills can use other voices.
+// Include every way a student can hear a clip, even single-letter drills.
+// The offline pack also ships every MP3 in public/voice, including stale files.
 for(const [key,line] of Object.entries(phrases)){
-  if(/^(?:course\/|(?:scene|prompt|reply|word|example|rule|puzzle)-)/.test(key) || Object.hasOwn(recordings,line)){
-    assert.ok(approvedKeys.has(key),'Missing Jinhee recording: '+key+' '+line)
-  }
+  assert.ok(approvedKeys.has(key),'Missing Jinhee recording: '+key+' '+line)
+}
+for(const file of readdirSync('public/voice',{recursive:true})){
+  if(!file.endsWith('.mp3'))continue
+  const key=file.replaceAll('\\','/').slice(0,-4)
+  assert.ok(approvedKeys.has(key),'Unregistered Korean MP3 in the offline pack: '+file)
 }
 console.log(Object.keys(recordings).length,'reviewed Korean recordings checked at',approvedKeys.size,'locations')
 
