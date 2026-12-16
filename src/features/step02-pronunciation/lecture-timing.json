@@ -1,0 +1,120 @@
+[
+  {
+    "no": 11,
+    "starts": [
+      0,
+      5670,
+      12268,
+      17969,
+      24274
+    ],
+    "duration": 25848,
+    "sha256": "b2f6bef849be93ea5c6684e9ce5df7053c7bdc5971136901762b11b7cc709279",
+    "sourceHash": "b0819b79c22ec04aa9f3c2c91ea6f8b72159887789528bdaab95ef091a3935be",
+    "exampleHash": "9be9e1d115370f865191e6b6fa6df852a01b603097fe89ade25e61cd78119255",
+    "spoken": [
+      24414,
+      24609,
+      24809,
+      25399
+    ]
+  },
+  {
+    "no": 12,
+    "starts": [
+      0,
+      6810,
+      14375,
+      22050,
+      28205
+    ],
+    "duration": 30072,
+    "sha256": "031745136ec6bd39047d4da71cf299112b52342f234695895ce86c3185c7ce28",
+    "sourceHash": "4cf3ed93f6fd0a323beb0f5b1131504831f53c4a4ad358738f2d61870c83edb6",
+    "exampleHash": "24cd3acac3d3e600e56531aafe2e4a133fec9a7409ae3353fdb92a2fbdd7e192",
+    "spoken": [
+      28335,
+      28550,
+      28770,
+      29420
+    ]
+  },
+  {
+    "no": 13,
+    "starts": [
+      0,
+      5058,
+      11402,
+      16634,
+      22537
+    ],
+    "duration": 23904,
+    "sha256": "1fe5b8bb1e8d3f375a93fdb3eaf7988a4a321e7a7d02bbff401358bd43042617",
+    "sourceHash": "5a04b06a83617037cd9f8842b297650ad119678f47161f35bdaffda7beb6080b",
+    "exampleHash": "e49de9664009970725e37ea87bcbe0a7cdd43197d59611387a63ae1cec18e85b",
+    "spoken": [
+      22657,
+      22852,
+      23437
+    ]
+  },
+  {
+    "no": 14,
+    "starts": [
+      0,
+      5101,
+      11442,
+      18398,
+      24957
+    ],
+    "duration": 26568,
+    "sha256": "90eebbe7eb53ba6a0a92886868eaec9e7ad203839a2a809a0dd5b2ee21807b54",
+    "sourceHash": "a9df12aa99159a0491d4fd4a7666b68bc11844f59b70c62b63219543c440e96f",
+    "exampleHash": "245f623ec52769b3f6d0056e8f88a474d86d39896330030b0687b145bdd63dd6",
+    "spoken": [
+      25107,
+      25607,
+      26027
+    ]
+  },
+  {
+    "no": 15,
+    "starts": [
+      0,
+      8109,
+      14295,
+      20372,
+      26749
+    ],
+    "duration": 28464,
+    "sha256": "ac1474a16ff1bc2fe2d4704601677db239ba03b8817006095a7d6f1c3e5fdb10",
+    "sourceHash": "6aea1f7543e2013ed605a013b460759e6c49a664ac182fd166ca3e256e0eb871",
+    "exampleHash": "1480dbc49f7b6c51c60949e7e308483474b82115b23f53c6b574933213401e22",
+    "spoken": [
+      26874,
+      27204,
+      27369,
+      27534,
+      28029
+    ]
+  },
+  {
+    "no": 16,
+    "starts": [
+      0,
+      8748,
+      15155,
+      21401,
+      26256
+    ],
+    "duration": 27744,
+    "sha256": "509ec36b22ef497682122c800ca59269120e18911c0c1ec388d83378d44f0d3c",
+    "sourceHash": "c244ef263353aee64818a1422aa683dc85a80e96ae3b6e8e8c4dd12e9fd262e8",
+    "exampleHash": "cbbb47aea4e46628f3e0bfc96e04d49f575ea7e24c40d45b47a2d4dc1a4d5a5f",
+    "spoken": [
+      26571,
+      26936,
+      27306
+    ]
+  }
+]

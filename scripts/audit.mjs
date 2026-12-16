@@ -1,12 +1,15 @@
 import { strict as assert } from 'node:assert'
 import { statSync, readFileSync } from 'node:fs'
-import { courses, extra, unitTitle } from '../src/data/catalog.ts'
+import { courses, extra, unitHeading, unitTitle } from '../src/data/catalog.ts'
 import { clips, samples, words, picture } from '../src/data/samples.ts'
 import { practice, strokes, letters, newClips } from '../src/data/practice.ts'
-import { blocksFor, clipFor, deck, lessonPuzzles, puzzleClips, shuffledTiles } from '../src/data/puzzle.ts'
+import { blocksFor, clipFor, deck, lessonPuzzles, puzzleClips, shuffledTiles } from '../src/shared/hangul/puzzle.ts'
 
 function media(name){assert.ok(statSync('public'+name).size>0,name)}
 assert.equal(courses.length,6)
+assert.deepEqual(unitHeading(10),{title:'母音の組み合わせ②',detail:'ㅘ・ㅙ・ㅚ・ㅝ・ㅞ・ㅟ・ㅢ',lang:'ko'})
+assert.deepEqual(unitHeading(18),{title:'子音同化',detail:'鼻音化・流音化',lang:'ja'})
+assert.deepEqual(unitHeading(20),{title:'口蓋音化と ㅎ の脱落'})
 assert.equal(samples.length,courses.length)
 assert.deepEqual(extra.map(group=>group.topics.length),[20,20,10])
 for(const [i,course] of courses.entries()){
@@ -66,6 +69,11 @@ for(const sample of samples){
     covered.add(glyph)
   }
 }
+assert.equal(covered.size,19)
+for (const glyph of 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ') {
+  assert.ok(strokes[glyph]?.length && strokes[glyph].every(d=>/^M\d+ \d+/.test(d)),glyph)
+  covered.add(glyph)
+}
 assert.equal(covered.size,letters.length)
 assert.equal(Object.keys(newClips).length,letters.length+samples.length*2)
 for(const [name,ko] of Object.entries(newClips)){
@@ -102,4 +110,4 @@ for(const [index,card] of deck.entries()){
 for(const lesson of samples.slice(0,2)){
   assert.deepEqual(lessonPuzzles[lesson.no].map(c=>c.ko).sort(),lesson.items.map(i=>i.ko).sort())
 }
-console.log('60 + 50 topics, 6 lessons, 12 cards,',covered.size,'letters, 6 dialogues,',deck.length,'puzzles,',Object.keys(audio).length,'original lesson and quiz audio files OK')
+console.log('60 lesson titles, 50 planned extras, 6 picture workshops, 12 illustrated cards,',covered.size,'letters, 6 dialogues,',deck.length,'puzzles,',Object.keys(audio).length,'workshop and quiz audio files OK')

@@ -1,8 +1,8 @@
 import { strict as assert } from 'node:assert'
 import { statSync } from 'node:fs'
-import { scenes, sceneClips, chapters } from '../src/data/scenes.ts'
-import { arrange, emptyField } from '../src/data/field.ts'
-import { basics, consonants, compose, blocksFor, soundFor, deck, playgroundClips, puzzleClips } from '../src/data/puzzle.ts'
+import { scenes, sceneClips, chapters } from '../src/features/speaking/scenes.ts'
+import { arrange, emptyField } from '../src/features/playground/field.ts'
+import { basics, consonants, compose, blocksFor, soundFor, deck, playgroundClips, puzzleClips } from '../src/shared/hangul/puzzle.ts'
 import { clips } from '../src/data/samples.ts'
 import { practice } from '../src/data/practice.ts'
 

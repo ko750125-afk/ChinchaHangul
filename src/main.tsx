@@ -1,24 +1,23 @@
 import { createRoot } from 'react-dom/client'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Album, BookOpen, Bookmark, House, MessagesSquare, X } from 'lucide-react'
 import '@fontsource-variable/noto-sans-jp'
 import '@fontsource-variable/noto-sans-kr'
-import { CourseIndex, Dashboard, Vocabulary } from './components/pages'
-import { Speed } from './components/tools'
-import { Classroom } from './components/classroom'
-import { SoundLesson } from './components/phonics'
-import { labs } from './data/phonics'
-import { changes } from './data/changes'
-import { KanaGuide } from './components/kana'
-import { Speaking } from './components/speaking'
-import { Playground } from './components/playground'
-import { PuzzleBoard } from './components/puzzle'
-import { useVoice } from './hooks/use-voice'
-import { samples } from './data/samples'
-import { unitTitle } from './data/catalog'
+import { CourseIndex, Dashboard, LevelLessons } from './components/pages'
+import { Vocabulary } from './features/vocabulary/vocabulary'
+import { Study } from './shared/lesson-engine/study'
+import { lessons } from './data/course'
+import { useSavedIds } from './shared/progress/use-saved-ids'
+import { Speed } from './shared/ui/tools'
+import { KanaGuide } from './shared/ui/kana'
+import { Playground } from './features/playground/playground'
+import { PuzzleBoard } from './features/puzzle/puzzle'
+import { useVoice } from './shared/audio/use-voice'
+import { courses, unitHeading } from './data/catalog'
 import './base.css'
-import './lesson.css'
+import './shared/lesson-engine/lesson.css'
 
+const Speaking=lazy(()=>import('./features/speaking/speaking').then(({Speaking})=>({default:Speaking})))
 const siteName = 'チンチャハングル'
 const navigation = [
   {to:'home', label:'ホーム', Icon:House},
@@ -32,22 +31,20 @@ function currentPage() { return location.hash.slice(1) || 'home' }
 
 export function School(){
   const [route, visit] = useState(currentPage)
-  const [flagged, setFlagged] = useState<number[]>([])
-  const [finished, setFinished] = useState<number[]>([])
+  const [flagged, save] = useSavedIds('bookmarks')
+  const [finished, finish] = useSavedIds('lessons')
+  const [missed, mark] = useSavedIds('missed')
   const voice = useVoice()
   const {clear} = voice
-  const entry = /^lesson\/(\d+)(?:\/(write|talk|sound))?$/.exec(route)
+  const entry = /^lesson\/(\d+)(?:\/(write|talk|sound|practice|check|words|dialogue))?$/.exec(route)
   const no=Number(entry?.[1])
-  const sound=Boolean((labs[no]||changes[no]) && (entry?.[2]==='sound'||(!entry?.[2]&&no!==1)))
-  const lesson = samples.find(s => s.no === no)
+  const study = lessons.find(s=>s.no===no)
   const course = /^courses(?:\/([1-6]))?$/.exec(route)
-  const [spoken, setSpoken] = useState<number[]>([])
+  const level=Number(course?.[1]??0)
+  const [spoken, setSpoken] = useSavedIds('scenes')
   const scene = /^speak(?:\/(\d+))?$/.exec(route)
-  const page = navigation.find(n => n.to === (scene?'speak':course||sound?'courses':route)) ?? navigation[0]
+  const page = navigation.find(n => n.to === (scene?'speak':course||study?'courses':route)) ?? navigation[0]
 
-  function save(id:number, value:boolean) {
-    setFlagged(prev => value ? [...new Set([...prev,id])] : prev.filter(x => x !== id))
-  }
   useEffect(() => {
     function navigate(){ visit(currentPage()) }
     window.addEventListener('hashchange',navigate)
@@ -56,30 +53,31 @@ export function School(){
   useEffect(() => {
     window.scrollTo(0,0)
     clear()
-    document.title = (lesson||sound ? unitTitle(no) : route==='puzzle'?'ハングルパズル':route==='playground'?'ハングル広場':page.label) + '｜' + siteName
-  },[route, no, lesson, sound, page, clear])
+    document.title = (study ? unitHeading(no).title : level ? courses[level-1].name : route==='puzzle'?'ハングルパズル':route==='playground'?'ハングル広場':page.label) + '｜' + siteName
+  },[route, no, study, level, page, clear])
   const tools = {voice, flagged, save}
+  const brand=<><img width="46" height="46" src="/art/hori-ga-192.png" alt=""/>{siteName}</>
   return <>
     <header className="top"><div className="wrap bar">
-      <a href="#home" className="brand"><img width="46" height="46" src="/art/hori-ga-192.png" alt=""/>{siteName}</a>
+      {route==='home'?<span className="brand">{brand}</span>:<a href="#home" className="brand">{brand}</a>}
       <nav aria-label="メインメニュー">
         {navigation.map(({to,label,Icon}) =>
-          <a key={to} href={'#'+to} aria-current={(lesson ? 'courses' : page.to)===to?'page':undefined}>
+          <a key={to} href={'#'+to} aria-current={page.to===to?'page':undefined}>
             <Icon size={21} strokeWidth={2.2}/>{label}
           </a>)}
       </nav>
       <Speed voice={voice}/>
     </div></header>
-    <KanaGuide><main className="wrap" key={route}>
-      {sound ? <SoundLesson no={no} voice={voice}/>
-       : lesson ? <Classroom lesson={lesson} start={entry?.[2]} {...tools} complete={() =>
-          setFinished(ids => ids.includes(lesson.no) ? ids : [...ids,lesson.no])} />
-       : scene ? <Speaking id={Number(scene[1])} voice={voice} spoken={spoken}
-           finish={id=>setSpoken(ids=>ids.includes(id)?ids:[...ids,id])}/>
+    <KanaGuide><main className="wrap" key={study && ['write','talk','practice','sound'].includes(entry?.[2]??'')?'lesson/'+no:route}>
+      {study ? <Study lesson={study} {...tools} start={entry?.[2]} complete={()=>finish(no)} done={finished.includes(no)}
+          review={on=>mark(no,on)}/>
+       : scene ? <Suspense fallback={<p>読み込み中…</p>}><Speaking id={Number(scene[1])} voice={voice} spoken={spoken}
+           finish={setSpoken}/></Suspense>
        : route==='playground' ? <Playground voice={voice}/>
        : route==='puzzle' ? <PuzzleBoard voice={voice}/>
-       : page.to === 'courses' ? <CourseIndex finished={finished} initial={Number(course?.[1]??1)-1}/>
-       : page.to === 'words' || page.to === 'review' ? <Vocabulary {...tools} review={page.to==='review'}/>
+       : level ? <LevelLessons finished={finished} level={level} voice={voice}/>
+       : page.to === 'courses' ? <CourseIndex finished={finished}/>
+       : page.to === 'words' || page.to === 'review' ? <Vocabulary {...tools} missed={missed} review={page.to==='review'}/>
        : <Dashboard finished={finished}/>}
     </main></KanaGuide>
     {voice.failed && <button type="button" role="alert" className="notice" onClick={voice.clear}>音声を再生できませんでした。<X size={17}/></button>}

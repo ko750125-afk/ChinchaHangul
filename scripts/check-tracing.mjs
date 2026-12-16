@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert'
-import { followsGuide, penPath } from '../src/lib/tracing.ts'
+import { followsGuide, penPath } from '../src/shared/hangul/tracing.ts'
 
 // Equal-length guide samples, as returned by the writing pad.
 const line=(a,b)=>Array.from({length:12},(_,i)=>({

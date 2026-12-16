@@ -1,0 +1,17 @@
+.mini-board{display:block;width:100%;max-height:280px;margin:auto;font:700 16px 'Noto Sans JP Variable',sans-serif;letter-spacing:0;text-anchor:middle}
+.mini-board text{dominant-baseline:central}
+.mini-board [lang=ko]{font-weight:750}
+.mini-board + .guide-caption{min-height:5.25em;text-wrap:pretty}
+.mini-board + .guide-caption[lang=ko]{font-size:clamp(18px,3.6vw,23px);min-height:4.2em;text-wrap:balance}
+@media(max-width:600px){
+ .mini-board + .guide-caption{min-height:6.1em}
+ .mini-board + .guide-caption[lang=ko]{min-height:4.75em}
+}
+@media(max-width:370px){
+ .guide-meta b{font-size:12px}
+ .guide-meta span{font-size:10px}
+ .guide-controls{column-gap:2px}
+ .guide-controls button{min-width:29px}
+ .guide-controls .guide-start{min-width:87px;padding-inline:6px;gap:4px}
+ .guide-controls small{font-size:10px}
+}

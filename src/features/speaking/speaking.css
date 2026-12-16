@@ -1,0 +1,77 @@
+.chapter>div{display:grid;gap:18px;margin-top:18px;grid-template-columns:1fr 1fr}
+.chapter a{display:flex;gap:15px;align-items:center;background:white;padding:14px 22px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shade)}
+.chapter a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.chapter a>.lucide{margin-left:auto;color:var(--accent)}
+.chapter b{display:block;font:900 21px/1.4 var(--round)}
+.chapter small{display:block;margin-top:3px;font-size:13px}
+.more-scenes{color:var(--accent);display:flex;align-items:center;gap:6px;font-size:14px;margin:18px auto 0;justify-content:center}
+.chapter h2,.chapter a>span,.room-heading,.room-heading a,.room-tabs,.turn-dots,.listen-ask,.swap,.record-turn,.room-actions,.room-actions button{display:flex;align-items:center;justify-content:center}
+.chapter h2{font-size:19px;gap:10px;margin:24px 0 12px;justify-content:start}
+.chapter h2 span{color:var(--tone);font:750 14px Arial}
+.chapter>div{margin-top:0;grid-template-columns:repeat(3,1fr)}
+.chapter a{padding:19px;gap:13px}
+.chapter a>span{background:var(--tint);color:var(--tone);border-radius:16px;width:48px;height:48px;flex:none}
+.chapter b{font-size:17px}
+.chapter small{font-size:14px}
+.speaking-room{max-width:630px;margin:auto;text-align:center}
+.room-heading{justify-content:space-between;margin:0 2px 12px}
+.room-heading a{min-height:32px;font-size:14px;gap:4px;color:var(--accent)}
+.room-heading small{font:700 13px Arial;letter-spacing:.06em}
+.room-tabs{background:#f4f3ec;max-width:365px;padding:4px;border-radius:14px;margin:18px auto 0}
+.room-tabs button{font-weight:750;color:var(--muted);font-size:14px;flex:1;padding:8px 0;border-radius:11px}
+.room-tabs [aria-pressed=true]{color:white;background:var(--button);box-shadow:0 2px 4px #14322814}
+.turn-dots{margin:12px auto 0}
+.turn-dots button{font-size:13px;font-weight:800;position:relative;width:40px;height:36px;color:var(--muted);border-radius:20px}
+.turn-dots button[aria-current]{color:var(--button);background:var(--soft)}
+.speaking-room .exchange{margin-top:12px}
+.speaking-room .balloon{width:80%;overflow-wrap:anywhere}
+.speaking-room .turn+.turn{margin-top:16px}
+.speaking-room .speech b{font-size:21px}
+.listen-ask,.swap{gap:6px;color:var(--accent);font-weight:700;min-height:38px}
+.swap{color:var(--button);font-size:12px;border:1px solid #d9e4de;border-radius:20px;background:#fff;margin-top:10px;min-height:33px;padding:0 11px}
+.room-actions,.record-turn{gap:10px;flex-wrap:wrap}
+.room-actions{margin:18px auto}
+.room-actions button{min-height:41px;gap:6px;padding:0 15px;border-radius:24px;border:1px solid var(--line);color:var(--accent);font-size:14px;font-weight:700}
+.room-actions button:hover,.swap:hover,.turn-dots button:hover{background:var(--soft)}
+.room-actions .live{background:#fff1e6;color:#943c20}
+.speaking-room .primary{width:min(100%,395px);margin:auto}
+.said{max-width:395px;margin:auto}
+.said img{margin:22px auto 6px;animation:arrival .4s both}
+.said h2{font-size:20px;margin:0 0 8px}
+.said-line{text-align:left;border-bottom:1px solid var(--line);padding:10px 0}
+.said-line .speech b{font-size:18px}
+@media(max-width:1040px){
+ .chapter a{padding:15px 12px;gap:8px}
+ .chapter b{font-size:16px}
+ .chapter a>span{width:39px;height:39px;border-radius:13px}
+ .chapter>div{gap:10px}
+}
+@media(max-width:880px){
+ .chapter>div{grid-template-columns:1fr}
+ .chapter a{padding:12px;gap:15px;border-radius:17px}
+ .chapter h2{font-size:17px}
+}
+@media(max-width:620px){
+ .speaking-room h1{font-size:21px}
+ .room-heading{margin-bottom:7px}
+ .room-tabs{margin-top:12px}
+ .turn-dots{margin:7px auto 0}
+ .speaking-room .speech b{font-size:18px}
+ .speaking-room .turn+.turn{margin-top:10px}
+ .speaking-room .exchange{margin-top:7px}
+ .room-actions{margin:14px auto}
+ .room-actions,.record-turn{gap:6px}
+ .room-actions button{padding:0 9px;font-size:13px;gap:4px}
+ .speaking-room .primary{min-height:48px;font-size:15px}
+ .speaking-room .you{margin-bottom:1px}
+ .speaking-room .balloon small{font-size:13px}
+}
+@media(max-width:376px){
+ .room-actions button{font-size:12px;padding-inline:6px}
+}
+@media(max-height:740px){
+ .speaking-room .stage{padding-block:15px}
+ .room-actions{margin:10px auto}
+ .speaking-room .turn-dots button{height:31px}
+ .room-tabs{margin-top:7px}
+}

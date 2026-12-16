@@ -1,0 +1,5465 @@
+{
+  "오이 주세요.": {
+    "sha256": "655570bc4feb1eda4b1670ff30bf4612d7bc72c4b3def88508897667c2b2721f",
+    "keys": [
+      "course/1njbiy9"
+    ]
+  },
+  "우유 있어요?": {
+    "sha256": "8d9cc5a794fcaf111b239928df831bceed8196630a9e9b68d4576c7e879885f2",
+    "keys": [
+      "course/14xnqba"
+    ]
+  },
+  "다리가 아파요.": {
+    "sha256": "71da2dfd1166c6bea78bb4a6a6ddcf4c5f2fc01cada827a4e0a00e894894d07b",
+    "keys": [
+      "course/1cge70f"
+    ]
+  },
+  "자두 주세요.": {
+    "sha256": "0cb956f4413d2acf1950ff8b1d683c4a3bd966236b7f3fcf51df0808416c7f4b",
+    "keys": [
+      "course/72yebd"
+    ]
+  },
+  "저는 소라예요.": {
+    "sha256": "fc4eebbaccdea9875773037857d94c18b18a82fca230a6d8febd43fa0195c9a4",
+    "keys": [
+      "course/n0kmgj"
+    ]
+  },
+  "파는 빼 주세요.": {
+    "sha256": "8002572d95d02a9714b21c8418cc3929e61264c73d4dddd47a799727782e538d",
+    "keys": [
+      "course/s16x7h"
+    ]
+  },
+  "너무 짜요.": {
+    "sha256": "3ae1416bbd55c34a9a5eded0ff7d97b16b97eff412c5e7fb73b026c801caee11",
+    "keys": [
+      "course/o1hkbb"
+    ]
+  },
+  "예, 알겠습니다.": {
+    "sha256": "58d4d1a75ed0f621b81b48025399a21be9bf7f89417285564e5c489eb5b7b5b3",
+    "keys": [
+      "course/2udf3g"
+    ]
+  },
+  "의자 위에 있어요.": {
+    "sha256": "64e8165126c02e39830ee7e2b534b6b799811d9c6c8c264f54b2236c0a238cc2",
+    "keys": [
+      "course/cicmzb"
+    ]
+  },
+  "물 좀 주세요.": {
+    "sha256": "9be9e1d115370f865191e6b6fa6df852a01b603097fe89ade25e61cd78119255",
+    "keys": [
+      "course/1tncsfb"
+    ]
+  },
+  "밤 열 시예요.": {
+    "sha256": "24cd3acac3d3e600e56531aafe2e4a133fec9a7409ae3353fdb92a2fbdd7e192",
+    "keys": [
+      "course/guds5n"
+    ]
+  },
+  "밥 주세요.": {
+    "sha256": "e49de9664009970725e37ea87bcbe0a7cdd43197d59611387a63ae1cec18e85b",
+    "keys": [
+      "course/ihjo7u"
+    ]
+  },
+  "책을 읽어요.": {
+    "sha256": "245f623ec52769b3f6d0056e8f88a474d86d39896330030b0687b145bdd63dd6",
+    "keys": [
+      "course/1w45qhr"
+    ]
+  },
+  "커피 한 잔 주세요.": {
+    "sha256": "1480dbc49f7b6c51c60949e7e308483474b82115b23f53c6b574933213401e22",
+    "keys": [
+      "course/1migfyp"
+    ]
+  },
+  "딸이 자요.": {
+    "sha256": "cbbb47aea4e46628f3e0bfc96e04d49f575ea7e24c40d45b47a2d4dc1a4d5a5f",
+    "keys": [
+      "course/s3z6er"
+    ]
+  },
+  "안녕히 가세요.": {
+    "sha256": "a69cda5f6110073fc5c0748b15b831bc81f5ccaa2dc8631fc36a5e28e4053883",
+    "keys": [
+      "course/m4uzbc"
+    ]
+  },
+  "저는 빵을 먹어요.": {
+    "sha256": "789f21968186604b9b18e0f734da05bb7642e07631ec56d93a118fd6275ab236",
+    "keys": [
+      "course/o0c2qh"
+    ]
+  },
+  "저는 회사원입니다.": {
+    "sha256": "22fa6238ec8cfb9039f12aa86f36de8a0f3016267e7cf5d6e1343869b5a09dd2",
+    "keys": [
+      "course/yw2sve",
+      "example-6"
+    ]
+  },
+  "여기가 입구예요?": {
+    "sha256": "56fdf8997256767c1f6133992065055c3d10592839fe241456e1e851188e070e",
+    "keys": [
+      "course/rysnbd"
+    ]
+  },
+  "이건 커피가 아니에요.": {
+    "sha256": "c1665cba62a8d26ff53b2b66a1c20ed53b380763485966f8ca5043c54797da80",
+    "keys": [
+      "course/3jg9s3"
+    ]
+  },
+  "이건 녹차예요.": {
+    "sha256": "40d537dd8494f20bf10569fde92f2ec75706eedb5df93ad4defcd573c21293fc",
+    "keys": [
+      "course/1x6idac"
+    ]
+  },
+  "이걸 주세요.": {
+    "sha256": "b6899187a7d372eb23a6a48f4797bd6a37104bcd8a8db6ce53d29ecf6782ae2e",
+    "keys": [
+      "course/1w8r1u5"
+    ]
+  },
+  "어디에서 만나요?": {
+    "sha256": "d05b42cf75e19cdea54eee19d3667a2d016d6fb240afb86c5cd4af1071828636",
+    "keys": [
+      "course/1ijrunm"
+    ]
+  },
+  "가방에 지갑이 있어요.": {
+    "sha256": "878eafe0a7c120852c579a69349261412e8918ef24e45706aaa5521aae442ef7",
+    "keys": [
+      "course/15oylav"
+    ]
+  },
+  "주말에는 오빠랑 영화를 봐요.": {
+    "sha256": "df100526b32368ff403522ec3df68b9dc03410932d48c81230f80052eea8dbea",
+    "keys": [
+      "course/1qfnwgr"
+    ]
+  },
+  "아침을 먹어요.": {
+    "sha256": "e4a06ebc258b7fff5c8ce2a590b206a86d2ca8a0a0fe3f103286c47e115a5e42",
+    "keys": [
+      "course/1536mam"
+    ]
+  },
+  "내일 읽을 책을 골라요.": {
+    "sha256": "592f8dada68a9a7e4cb3ee0eb39cee7f5ed95c31bf9327e2f7583856591665c5",
+    "keys": [
+      "course/1cztjtz"
+    ]
+  },
+  "이 빵이 저 빵보다 더 싸요.": {
+    "sha256": "5bf70397d4471cd6b83cb58699b51e3d94a134c802b3084ad68b1c163e19d64c",
+    "keys": [
+      "course/1ml7rx5"
+    ]
+  },
+  "저는 서울에 삽니다.": {
+    "sha256": "3cc9ed7566126dc1390a42fe072cee9274a2ec2174106bda17faaf7d6f99271b",
+    "keys": [
+      "course/10r29uc"
+    ]
+  },
+  "김밥을 먹어요.": {
+    "sha256": "c25b7bb267902478273650a99fc033173f2d8d87ab27b6b1ffbae8c11bca8f0d",
+    "keys": [
+      "course/dc9pn9"
+    ]
+  },
+  "요즘 한국어를 배워요.": {
+    "sha256": "682ea422aa32f763d95471366853e7af8c2a541bac0ade80ad584e923d105740",
+    "keys": [
+      "course/1raa6ii"
+    ]
+  },
+  "저는 영화를 좋아해요.": {
+    "sha256": "4ee056dc9e91535dae3ace2d7dcaa0066823413696c3ac84832cbfa0bd7eddf5",
+    "keys": [
+      "course/q98x0h"
+    ]
+  },
+  "공항까지 지하철로 가요.": {
+    "sha256": "4ab8304e7ecab3e13e08a213edff9e6706edaa5a49ae4121c3121fd20569953a",
+    "keys": [
+      "course/1u7qhhr"
+    ]
+  },
+  "매운 음식은 못 먹어요.": {
+    "sha256": "288cab2b3edee69509bd56df18557fcbe7d94c82db0ac97f5ffb4e13ec26bf10",
+    "keys": [
+      "course/1cyckok"
+    ]
+  },
+  "어제는 날씨가 좋았어요.": {
+    "sha256": "6271323f1cba6e1f6d02e34b7a3fbcb6f4e69b3f0747da352d0d495545aafb41",
+    "keys": [
+      "course/1wwaopo"
+    ]
+  },
+  "이십삼 번 버스를 타요.": {
+    "sha256": "1244c18b7226c715433810a569a7d317f8dbf84d59561da8da7882acc9b6cd6a",
+    "keys": [
+      "course/7y3sqg"
+    ]
+  },
+  "가방이 세 개 있어요.": {
+    "sha256": "d18e53a63c5887d61eb3e5e3f398b047c143cbf8397de77c58697825ffdc538a",
+    "keys": [
+      "course/pjgea8"
+    ]
+  },
+  "빵 두 개하고 물 한 병 주세요.": {
+    "sha256": "ba025f33ee3dd00980387e9e6c0e8093448ae297bcb35aa0af4b1ee9cac8f888",
+    "keys": [
+      "course/6uj7qb"
+    ]
+  },
+  "기차는 두 시 이십 분에 출발해요.": {
+    "sha256": "8a72f3e67ade6036010569ab94e3e351dbf3a6bca234565f964154a42edba4db",
+    "keys": [
+      "course/1x9y5sw"
+    ]
+  },
+  "유월 육일에 출발해요.": {
+    "sha256": "6ae349039871139e4849c87119633d194f83f79deac7bdf0033bc777f79f076a",
+    "keys": [
+      "course/qciw8g"
+    ]
+  },
+  "저는 만 스물다섯 살이에요.": {
+    "sha256": "a0e995f3a3f5cb0f1af1cc699aed2ebb330741f6ee4faf4e6a330f4d0bc78ffd",
+    "keys": [
+      "course/1gcnwqk"
+    ]
+  },
+  "두 개에 오천 원이에요.": {
+    "sha256": "852e06ff6699d82ec71cefec514adc7fa41749df17033e65ffa9d1a69602cd89",
+    "keys": [
+      "course/jsqxnp"
+    ]
+  },
+  "월요일부터 금요일까지 일해요.": {
+    "sha256": "7ed1ac778e71eaf9e7bfaf36e3c920244c88237ee16e2204bbbfc890dff1d546",
+    "keys": [
+      "course/c1ircn"
+    ]
+  },
+  "첫 번째 골목에서 왼쪽으로 도세요.": {
+    "sha256": "33133f40debc0e8cf697cd87eb2ab55e55e7b3d4c74c9197b50f89e06aabb176",
+    "keys": [
+      "course/neszay"
+    ]
+  },
+  "카페에서 한국어를 공부해요.": {
+    "sha256": "ef8879f493fad969abe8a4f99774d2c5515346085ff130c3c9d97a3181664673",
+    "keys": [
+      "course/1jcc8b1"
+    ]
+  },
+  "시장에서 떡볶이를 먹고 싶어요.": {
+    "sha256": "f7de1e438760d65e76d5ed4f35858b206f8b79c134fb18711da14abcd4ecad81",
+    "keys": [
+      "course/1cl81ha"
+    ]
+  },
+  "지금 버스를 기다리고 있어요.": {
+    "sha256": "7c384aa5b5d259fe6060de913e78920810dde85c2770ebf72e687043f2c540a7",
+    "keys": [
+      "course/1fkcayn"
+    ]
+  },
+  "오늘은 일찍 자려고 해요.": {
+    "sha256": "e47580f52cfc0e696aef8a2372c1551935e24611426a99e96bdb6b1573537b7e",
+    "keys": [
+      "course/tm6is8"
+    ]
+  },
+  "한글을 읽을 수 있어요.": {
+    "sha256": "98293f3cd6ca6e3df978105aa4e6f6c2cdf259d48844ce76f81462a7a16577db",
+    "keys": [
+      "course/dllitq"
+    ]
+  },
+  "선생님께서 지금 교실에 계세요.": {
+    "sha256": "81d254c17f0fe84721d1712370ae86b4162174445c8fe30762ce48eee8809d38",
+    "keys": [
+      "course/yv1jog"
+    ]
+  },
+  "이 빵을 좀 데워 주세요.": {
+    "sha256": "10b861616c898bdcf1a729c678ffa75359f7e5446010e244e4bf7795856a52db",
+    "keys": [
+      "course/14vh0z2"
+    ]
+  },
+  "제가 예약할까요?": {
+    "sha256": "926117bf33682dd83100472dd1d0b27eed33afc3994f9b7d384167bbf916440b",
+    "keys": [
+      "course/fh46ax"
+    ]
+  },
+  "비가 오니까 택시를 탈까요?": {
+    "sha256": "9deae49a41fe34081bc7ea1c5462ace6d8bb1b5ad9b927b45f6e46936ce254dc",
+    "keys": [
+      "course/1l44wdz"
+    ]
+  },
+  "여기서 사진을 찍으면 안 돼요.": {
+    "sha256": "446319a8aa808838e020d64251b433fff29d5ba63844b784157d59e5b452a5ce",
+    "keys": [
+      "course/lm2xoe"
+    ]
+  },
+  "음악을 들어요.": {
+    "sha256": "87937d81c9679dfb84f612ab23ba05ce05ab71fb09ba971f24fe17bd6470cd01",
+    "keys": [
+      "course/2u47hc",
+      "scene-1001"
+    ]
+  },
+  "여기 빈자리 있어요?": {
+    "sha256": "6451a27b0b8fba2b8c10cc89b8daedd501efc280ba5758b1d26f7f15f4278918",
+    "keys": [
+      "course/1c11yja"
+    ]
+  },
+  "먹어요": {
+    "sha256": "ed0754dad4405e8b885eb1b48bd39a95f93c1e074533a348337e80ef77dbc1be",
+    "keys": [
+      "rule-1700",
+      "example-8",
+      "course/yhoe7w"
+    ]
+  },
+  "옷이": {
+    "sha256": "369fcda1c870601d44eabb4ac4d96ea9d350eae86a5d7d74185b2c6c3b66c9a6",
+    "keys": [
+      "rule-1702",
+      "course/1alcw4m"
+    ]
+  },
+  "앉아요": {
+    "sha256": "a0069cd0451d832558982de25c9cdf717f6fd73064e254c5c0a78d26c236bd27",
+    "keys": [
+      "rule-1710",
+      "example-7",
+      "course/cik55o"
+    ]
+  },
+  "읽어요": {
+    "sha256": "a0aa45d731c8f3f5c422320cd5763f0421c8be7a8b2b85324f7ad19305c381dd",
+    "keys": [
+      "rule-1711",
+      "course/vg1l6o"
+    ]
+  },
+  "국물": {
+    "sha256": "b82bd344c482b72a7de49aba386b5a1b771b85047c2c2e755573c4b54107b839",
+    "keys": [
+      "rule-1800",
+      "course/zlyyh8"
+    ]
+  },
+  "설날": {
+    "sha256": "5bc7488ad10fa9b28586536b2add9a618d73b835de15b81127579973092a4b7f",
+    "keys": [
+      "rule-1811",
+      "course/1x4o295"
+    ]
+  },
+  "학교": {
+    "sha256": "9bb36483648120047e0cedc75dc6c6a756e935c28fe3421e5b02e2c15f9a5270",
+    "keys": [
+      "rule-1900",
+      "course/os9m6k"
+    ]
+  },
+  "축하": {
+    "sha256": "cea2ee1b4590771391da04fcf0f4f8720e43d4b2aec319250557818cfde46b59",
+    "keys": [
+      "rule-1911",
+      "course/1bprw54"
+    ]
+  },
+  "같이": {
+    "sha256": "50840d492c24d9c8f089a1d5526669ff262457f9c92875f2af6a91fb4a82e687",
+    "keys": [
+      "rule-2000",
+      "course/grhxsw"
+    ]
+  },
+  "좋아요": {
+    "sha256": "e44da8c1f24dd114e09bcfa7a09aecdee3221ba86d38950062f2f94f249765f3",
+    "keys": [
+      "rule-2010",
+      "course/ynfvwa"
+    ]
+  },
+  "나": {
+    "sha256": "cc58e15f681546e395a0d73acf154aaa38fd232388194fc4969d49a73166b4aa",
+    "keys": [
+      "example-2",
+      "piece-45208",
+      "letter-45208",
+      "course/17dt27b"
+    ]
+  },
+  "나무": {
+    "sha256": "1cc747283609e546c685f297cd817388e82b081e656bc12be3a4ddfb2cf80677",
+    "keys": [
+      "word-2",
+      "course/x64gx5"
+    ]
+  },
+  "고": {
+    "sha256": "7fd2bc8d7dfb5fb3bd59d12047b8b5094bec44ada87145fd950d5231038d844b",
+    "keys": [
+      "piece-44256"
+    ]
+  },
+  "아": {
+    "sha256": "a96bcc4fb2eeb50114dd42a6023d8963da09585a70af34a24fe31d26e8779974",
+    "keys": [
+      "piece-50500",
+      "piece-12623",
+      "letter-12623"
+    ]
+  },
+  "바": {
+    "sha256": "fa00e82f4af363a2911064bcad2f9e900e0d7196fa42997bb03c3ff5e3d2c653",
+    "keys": [
+      "piece-48148"
+    ]
+  },
+  "방": {
+    "sha256": "4c279ad4c41d28ab4104bfb0f0ff71aa6b685a3d4b3bf5ab6e61770342c154f0",
+    "keys": [
+      "piece-48169",
+      "course/c0dn5w"
+    ]
+  },
+  "가방": {
+    "sha256": "ff0c9532c16e3666bef4c5f942568af3ab97cc29b4d1e240d35f0ec3aebfe0a6",
+    "keys": [
+      "word-1",
+      "course/88hssi"
+    ]
+  },
+  "가": {
+    "sha256": "afbf6323f183507a07a604181e646a57d448c039225d87e48149b658a48b04fa",
+    "keys": [
+      "example-1",
+      "piece-44032",
+      "letter-44032",
+      "course/17sisf"
+    ]
+  },
+  "곧": {
+    "sha256": "5cfa7e51353f3ab6cbdf43092b6cb29ba6a4bf1aff3e89bce9d6266daceb8c6b",
+    "keys": [
+      "course/r0pcp2",
+      "piece-44263"
+    ]
+  },
+  "다": {
+    "sha256": "5c7f6d1f20d50cf3f49eccfa7651d44e1ccebafdf06a565b01eb6b45fffeccc3",
+    "keys": [
+      "course/qqlbsj",
+      "piece-45796"
+    ]
+  },
+  "나라": {
+    "sha256": "924c02e10f9cab037bbb1207f606d9206617962b2e0f864ba7995d63ae0bf724",
+    "keys": [
+      "course/hnh9c1"
+    ]
+  },
+  "강": {
+    "sha256": "b33b6007fc0ed09c90100196bd2b9672fd55a8e152aa7732c09d01161c43a97a",
+    "keys": [
+      "course/49o5f4",
+      "piece-44053"
+    ]
+  },
+  "어": {
+    "sha256": "71fa921872c49255dfebd6829212c078d5b857d4e252753a728a1bd2f01ca8b4",
+    "keys": [
+      "course/1d08737",
+      "letter-12627",
+      "letter-50612",
+      "piece-12627",
+      "piece-50612"
+    ]
+  },
+  "오": {
+    "sha256": "4c5f1a96fd86f40e767cadf8d74d487417066bd87bbe0d37228236cbf4a67599",
+    "keys": [
+      "course/9229mb",
+      "letter-12631",
+      "piece-50724",
+      "piece-12631"
+    ]
+  },
+  "으": {
+    "sha256": "395e6712b33d4af2247c8aed8000c55667e0f2077cd8700f71287b813ce7e4b6",
+    "keys": [
+      "course/fpqinv",
+      "letter-12641",
+      "piece-12641",
+      "piece-51004"
+    ]
+  },
+  "우": {
+    "sha256": "1d39715680d2efdf3316afa6f364ae9cd90656b994859f43c015faedff6cec95",
+    "keys": [
+      "course/1e4d8of",
+      "letter-12636",
+      "piece-12636",
+      "piece-50864"
+    ]
+  },
+  "박": {
+    "sha256": "c502819f139b5fd86d01fed379aabfc1e4d6d4cd8df8dae09954068bd3a4ae38",
+    "keys": [
+      "course/48orqo",
+      "piece-48149"
+    ]
+  },
+  "부억": {
+    "sha256": "2cf33059c1006fa1aeedd4f76c5faffcc6a6dfac18fadabadeeb39993de2f70b",
+    "keys": [
+      "course/rtdw66"
+    ]
+  },
+  "옫": {
+    "sha256": "86fbeb47750cd0c41b77f96574763735343057e03c48f782248a70949403c73e",
+    "keys": [
+      "course/cnx3my",
+      "piece-50731"
+    ]
+  },
+  "읻따": {
+    "sha256": "807f6be558520762ab6ffc2905b632192e40d16c3d9bf10523d306798e44f916",
+    "keys": [
+      "course/v9m4ny"
+    ]
+  },
+  "낟": {
+    "sha256": "b34bded8b33e6d4a4ca666cc883ded1c75fde41398b59e8f6c9dd7965ef8ad22",
+    "keys": [
+      "course/16ju94e",
+      "piece-45215"
+    ]
+  },
+  "꼳": {
+    "sha256": "077c8b3a8a40c0a7040bcf2c0555b716c1e78a5313380100ca375b685e5e9fb4",
+    "keys": [
+      "course/etb9du"
+    ]
+  },
+  "받": {
+    "sha256": "be626808bd29b3de23c389a9344b51c07228faad3f7b59992204ab1539098a67",
+    "keys": [
+      "course/84j7ga",
+      "piece-48155"
+    ]
+  },
+  "히읃": {
+    "sha256": "5f95e121786de269f5fa2ebebecda9050d645cecc7e9501cf3b224cd2dc32711",
+    "keys": [
+      "course/1cdy7bw"
+    ]
+  },
+  "압": {
+    "sha256": "6df0519410c1bed9c3ab15e89222199f1fbb475a5ceedc2da71c38ef4a5020eb",
+    "keys": [
+      "course/1llvvlc",
+      "piece-50517"
+    ]
+  },
+  "목": {
+    "sha256": "6e4a0b3c904dad7ca12e5f29ac3fbc332dfe7262cca2438c5f309c86fcea7589",
+    "keys": [
+      "course/1bj9tz8",
+      "piece-47785"
+    ]
+  },
+  "안따": {
+    "sha256": "f6d03cb42db4dc43c5b2b75fe17abe952830c92ea35ea7b268289603fa46145a",
+    "keys": [
+      "course/1rz8u2t"
+    ]
+  },
+  "만타": {
+    "sha256": "228c342eef20b0277142fd215630fedd9145842bdc2b09728751f65166427005",
+    "keys": [
+      "course/1fyv9ip"
+    ]
+  },
+  "닥": {
+    "sha256": "c6de946eafe78b70666d83d02eb16ff7fda22c66de256dda82c3e94fc9a9ae4f",
+    "keys": [
+      "course/qglq3k",
+      "piece-45797"
+    ]
+  },
+  "여덜": {
+    "sha256": "335e8e7684defbfe9c9f0d4e6c6e4d0fc9914c3a090e2cea2df70ff1628600a6",
+    "keys": [
+      "course/11vcak5"
+    ]
+  },
+  "골": {
+    "sha256": "24c357d9c8fbc5693f7e7ec98efb32ec660a794bc3036e1658d0712f8c0e990d",
+    "keys": [
+      "course/u2kzbr",
+      "piece-44264"
+    ]
+  },
+  "할따": {
+    "sha256": "173ddb6979ee7e29b92a08546852b96acb4641001e9a6fbeae680db177dc4ee6",
+    "keys": [
+      "course/m186cd"
+    ]
+  },
+  "읍따": {
+    "sha256": "9505fb30aff0486b5d688ec6a592d74c8f42990b51c1d4783a29df87b5c53471",
+    "keys": [
+      "course/u219tk"
+    ]
+  },
+  "실타": {
+    "sha256": "3bacf945e4f32d64d253c6a3380b25cf3f3871f720690d4f065f0798346965f2",
+    "keys": [
+      "course/pudidl"
+    ]
+  },
+  "갑": {
+    "sha256": "0ae65080e760199f45ca0e2ea50dede4766378c85682f13696b06920fb07677e",
+    "keys": [
+      "course/5dmk70",
+      "piece-44049"
+    ]
+  },
+  "일꼬": {
+    "sha256": "3bc06ae4a5647eac386f5eed1281bf831327571194ddeb64957ad60e647bddd2",
+    "keys": [
+      "course/z6k305"
+    ]
+  },
+  "밥따": {
+    "sha256": "4e89bf44ad196ff79bf539f75f354060e302a80a5c819f516a5e2ebbefb05d90",
+    "keys": [
+      "course/1m2zvlc"
+    ]
+  },
+  "고기": {
+    "sha256": "f2944f40486bf3d6172182760ebbc8d55184e2ee1cc7981f53a27b2c4b661be3",
+    "keys": [
+      "course/5vp6l9"
+    ]
+  },
+  "아기": {
+    "sha256": "a7517d12b1347139f942b5ac09fa0f1972aca4690007e31a81362459b8e6b646",
+    "keys": [
+      "course/qbi595"
+    ]
+  },
+  "아이": {
+    "sha256": "72248b8b0a106df5cb2265ba41cb9881380739f33a4e00dc856be686683c57d7",
+    "keys": [
+      "course/190axwl"
+    ]
+  },
+  "어디": {
+    "sha256": "d5cb98989deebaa78df37355f03204abcc9274e111d4fb05a1a2c0cc5bab1022",
+    "keys": [
+      "course/lnglx"
+    ]
+  },
+  "오이": {
+    "sha256": "cc092ba22d59ae43a46b1b60eb64b9662f43b6fd7aefc45f81fbc34ae8c2e7fb",
+    "keys": [
+      "course/1b3yx8l"
+    ]
+  },
+  "우유": {
+    "sha256": "f1dcd6de99abae38e5de3fcd24d7f6fa0350b13d40ea65fbd92c62a13d7a871c",
+    "keys": [
+      "course/tykp0d"
+    ]
+  },
+  "으뜸": {
+    "sha256": "a4344d8f21995d7f5456ed01280e89c4f31daaf1e6ab74397443778d121732ef",
+    "keys": [
+      "course/1tlcn3t"
+    ]
+  },
+  "이": {
+    "sha256": "06e9ef1961921276f3c856f27a68947bc1a806c010741cb1099def6f9dc8d1d6",
+    "keys": [
+      "course/1urn6oz",
+      "letter-12643",
+      "piece-12643",
+      "piece-51060"
+    ]
+  },
+  "야구": {
+    "sha256": "94863eb9a02b87bc26b63b5e8e26ec44063fa31579ed2ee6be7ec9c90e235464",
+    "keys": [
+      "course/1ffb27p"
+    ]
+  },
+  "여기": {
+    "sha256": "8986083c06488028a0e3ca122168682d64056c740c78d0698f84902b2a47aeed",
+    "keys": [
+      "course/u2czfl"
+    ]
+  },
+  "요리": {
+    "sha256": "ce0ba9d8053b043cf5b145996fa1a6169035b1d14f06e286c7a8ad838c5fd4bf",
+    "keys": [
+      "course/1q8wc1p"
+    ]
+  },
+  "가구": {
+    "sha256": "fcd704d7a67e0dc501baf9e57cac5214ef728728bad83040d2d32b26e283c71c",
+    "keys": [
+      "course/p6qq6h"
+    ]
+  },
+  "다리": {
+    "sha256": "7ca632e0e788561dc18adb2b9092cb30685a935bff7c1958295192af9f7b61f0",
+    "keys": [
+      "course/5hzma5"
+    ]
+  },
+  "라디오": {
+    "sha256": "1d631936c839f9ccd2c572e1e82fa98c61b6507b5230d4cb70398737fccc06fb",
+    "keys": [
+      "course/10yeqaj"
+    ]
+  },
+  "마루": {
+    "sha256": "d4cf6dc83978f713b30325d2347be34553be699d5e6cd1f32d49f3b19a2412a1",
+    "keys": [
+      "course/1fzpkct"
+    ]
+  },
+  "바다": {
+    "sha256": "c8c5b3903dccb928b3ab9736f6e3de1fe3032aed819f08cf083b92afa957632f",
+    "keys": [
+      "course/12iegmd"
+    ]
+  },
+  "사자": {
+    "sha256": "1a4e9796db2de2a058171384e2aef00d419c571c48828fd11b64cc4fb1e56730",
+    "keys": [
+      "course/pagb0h"
+    ]
+  },
+  "자두": {
+    "sha256": "4df870f6648efeef682a964351b3df84542a38d55e2f125456c36c1776a8d3d9",
+    "keys": [
+      "course/16ytsgd"
+    ]
+  },
+  "하루": {
+    "sha256": "851c021475764dcb55053d35a90bcf2d6a7c003b24fc420194eb63941cd26a24",
+    "keys": [
+      "course/1wnwezh"
+    ]
+  },
+  "소라": {
+    "sha256": "205371af9d95227c940e51af56b31064e180e1dcc900cee4a463f1684ecbc94d",
+    "keys": [
+      "course/1e0a8c5"
+    ]
+  },
+  "두부": {
+    "sha256": "ad9d516fc551881803cdf3ba90fdeb29dec77966200d92c800fd0c6ebd24bc39",
+    "keys": [
+      "course/mrgntp"
+    ]
+  },
+  "구이": {
+    "sha256": "935f0f47afcd72162f098e9e2f1277b000e553ae5ff10c9ce06b84774a59fee6",
+    "keys": [
+      "course/lu40rx"
+    ]
+  },
+  "고기구이": {
+    "sha256": "9e1c851e1010389cc5dc1769f4cb3f2c893061edc12bcb8626f61d811c755a80",
+    "keys": [
+      "course/1a6y6gl"
+    ]
+  },
+  "바나나": {
+    "sha256": "25173b5d962f0af5ea9179472a506c93fc03c46e1ab5ffea6778f65efd7c9cb7",
+    "keys": [
+      "course/uvhhaz"
+    ]
+  },
+  "카드": {
+    "sha256": "8a8f5672c1ffd6b3c196551e73ff743758d123f66692ea22ad5ab80c35b1c9ce",
+    "keys": [
+      "course/gv3awd"
+    ]
+  },
+  "택시": {
+    "sha256": "ccb1693c1992c9391f7a12ae6f2585de775eb5ed6e63f9d1cef7deaa723a5fe9",
+    "keys": [
+      "course/1scr43g"
+    ]
+  },
+  "타다": {
+    "sha256": "ca7ec04f03254348e636465bb8ed7bd152ea296b23980a7913cc2d5257614361",
+    "keys": [
+      "course/ahuf35"
+    ]
+  },
+  "파": {
+    "sha256": "7cff4b9aedff53d2b5cc2f4638cbdc78dfd139760581cd8e13afae8285fe3d78",
+    "keys": [
+      "course/2dj23v",
+      "piece-54028"
+    ]
+  },
+  "차": {
+    "sha256": "b8a829a1c51e5f3a51a4788719f0c08265a139c5ae8e710cda3e033e527df087",
+    "keys": [
+      "course/cdbdw7",
+      "word-9",
+      "piece-52264"
+    ]
+  },
+  "꼬리": {
+    "sha256": "02306467fef2e96967e0cbe82068f7dfb78a814d4e491a33ab8852adfeab9e26",
+    "keys": [
+      "course/1yb1fs5"
+    ]
+  },
+  "달": {
+    "sha256": "dafcecc4e26a5c66070a9a8874130d20a684d9becdd9aee2da066d2f7bbd126b",
+    "keys": [
+      "course/syi5cb",
+      "piece-45804"
+    ]
+  },
+  "딸": {
+    "sha256": "be082559afce8e1ec9c10749300fc7f81ab7223b518a0c8e59be00b2b073a25e",
+    "keys": [
+      "course/gqmd6v"
+    ]
+  },
+  "빵": {
+    "sha256": "1e97f5afbe5459c4bcbbb7f0acf2c4353766c2a79d6efd8e66ba90adc6edec82",
+    "keys": [
+      "course/1ue9yq8"
+    ]
+  },
+  "싸다": {
+    "sha256": "5457cb094fb8b788f22a92bfd4a22c605505161febe9a9f1b4ce0da0ccd180bf",
+    "keys": [
+      "course/9by2xl"
+    ]
+  },
+  "짜다": {
+    "sha256": "c9fea9c4dbcabc6a97a10458a7f75ac1b4022fc4597696fc7a6e73a186a7b366",
+    "keys": [
+      "course/ff30dp"
+    ]
+  },
+  "배": {
+    "sha256": "52059302a797dee8b6d16b8058f70d939e5ecb34a8af6aa347f3a142e8ab409f",
+    "keys": [
+      "course/eia2en",
+      "piece-48176"
+    ]
+  },
+  "새": {
+    "sha256": "f668e2557413141a82b270222d19041f82cc8618f5e0f3c762a7920061c73fe7",
+    "keys": [
+      "course/l9mzqv",
+      "piece-49352"
+    ]
+  },
+  "네": {
+    "sha256": "5d06deba85b7a8a0e7d0cae535a714746de931c6e3a0f92437ad7a8279ac2416",
+    "keys": [
+      "course/8z6c6r",
+      "piece-45348"
+    ]
+  },
+  "얘": {
+    "sha256": "0314d8fd7957473287bcb06f729928ce8c853901b4c3ea064ed022a5c5fad121",
+    "keys": [
+      "course/17gg57r",
+      "letter-12626",
+      "piece-50584"
+    ]
+  },
+  "예": {
+    "sha256": "98a248b360fd0f50ee365454fb815463f6e35f36ccca524cb906eb30948c4ef8",
+    "keys": [
+      "course/3ia7qv",
+      "letter-12630",
+      "piece-50696"
+    ]
+  },
+  "예매": {
+    "sha256": "3586449d5f87c15c2917cfa98db8c5d325379d083839e804c05ed497ebfea7d0",
+    "keys": [
+      "course/fynmp5"
+    ]
+  },
+  "과자": {
+    "sha256": "d541149a5a3630a5c68a497d057b1a2ee188c6464693a0e029ab55c4501d5565",
+    "keys": [
+      "course/1byjvld"
+    ]
+  },
+  "왜": {
+    "sha256": "060153181d58a1cffdb28c200394ee33234d806c475984aabe1444e62628bc85",
+    "keys": [
+      "course/1o3yxnf",
+      "letter-12633",
+      "piece-50780"
+    ]
+  },
+  "외국": {
+    "sha256": "7bc2351782670cb99c75ae1726f4faef4d5f811cfb089cc4c134f70680c856fb",
+    "keys": [
+      "course/18s6wda"
+    ]
+  },
+  "뭐": {
+    "sha256": "14a719cfd7bf2696582e54b2b04e073dd373b156b715a4ee5c1a64d8ded4d6b7",
+    "keys": [
+      "course/1mwrbtb",
+      "piece-47952"
+    ]
+  },
+  "웨딩드레스": {
+    "sha256": "cc8509c3f50b7aefb4adcc14ea7667656499e34521d5e5f092b3832543d9b6d8",
+    "keys": [
+      "course/gk1uou"
+    ]
+  },
+  "위": {
+    "sha256": "d57d7cb301709d53a5c683c636e49f6742ec58aae755728e5088c0ff11dc9377",
+    "keys": [
+      "course/6crtf",
+      "letter-12639",
+      "piece-50948"
+    ]
+  },
+  "의자": {
+    "sha256": "c2c5add0eb01e4e47b10adfec8eb2389c90ff298d733921d64be5cd938f71f27",
+    "keys": [
+      "course/2y6nf9"
+    ]
+  },
+  "회의": {
+    "sha256": "dc536d346d0161becf45a698029f8f8899e04f72b8751272823a320bd8ee6d5f",
+    "keys": [
+      "course/19osert"
+    ]
+  },
+  "무": {
+    "sha256": "d63dff6809c13de212a148c69cd0b6c8d9f94b9ed76546f24456512f3f19a0f4",
+    "keys": [
+      "course/dempnn",
+      "letter-47924",
+      "piece-47924"
+    ]
+  },
+  "문": {
+    "sha256": "40bf1fd40a40fd57e6037f33db97d09a0bb705334caa6bd1a3df1f98d702c12e",
+    "keys": [
+      "course/gqhxzb",
+      "word-4",
+      "example-4",
+      "letter-47928"
+    ]
+  },
+  "물": {
+    "sha256": "1d3aa1e11ea4aa27ad7481c7204105e4e82c8a83a4ae5fb2aeef68ff2957290e",
+    "keys": [
+      "course/fmjj7f",
+      "word-3",
+      "example-3",
+      "letter-47932"
+    ]
+  },
+  "밤": {
+    "sha256": "5266996de89e41665d69982980bff652aeb66e06d226bf25ea0a6801d3a07c4a",
+    "keys": [
+      "course/8yi0j7",
+      "piece-48164"
+    ]
+  },
+  "산": {
+    "sha256": "97ca7159870f58a39445ce6c71501679d5c92baa8f562a97f529a66376b6a7d4",
+    "keys": [
+      "course/1e4hnvz",
+      "piece-49328"
+    ]
+  },
+  "삼": {
+    "sha256": "44a10d9b5db37a4810d88d30213f43a07539791200fcfef1efb6e7feb97134f0",
+    "keys": [
+      "course/1f8g2nv",
+      "piece-49340"
+    ]
+  },
+  "상": {
+    "sha256": "e95bb7d4799bd48874eefb788b688076676c8dacc1ab24f6d1aee4b30790de14",
+    "keys": [
+      "course/irqki4",
+      "piece-49345"
+    ]
+  },
+  "살": {
+    "sha256": "6b3603b56cf4b231c76abd33c15af9a007178e111f64002ecff73ec29078c21e",
+    "keys": [
+      "course/1d0j943",
+      "piece-49332"
+    ]
+  },
+  "국": {
+    "sha256": "5e8c115ed8ca679f8c8fa81de99fc6de781242d258346ac517f22e0866fa102b",
+    "keys": [
+      "course/1s75w1k",
+      "piece-44397"
+    ]
+  },
+  "밖": {
+    "sha256": "c502819f139b5fd86d01fed379aabfc1e4d6d4cd8df8dae09954068bd3a4ae38",
+    "keys": [
+      "course/52nktl"
+    ]
+  },
+  "부엌": {
+    "sha256": "2cf33059c1006fa1aeedd4f76c5faffcc6a6dfac18fadabadeeb39993de2f70b",
+    "keys": [
+      "course/136xlm1"
+    ]
+  },
+  "옷": {
+    "sha256": "86fbeb47750cd0c41b77f96574763735343057e03c48f782248a70949403c73e",
+    "keys": [
+      "course/drvieu"
+    ]
+  },
+  "꽃": {
+    "sha256": "077c8b3a8a40c0a7040bcf2c0555b716c1e78a5313380100ca375b685e5e9fb4",
+    "keys": [
+      "course/1irnto2"
+    ]
+  },
+  "밭": {
+    "sha256": "be626808bd29b3de23c389a9344b51c07228faad3f7b59992204ab1539098a67",
+    "keys": [
+      "course/awf8e0"
+    ]
+  },
+  "밥": {
+    "sha256": "909fd791c81a8865a7846b27323a62e1bf306f8bcaa9a87a58f51d6162ed23cd",
+    "keys": [
+      "course/8oieu8",
+      "piece-48165"
+    ]
+  },
+  "앞": {
+    "sha256": "6df0519410c1bed9c3ab15e89222199f1fbb475a5ceedc2da71c38ef4a5020eb",
+    "keys": [
+      "course/1onri81"
+    ]
+  },
+  "앉다": {
+    "sha256": "f6d03cb42db4dc43c5b2b75fe17abe952830c92ea35ea7b268289603fa46145a",
+    "keys": [
+      "course/3i2074",
+      "word-7"
+    ]
+  },
+  "닭": {
+    "sha256": "c6de946eafe78b70666d83d02eb16ff7fda22c66de256dda82c3e94fc9a9ae4f",
+    "keys": [
+      "course/soijnc"
+    ]
+  },
+  "읽다": {
+    "sha256": "40c7df916134b7002c7dd99c614c2131aba6180a0676d73b074299b1ab98c6d7",
+    "keys": [
+      "course/93khwk"
+    ]
+  },
+  "읽고": {
+    "sha256": "3bc06ae4a5647eac386f5eed1281bf831327571194ddeb64957ad60e647bddd2",
+    "keys": [
+      "course/7y0leg"
+    ]
+  },
+  "여덟": {
+    "sha256": "335e8e7684defbfe9c9f0d4e6c6e4d0fc9914c3a090e2cea2df70ff1628600a6",
+    "keys": [
+      "course/111dhh8"
+    ]
+  },
+  "넓다": {
+    "sha256": "565870ec25bb6a19a7d96d27b38c34ccec2bdbf04c2ec8a9a5abd806253781b3",
+    "keys": [
+      "course/197apo2"
+    ]
+  },
+  "밟다": {
+    "sha256": "4e89bf44ad196ff79bf539f75f354060e302a80a5c819f516a5e2ebbefb05d90",
+    "keys": [
+      "course/16kqx32"
+    ]
+  },
+  "값": {
+    "sha256": "0ae65080e760199f45ca0e2ea50dede4766378c85682f13696b06920fb07677e",
+    "keys": [
+      "course/67ld9x"
+    ]
+  },
+  "커피": {
+    "sha256": "8744f338354d0d4c389564bd2a8464fb24f9b10987059bbada7eb95915cf4769",
+    "keys": [
+      "course/1otgixp"
+    ]
+  },
+  "코피": {
+    "sha256": "59ce1685e402a5857ebd4eafab8c90ce9df0fb1b450430aae2694a9abcdc56ec",
+    "keys": [
+      "course/1og1s6l"
+    ]
+  },
+  "거기": {
+    "sha256": "aad659660d054650a6f2e856c92e78ddc4f83572e346fd2bc925173087035e79",
+    "keys": [
+      "course/15o0du5"
+    ]
+  },
+  "글": {
+    "sha256": "b34d9858a0825e07567a1d68ab12cf96d72eae1f1eedb084f2416e9026874878",
+    "keys": [
+      "course/17wxzz",
+      "piece-44544"
+    ]
+  },
+  "굴": {
+    "sha256": "6696fc6bceacb1fac17f395ba2e64b61f933b3dc8050cf781828e5d85fcb90cf",
+    "keys": [
+      "course/1up2bab",
+      "piece-44404"
+    ]
+  },
+  "탈": {
+    "sha256": "1d8cb1e717bb8881ce9c62521ad7699aa878b37dfdaeab125b50056e679d1ed4",
+    "keys": [
+      "course/l8nm2f"
+    ]
+  },
+  "불": {
+    "sha256": "aeddd6eb5cad4ce16ed708d8c693a42c577e08e6db0a59c8f8190be716b90a65",
+    "keys": [
+      "course/12x6o8n",
+      "piece-48520"
+    ]
+  },
+  "풀": {
+    "sha256": "9a8172b5c4185ccc457a77bfa884c5950605e530f0f52b0d3e6bcc28ea44fc2e",
+    "keys": [
+      "course/10rsihr"
+    ]
+  },
+  "뿔": {
+    "sha256": "b2825a54f79c5d92122255db5ca29b4f6506616596d3e26ead777ce2fb71fb1d",
+    "keys": [
+      "course/m9yxtv"
+    ]
+  },
+  "있어요": {
+    "sha256": "d094b2de5ae7203f3911b98b2d536ebf86c80812300767282725f73b8a25a12a",
+    "keys": [
+      "course/1x6xydz",
+      "rule-1703"
+    ]
+  },
+  "값이": {
+    "sha256": "4378c48cdf824e58ccf6be873af5bc0d27d582861fb527b0c57814b7d22e8431",
+    "keys": [
+      "course/haz637"
+    ]
+  },
+  "한국말": {
+    "sha256": "358a6386af65ae8ff2b937a6ac549ce1fcd07d7d77f741359f2be0dddb18e70f",
+    "keys": [
+      "course/1ewpb86"
+    ]
+  },
+  "입니다": {
+    "sha256": "60c6e675aa88f622cef83066b9b3be2b4a6735f7f2e092a9a90cd0242380183d",
+    "keys": [
+      "course/cj1jqs",
+      "rule-1802"
+    ]
+  },
+  "연락": {
+    "sha256": "e44df9d9526b75b53389fa75cc6575e8f17b43de9fb1310f5928c3262d8ded3c",
+    "keys": [
+      "course/1ag0u3a",
+      "rule-1812"
+    ]
+  },
+  "신림": {
+    "sha256": "7250d044662b2a46416b40f5cab74dda8da2b00bd086f5fa7b996ab50e23198c",
+    "keys": [
+      "course/1xbe3i1"
+    ]
+  },
+  "종로": {
+    "sha256": "5af217dc48c9027f6643e8a56b517061d29c7edd884ce6ef3969f8b43a3f665e",
+    "keys": [
+      "course/yhha50"
+    ]
+  },
+  "학생": {
+    "sha256": "ff41160e1d4b2276fc1053d32650befe5adfb18db85d3972bc300d6a4d075ffd",
+    "keys": [
+      "course/1pjn0mj",
+      "word-5",
+      "rule-1901"
+    ]
+  },
+  "국밥": {
+    "sha256": "40343235e7685fc01677c7a01246f78618ee46aee4bc1682a6b3e11ad5d3a8d6",
+    "keys": [
+      "course/16jr8fb",
+      "rule-1903"
+    ]
+  },
+  "잡지": {
+    "sha256": "6e6381c45906cfb8f32006ccbbcbe393402b9a578ff1d3ccc05630e17edf20ab",
+    "keys": [
+      "course/j3hrk4"
+    ]
+  },
+  "옷장": {
+    "sha256": "f47664c3fa6a54a5db05d0bd0f1151bc5ef0730d69e7cc698175eaa514f5a03d",
+    "keys": [
+      "course/xjvkix"
+    ]
+  },
+  "좋다": {
+    "sha256": "c3b06cee46e859728d3fb159e43cd8311be048005229cf37bbb100bda92f99c0",
+    "keys": [
+      "course/6xgley",
+      "rule-1910"
+    ]
+  },
+  "입학": {
+    "sha256": "a64f63ba14cafbcd82408d2412d83bc940b6bec629ff001b0babc5b027652258",
+    "keys": [
+      "course/118zs9n"
+    ]
+  },
+  "굳이": {
+    "sha256": "fc5971dd6a9a11f6cf9c7b392bb1039e1612a7cba0fd5cd49470a99942ba11b8",
+    "keys": [
+      "course/gv2w5e",
+      "rule-2001"
+    ]
+  },
+  "해돋이": {
+    "sha256": "2b284df2f18a8e866cb861a182056c9c1b29e587a2096130dff6cadd06811ca9",
+    "keys": [
+      "course/c06pt0",
+      "rule-2002"
+    ]
+  },
+  "닫히다": {
+    "sha256": "0966c1af6a1dbf11c005fe1af05554fe62e4713e0c79c32320c599d007e2f5da",
+    "keys": [
+      "course/1xxpdom"
+    ]
+  },
+  "많이": {
+    "sha256": "ac3f0cdf607c493d57a9bbfefdc0160615d1c658d9a16165a299f821be631221",
+    "keys": [
+      "course/7llwe7",
+      "rule-2012"
+    ]
+  },
+  "싫어요": {
+    "sha256": "ba8e797280a8251c237a4cebe1b99a9adec4bbedcd638da3fc9887eaf373bb7f",
+    "keys": [
+      "course/60vv6y"
+    ]
+  },
+  "선생님": {
+    "sha256": "5b96fea6a6030ad248cf37d7a16fcd796e7cd9e06a372d4483dd28e6d1d70d5f",
+    "keys": [
+      "course/xl99bu"
+    ]
+  },
+  "정말": {
+    "sha256": "77ec404fbe34494a8e441bc53f2df8ebe8564223413b604fbd8335bb437cc615",
+    "keys": [
+      "course/dw9uxs"
+    ]
+  },
+  "먼저": {
+    "sha256": "eee835cad4cb9be434c264ca5c3345c70a07aba9cd4048d7771283d98bdb12ff",
+    "keys": [
+      "course/19la335"
+    ]
+  },
+  "괜찮아요": {
+    "sha256": "835ed0c4df23b048a8f4326035d458eeb46e1095a57a2437e626060b19ff6b97",
+    "keys": [
+      "course/qu02in"
+    ]
+  },
+  "저": {
+    "sha256": "8aef7f2d1a073618af877392de53e07ad4edfabca972759b74b44f89af9f0258",
+    "keys": [
+      "course/1a04kf",
+      "piece-51200"
+    ]
+  },
+  "친구": {
+    "sha256": "47bcba0d46660bd5fa8df1a497a706d18a54b7a9f346955b7d2b19e07d7da156",
+    "keys": [
+      "course/1c0cyz9"
+    ]
+  },
+  "책": {
+    "sha256": "da7f418ccd66c998870001d2c37ce8617068449ed2ab0e0008f7c2703c4303a1",
+    "keys": [
+      "course/1h5mr9c"
+    ]
+  },
+  "이름": {
+    "sha256": "bde5c9e86c5b89962e6033c7a1e0fa8252f6aa51ffebf7c27a7cd54c7bf0a7cd",
+    "keys": [
+      "course/1wh5aat"
+    ]
+  },
+  "고향": {
+    "sha256": "894010f83183707415206a66447fb9fda8200766859000b738144da74c417abe",
+    "keys": [
+      "course/189lca6"
+    ]
+  },
+  "일본": {
+    "sha256": "4ddcd87afe866a4f6b733f352e66f5b3d37175650cb1ba4cbd826bea3a410ab6",
+    "keys": [
+      "course/bui321"
+    ]
+  },
+  "회사원": {
+    "sha256": "088e5fc8f839507648f10c119387ac3a60a9ca6182b0c22ae53c44e8b17ac1a8",
+    "keys": [
+      "course/ix0d1r",
+      "word-6"
+    ]
+  },
+  "아니요": {
+    "sha256": "728b28876139a50e2d912ada6157a28b0cef5a60dc3518f3ed11baf7a67fbc4e",
+    "keys": [
+      "course/3h8lov"
+    ]
+  },
+  "처음": {
+    "sha256": "6ec75020f8dc59df5a41f66d783193a0079b6dcb989be9a68cd25de43670a222",
+    "keys": [
+      "course/1ayuwfl"
+    ]
+  },
+  "입구": {
+    "sha256": "3cfa8c0a10ccfdff80a78652079a1e8a6a8cc6a290409ad986c441aa28086b78",
+    "keys": [
+      "course/16iajlw"
+    ]
+  },
+  "출구": {
+    "sha256": "6ae6ffab795b11167bbf40b65b8f09972643cacd3e17d2d0a5e6e1d3d25cf190",
+    "keys": [
+      "course/1a3d6qd"
+    ]
+  },
+  "의사": {
+    "sha256": "185d257bcf748f8c093818770bf7367b43f18ded59a1cf713b8bcccb1b34c48e",
+    "keys": [
+      "course/1prytox"
+    ]
+  },
+  "매표소": {
+    "sha256": "1912e015c5ea8d8f88a73c5fa39bfdc9c541dbe921a6a907a8ac6016d6a4dd94",
+    "keys": [
+      "course/igj5gj"
+    ]
+  },
+  "어제": {
+    "sha256": "b53d1df7610467c459bb5eaad9ba6f597a756b202795e182fd12fc4c544f9876",
+    "keys": [
+      "course/2zrm99"
+    ]
+  },
+  "휴일": {
+    "sha256": "aa3f5114f71fed777f65038df716ec3a652192d24bdcb3ba58e965325366bf79",
+    "keys": [
+      "course/11gz5jh"
+    ]
+  },
+  "오늘": {
+    "sha256": "c58e196d2b8a8b9b083361a2f8bba05ba8517049303a2914a7305c352a10faf1",
+    "keys": [
+      "course/3onlf5"
+    ]
+  },
+  "월요일": {
+    "sha256": "53d0fd0b3e8780cdef3b66cfce580c9e376d5b245cc6964fa15ea7346ecdca24",
+    "keys": [
+      "course/1ih373f"
+    ]
+  },
+  "녹차": {
+    "sha256": "474faeb0f6ad4501d32f0aa4a8c52f900d10bff4759f8da9e48cef45b3b91a81",
+    "keys": [
+      "course/12rjk2c"
+    ]
+  },
+  "작년": {
+    "sha256": "ce4e3d15c693829f48efc6c97608ff211d4986534561c7d1e6998dbd8ee2ccc7",
+    "keys": [
+      "course/1qds6p4"
+    ]
+  },
+  "카페": {
+    "sha256": "02184dc6d50fbcdc1f3bab0ff3cf396a11c484a3d092d712370e466f0228aee4",
+    "keys": [
+      "course/1x6wvdt"
+    ]
+  },
+  "이것": {
+    "sha256": "284440b09c0066ac9ae5a6fe0a3f020688a7ca8da1e8e3c4f1455876a9065792",
+    "keys": [
+      "course/1uhxmqo"
+    ]
+  },
+  "그것": {
+    "sha256": "af0b8c6b35ab0952bde14b061f8261a838e10c264c2535a0333fbe78213310a8",
+    "keys": [
+      "course/lobd8s"
+    ]
+  },
+  "저것": {
+    "sha256": "9d29230283c28e04b349a426f1e749b41dc8bde395c2c7f3b129ca8d0c90d072",
+    "keys": [
+      "course/1pbz4ic"
+    ]
+  },
+  "모자": {
+    "sha256": "750e7ebd502e605ce18aa1eaece4c14895186d5823438645db34024c81be30d4",
+    "keys": [
+      "course/lh7ith"
+    ]
+  },
+  "누구": {
+    "sha256": "eb8e2f9cc6c1ad858ccc1aa70d206cbdb5285040b5d1bdaad506d8ffe0a48fa8",
+    "keys": [
+      "course/noiunh"
+    ]
+  },
+  "언제": {
+    "sha256": "b9e7d5b5d87d5e9348932e2f25b033d6bcda406b4c4950cc0d0c92b3e5d85632",
+    "keys": [
+      "course/1k2wblt"
+    ]
+  },
+  "역": {
+    "sha256": "55743aa52e1d6f22e01daaaedffef6414ec6e59a3ddebbd5f7d02f882e584df5",
+    "keys": [
+      "course/sr17g8"
+    ]
+  },
+  "공항": {
+    "sha256": "d09f65af3f0f380bec3533ef85aaf390e5e4f8b8477464bec89c085a222b9f54",
+    "keys": [
+      "course/n9lttz"
+    ]
+  },
+  "지갑": {
+    "sha256": "a0f65abfc90ccb6564aa435884849a6f8910aa093ab973e7198cc9b76948ff67",
+    "keys": [
+      "course/1k99sga"
+    ]
+  },
+  "시간": {
+    "sha256": "ca70ff4e9322f229959460527c744c6fde9bb63c217c0a4ef30ae6b69b6fa068",
+    "keys": [
+      "course/1ux7hjh"
+    ]
+  },
+  "화장실": {
+    "sha256": "8ffceeaae237f06cc54c1e5bf9d4cfe2a8ff7da0331cf80f90a0161571c85383",
+    "keys": [
+      "course/1msyfya"
+    ]
+  },
+  "현금": {
+    "sha256": "007cac99358685a3c215df01bddf5ee5e8f1a2be4dd28c55be3120ac4794d25f",
+    "keys": [
+      "course/1eus91d"
+    ]
+  },
+  "가족": {
+    "sha256": "ea436654ec27e5dde340833e8440f971f0277dd95d3fc7205c6a8c146ae43884",
+    "keys": [
+      "course/nmpstm"
+    ]
+  },
+  "아버지": {
+    "sha256": "bd8f6861bf72171ac2f7c684fe5e6529320e5acbbd8e3ad9cd9cfb86e5dcdb92",
+    "keys": [
+      "course/iw671r"
+    ]
+  },
+  "어머니": {
+    "sha256": "99a07e969db5b677848fad2629f612cb1cc7086ecfff000d2693c40dddbdde86",
+    "keys": [
+      "course/js4qi3"
+    ]
+  },
+  "오빠": {
+    "sha256": "21a80dce5db901249eabb245eed4a1ad1fff46aff9f9b657dbc155e305dff83d",
+    "keys": [
+      "course/1ebh5m1"
+    ]
+  },
+  "언니": {
+    "sha256": "f8cdececec1441f85d380c699318a5030be575232082f8709c85224ed86fefab",
+    "keys": [
+      "course/1ypr7vh"
+    ]
+  },
+  "형": {
+    "sha256": "aaec29c1fc0218493add49f4bc62f1c831b88cec6d9ff85682c8f6507591ac11",
+    "keys": [
+      "course/4b9n5c"
+    ]
+  },
+  "누나": {
+    "sha256": "f514bd584ab7d6008a149cd1a7c3f8b49a76ce8220c6f08a819870aa47cffda2",
+    "keys": [
+      "course/1qkkpht"
+    ]
+  },
+  "남동생": {
+    "sha256": "71b5cfe7e508d11e77a1966cb429e9d970a15ecf6062c8c61356fe93e96d1efe",
+    "keys": [
+      "course/tfx1yt"
+    ]
+  },
+  "여동생": {
+    "sha256": "8a8a7949fe05b9637fc885e626795e8037e2d72b5f7366d18422695f29956335",
+    "keys": [
+      "course/k55pjl"
+    ]
+  },
+  "가다": {
+    "sha256": "dc0bc176c7b2a5a5ceaf9854bfb3418202699d78b693cab479147288dc055969",
+    "keys": [
+      "course/1qwos2p"
+    ]
+  },
+  "먹다": {
+    "sha256": "cf935a2943a0d66eb05fa23037bc57f8b2aee35ff4cdef356a8c3e54bb57afda",
+    "keys": [
+      "course/1dizh0w",
+      "word-8",
+      "rule-1902"
+    ]
+  },
+  "작다": {
+    "sha256": "b9159cb5477df88f88b9b502ec5d87e1a20423e1eefb9e1e40b337046c71d469",
+    "keys": [
+      "course/hzfci0"
+    ]
+  },
+  "공부하다": {
+    "sha256": "4652e8d2a9036e021deeca225d1b40082995a414677dd6221be0ba14d97e1d6b",
+    "keys": [
+      "course/me1gb8"
+    ]
+  },
+  "일어나다": {
+    "sha256": "0f1ed897dc173171b3e82490efd95c55c7e56fb7ce3392126c32c5967a670eb6",
+    "keys": [
+      "course/x3xfmp"
+    ]
+  },
+  "자다": {
+    "sha256": "5fd30c2fc32ee709305a991d8cd11e30cbdaf5264fee36d5cd0d6328115ea196",
+    "keys": [
+      "course/arqmcx"
+    ]
+  },
+  "보다": {
+    "sha256": "62c1846498d306e4bb22c44d5b19d97d992f838066ae302f3eeb735ee50c8143",
+    "keys": [
+      "course/128t8at"
+    ]
+  },
+  "듣다": {
+    "sha256": "502d4ef5c184f4e360de097cdce1513d775f44b2af685f96c08719e496048d03",
+    "keys": [
+      "course/1fle4ua"
+    ]
+  },
+  "만들다": {
+    "sha256": "0002c88951ee65537bf8de006659c9a6a867aeb351a6b1f14f669014d6b389d2",
+    "keys": [
+      "course/7h21ff"
+    ]
+  },
+  "살다": {
+    "sha256": "fd20e20f0548826d6b3a797a1da3f0187b2dbb839ab5855bf457b6dd94f3d37b",
+    "keys": [
+      "course/8l1v5x"
+    ]
+  },
+  "크다": {
+    "sha256": "72a6d2b8e300eac9ae1950de190f849289b1000b8fefffdb03ba623faeab52f7",
+    "keys": [
+      "course/28aszh"
+    ]
+  },
+  "길다": {
+    "sha256": "f20d8a5c9caa61fdfc8abf79a2ff3a67c07f150b4b5d09320ac51d8b85a0fa60",
+    "keys": [
+      "course/1eo5fvd"
+    ]
+  },
+  "맛있다": {
+    "sha256": "c99ea50b01c0956a7e4f011422b9ef98651bd21f223b99396436626484e67547",
+    "keys": [
+      "course/1klkz9y"
+    ]
+  },
+  "비싸다": {
+    "sha256": "43785a5f96ae7ae68171004ed927975b00ad543672c4eceba088e6ca4c7934fa",
+    "keys": [
+      "course/16o0sv"
+    ]
+  },
+  "출발하다": {
+    "sha256": "9deaf65f1aa0c10eede7c0938735e2f9803c2f6bdd4ac2fc597019f46e234c5d",
+    "keys": [
+      "course/10edr21"
+    ]
+  },
+  "시작하다": {
+    "sha256": "33a1ce7b65753e3babd1306cb32f5ea39bd4fdf3eb710df2f2e2c707deb8f500",
+    "keys": [
+      "course/ybyrgi"
+    ]
+  },
+  "점심": {
+    "sha256": "b78067d1c365d15f55c3251b15eb9d28d128d690639190baa07a2162a87b82c3",
+    "keys": [
+      "course/5ndkm1"
+    ]
+  },
+  "날씨": {
+    "sha256": "e0df51b7f03076ec1818b0cba8e05082f333d961d6d331d852df99786636c3dd",
+    "keys": [
+      "course/14vr245"
+    ]
+  },
+  "수업": {
+    "sha256": "d8f7f128cade80b6c6db07e13d4015ecd74e601b41f032bfa421cd76d1eaf950",
+    "keys": [
+      "course/ia7cee"
+    ]
+  },
+  "창가": {
+    "sha256": "4c879e4254a72c18d29776ba1b692ba1d5159c3262f3c2e3bcd19a3e878954b6",
+    "keys": [
+      "course/1sj4trs"
+    ]
+  },
+  "김밥": {
+    "sha256": "c54390071a6052b387d4dc0a2655f4a339a0c7aa0e63fcc44a759c68d3d93df1",
+    "keys": [
+      "course/1a2bpxq"
+    ]
+  },
+  "조용하다": {
+    "sha256": "96a52d99e9bd5c0ccb3f795f01bdeca9c126278ff57f06350138ad8d9b0c2220",
+    "keys": [
+      "course/z8glzi"
+    ]
+  },
+  "일하다": {
+    "sha256": "7cc767ab07419f6f74f885090574ba126de332a5e253af7772f5ad31a78f9fce",
+    "keys": [
+      "course/lr9hc7"
+    ]
+  },
+  "오다": {
+    "sha256": "1b09a9b23c664be4606d8d257a101af75b80c0dd50d7fc66e7b0054486792c37",
+    "keys": [
+      "course/fw63xx"
+    ]
+  },
+  "주다": {
+    "sha256": "5dee29c5a5b845c5776a7be70eb49b8da7dee6093c5aaf868815351f09e6d063",
+    "keys": [
+      "course/g74pzh"
+    ]
+  },
+  "배우다": {
+    "sha256": "5d50f85ab2cd1a6b059d728fbc98b97a0a687c72cf2d934abae833485c3d44b5",
+    "keys": [
+      "course/1thlzm3"
+    ]
+  },
+  "마시다": {
+    "sha256": "ec20ceb5d11db31d7ca66972c22b8cc52a5bcbbf02bfea637a9cd03ae0b0a1a8",
+    "keys": [
+      "course/1411l5b"
+    ]
+  },
+  "기다리다": {
+    "sha256": "b091cf184f2bb52be3b6865bfce8b01fd2615baa8b2bd2ace49b77caa6dbdbe2",
+    "keys": [
+      "course/ik5789"
+    ]
+  },
+  "되다": {
+    "sha256": "d0c627f83e828fe978f2cc89193fb3184e6da22f5467ec11372b991ee9a1b64f",
+    "keys": [
+      "course/17nh709"
+    ]
+  },
+  "과일": {
+    "sha256": "32037d94a32ae806b965ff5a79b415430f86c501b498df04d273252d254922f5",
+    "keys": [
+      "course/k7pttx"
+    ]
+  },
+  "사진": {
+    "sha256": "b28f4a9582bcd08fd45d72db345ba69a3d33d834b2ec8b102a6d5f90539ebffd",
+    "keys": [
+      "course/46x8nx"
+    ]
+  },
+  "편지": {
+    "sha256": "57b8b7f727f6d433e31923adefdeb6fb236d8df1de62dc91084e5a0f101c70a6",
+    "keys": [
+      "course/1p70gsl"
+    ]
+  },
+  "선물": {
+    "sha256": "f08c253a5aa2be12d1d62851988b7839a8473418aee15dd286fd0400a53cec68",
+    "keys": [
+      "course/1w0r7g9"
+    ]
+  },
+  "보내다": {
+    "sha256": "1a1153ec9008735a4ff69f7fa474e17bd6fc62a2476ae9e7625e32077885d4e1",
+    "keys": [
+      "course/1eoqo3n"
+    ]
+  },
+  "받다": {
+    "sha256": "c7c09c9759323a7a9d8737cb98020cb03c7b3ffc51c0cd81015a8aab278ca8e7",
+    "keys": [
+      "course/1ff0wca"
+    ]
+  },
+  "좋아하다": {
+    "sha256": "539630aaf18dcea7d94c90f61dc5df49aee4955242ff379f2b560390c5712814",
+    "keys": [
+      "course/14uj81i"
+    ]
+  },
+  "회사": {
+    "sha256": "2644d2b8a9cf9197ebf428baac0436c527e6dd3a7250c971e8ff19b80876de70",
+    "keys": [
+      "course/fpx491"
+    ]
+  },
+  "도서관": {
+    "sha256": "625f1dd4df495e74b5868aa40d19758c31a3f7f4dfae95c5c3cafa220a5f7739",
+    "keys": [
+      "course/8ktl0n"
+    ]
+  },
+  "지하철": {
+    "sha256": "ae6cbeb9b3ece36c29db7b39ab1908605d6323593b41a3639264d6a43476dce8",
+    "keys": [
+      "course/1cw6ji7"
+    ]
+  },
+  "버스": {
+    "sha256": "efff32fa4cb7069ee47cfa791d9a1d81fd27e8fd77890337701551bcb4b6fcc7",
+    "keys": [
+      "course/1sqeac5"
+    ]
+  },
+  "왼쪽": {
+    "sha256": "aeea859b6addcfa7dd7551dfa70ffcc6b419015eea8e38264d7af2b8c6611610",
+    "keys": [
+      "course/1uxq9rm"
+    ]
+  },
+  "오른쪽": {
+    "sha256": "2027a25954e41a1529a2ff458d33401c56d3f73531f9c49e377fbe10cf820d04",
+    "keys": [
+      "course/1299sck"
+    ]
+  },
+  "걸어가다": {
+    "sha256": "63b44f8dfcfe6a9c8152fb1996ba3272567cf612531616d778bfde8096c042cb",
+    "keys": [
+      "course/sozod"
+    ]
+  },
+  "술": {
+    "sha256": "8dff7ae45cc4a05fb64e73cd0b217ce3a57dd6be7be48e8692e0312049e3eb57",
+    "keys": [
+      "course/a69itb",
+      "piece-49696"
+    ]
+  },
+  "운동하다": {
+    "sha256": "23e317e11bde6d7ed9b614d05f531da3e948fcb4a3f8d83a72eef6cc869677ff",
+    "keys": [
+      "course/qy0e2a"
+    ]
+  },
+  "맵다": {
+    "sha256": "e1bc83e54f116377158ed4fbe180926577529b94d178587b179f071fa95284b9",
+    "keys": [
+      "course/1awrq8s"
+    ]
+  },
+  "복잡하다": {
+    "sha256": "547f9e38a51cfc14fa67c73352b72aa4a2cf19fef97868999b4d37434fce106f",
+    "keys": [
+      "course/1s60gpr"
+    ]
+  },
+  "잠": {
+    "sha256": "294bb2229254bcff9d2a084fc3d7ec4e65f046ccdd707d49ef068490ce9ca23b",
+    "keys": [
+      "course/19ohdz3",
+      "piece-51104"
+    ]
+  },
+  "아침": {
+    "sha256": "ea500e709047101b2c1261b19a5b2590c12c47b95a8b1aa3853485a71e97e3f0",
+    "keys": [
+      "course/1ekmw81"
+    ]
+  },
+  "오후": {
+    "sha256": "aa3d4fe69462379128bdc2408fc41a7b4a1d437d62489a27dd28f4a7850f92ba",
+    "keys": [
+      "course/oxyimt"
+    ]
+  },
+  "저녁": {
+    "sha256": "2ea442b70c08bcedb16f0fb15a3144ca3ffaffc3c036fd12f92966b4d03808d2",
+    "keys": [
+      "course/185c35m"
+    ]
+  },
+  "어젯밤": {
+    "sha256": "e4f51d52204edc1aeec66290697d343f35fb7b993262c7470b64980774f494b1",
+    "keys": [
+      "course/1d9ni0w"
+    ]
+  },
+  "공원": {
+    "sha256": "551957d15763ee128de7c24eaae75ded4b171ade1bcb26e1c4d57849c15eac58",
+    "keys": [
+      "course/15tmz7k"
+    ]
+  },
+  "냉면": {
+    "sha256": "f32448b9861d4b5343063eeaf72bc62fd2d75b93910e18c5432f01deff86d220",
+    "keys": [
+      "course/d3eieo"
+    ]
+  },
+  "번호": {
+    "sha256": "82668dc78852541f423d228b8f2f686e9434cad84dee324bfb9c1bd0c406c84e",
+    "keys": [
+      "course/1roagf1"
+    ]
+  },
+  "십이": {
+    "sha256": "d12279f865186a3874322327cd9d2337f9845ef149e9c26e17d3f2e198738871",
+    "keys": [
+      "course/1fx39lw"
+    ]
+  },
+  "이십": {
+    "sha256": "9fabbf6b8daff89f8d26ff510bb6478d3c265c54ef9e544f26af149bd3531610",
+    "keys": [
+      "course/82ale2"
+    ]
+  },
+  "백": {
+    "sha256": "8eb0b21b432368a774919d6a7912ea1752087142bca4b4dc122b09b13df44a7d",
+    "keys": [
+      "course/e8agpo"
+    ]
+  },
+  "천": {
+    "sha256": "ef683ac71699b003491b35e79c496640e8a287de1357b2fc57053b247c2c8897",
+    "keys": [
+      "course/16c297f"
+    ]
+  },
+  "만": {
+    "sha256": "46e0de247a99cc0b6563505e7c7005f9b59ca58ad0638cbb1131cd66ee68bfa1",
+    "keys": [
+      "course/k26jhn",
+      "piece-47564"
+    ]
+  },
+  "하나": {
+    "sha256": "f637866e87a9fce37e79aeb5c8640cdd99787942eb9f9a48673f72c490fd2717",
+    "keys": [
+      "course/1s8kgq5"
+    ]
+  },
+  "둘": {
+    "sha256": "3fbcdb7f1b35930cba27074de2b9b249e03efb5d0945b4a125fc22e8d585c3c4",
+    "keys": [
+      "course/1p4us6f",
+      "piece-46168"
+    ]
+  },
+  "셋": {
+    "sha256": "dfe44273bbd2d79d0420a8ae6002d8a82d6c8741821ee1e2f13af4b99117e453",
+    "keys": [
+      "course/1l25imi"
+    ]
+  },
+  "넷": {
+    "sha256": "953dcf7f8f625a6ab010ac106a47652fe6aaccd9c34ef2390bf9afe9cea69a78",
+    "keys": [
+      "course/dozkza"
+    ]
+  },
+  "다섯": {
+    "sha256": "71dcd7ac2fe3adbf0ed1170404f1e10b7499c8d1e52e3b32653da98c85ac861b",
+    "keys": [
+      "course/14czwwk"
+    ]
+  },
+  "여섯": {
+    "sha256": "e0693e56a9449908238df2add8754511227bc8486d9c14113641145d073fc4fa",
+    "keys": [
+      "course/niwh7w"
+    ]
+  },
+  "일곱": {
+    "sha256": "9a053651b99c8151b0de71d40a575516b7487da1870dd55e7c9f47da1752ea2f",
+    "keys": [
+      "course/dteola"
+    ]
+  },
+  "아홉": {
+    "sha256": "cfa4110d08ffedc61f2de0a9ca1ee4eeeaaa6c545998c1db6367e36c16e36304",
+    "keys": [
+      "course/15dixta"
+    ]
+  },
+  "열": {
+    "sha256": "b4995875203c2c09ab840678d84d644e1319e7d01dc7065a330b970c61c5966a",
+    "keys": [
+      "course/v8xmoz"
+    ]
+  },
+  "스물": {
+    "sha256": "c1a7e57d040d6c61d70dc458cfefc3e186487f1ede1fb8a20407d0e824514b19",
+    "keys": [
+      "course/yaj0gt"
+    ]
+  },
+  "한 잔": {
+    "sha256": "13e8e088a76eef52945feb36a2ac281a98e850cd4f0f7b05d37d53b4233e0237",
+    "keys": [
+      "course/elvran"
+    ]
+  },
+  "두 병": {
+    "sha256": "8883f4b8befdd23f30dd97bd70ea997f814f24cb7e85446736b1a61b0a6f19f0",
+    "keys": [
+      "course/1rzzves"
+    ]
+  },
+  "세 개": {
+    "sha256": "ab4e558a5934944305869cdef2605d3caa85a1eec720f9b14f2c089955809d5c",
+    "keys": [
+      "course/lchewr"
+    ]
+  },
+  "네 장": {
+    "sha256": "6023775e3cde521a7a626c2c993721218be9a0d32597a26e637d9f77bd1b99f7",
+    "keys": [
+      "course/1xbdsbo"
+    ]
+  },
+  "한 권": {
+    "sha256": "cb97b10ed37223b2466556abc256c017758165c583c2348248001a4457b88668",
+    "keys": [
+      "course/cgjt5j"
+    ]
+  },
+  "두 명": {
+    "sha256": "fb3b3abc8e7f1d5fc112021a813832a1014e3190294a44d542fad3d8a8e8f69f",
+    "keys": [
+      "course/e1ociw"
+    ]
+  },
+  "두 번": {
+    "sha256": "b8d83acbfd01b3ad7ef51df81d3d6551a7f4aaf7ffd9e5ea2be6b949b2abf457",
+    "keys": [
+      "course/d82t2n"
+    ]
+  },
+  "오전": {
+    "sha256": "bdbb8d8aedf44039212bb4a60ef9d3be744c69a6a032b9eecc0a7d9f65153d72",
+    "keys": [
+      "course/16okrdh"
+    ]
+  },
+  "몇 시": {
+    "sha256": "5628eb7503485b58a12a4b96483747f9fb39275f802123fb9871e3511532fd19",
+    "keys": [
+      "course/1hah9gq"
+    ]
+  },
+  "세 시 반": {
+    "sha256": "ed71ab72b0ac78728f4cbb9e872f2036b8a46e34e29568140cfc39a1e6c6886b",
+    "keys": [
+      "course/kenr17"
+    ]
+  },
+  "십오 분": {
+    "sha256": "04ea960eb98f1b3cb2f0259e252202eae73f9d553c8eb7e602ce495f99c4abfe",
+    "keys": [
+      "course/12b4gy0"
+    ]
+  },
+  "한 시간": {
+    "sha256": "537a335e71f32d260f1112f1732a0e146d58b61b7362517e81ac5f7bcfc755bf",
+    "keys": [
+      "course/wdyird"
+    ]
+  },
+  "걸리다": {
+    "sha256": "cd016ef045ec81c9a4702508c37d2ffc47c5f82ab005273b0323acb4dbdac919",
+    "keys": [
+      "course/17gvu1b"
+    ]
+  },
+  "며칠": {
+    "sha256": "65b49894dacc01e394ca3d69be12b7bd2e8778fdca4dbde21aa0cdc84a5e6164",
+    "keys": [
+      "course/cd8yl9"
+    ]
+  },
+  "화요일": {
+    "sha256": "84f0a0e663185b8e2bc676da5f0ab5c5a572bbc2b73a17b088b278fbbd300bf1",
+    "keys": [
+      "course/kpy78r"
+    ]
+  },
+  "수요일": {
+    "sha256": "1f6b61cec0fd1e8845b03e2d82f795fb0537448ffcf4abaa42abfd76c9111b2b",
+    "keys": [
+      "course/1f1oien"
+    ]
+  },
+  "목요일": {
+    "sha256": "f04709b9ffbabaaca787c3534b0b3be7d38525d11c96461638f1116cefdaa0d5",
+    "keys": [
+      "course/1jmvi1w"
+    ]
+  },
+  "금요일": {
+    "sha256": "67a41693911450507bcf9d5bb6241c4c2bcfa7cb9987132f9711c5f9d70643aa",
+    "keys": [
+      "course/wg5ren"
+    ]
+  },
+  "토요일": {
+    "sha256": "2d8e963839f186742b7c5211877347e226c69bed3f3ffb379b246e953964870c",
+    "keys": [
+      "course/1xwrfxz"
+    ]
+  },
+  "일요일": {
+    "sha256": "4d07bb44a989ecf641c3dfefb37c593719bd07cddc28b861cc33cd494cc9c05a",
+    "keys": [
+      "course/1s93gcz"
+    ]
+  },
+  "유월": {
+    "sha256": "16be3ecb4640a2f089de08dd2b73ac73785e04dd5abc5ffdd7da98946c3232ca",
+    "keys": [
+      "course/ont06p"
+    ]
+  },
+  "시월": {
+    "sha256": "510830d78e2e77553dcfa7748c73c0d93d74f8894ab12d03e9af9ec14836d199",
+    "keys": [
+      "course/9d3db1"
+    ]
+  },
+  "나이": {
+    "sha256": "2b84d63f0d41098b32533465ad61fabaf985465a8878434a38bc6abfd48801d4",
+    "keys": [
+      "course/fcmaqx"
+    ]
+  },
+  "연세": {
+    "sha256": "165970c57c91edaf6ab34bb8adb9e102f613fe1662b38fb0ee7d6ab951edb9bc",
+    "keys": [
+      "course/1tg83cl"
+    ]
+  },
+  "생일": {
+    "sha256": "03cf4c37a5177ce6fdea0a0536d91e43589724ea255ab252ac7868a920a619ff",
+    "keys": [
+      "course/1chvxi4"
+    ]
+  },
+  "스무 살": {
+    "sha256": "bb02a93704aac99643e38d22040a7b649d62a1d9160ef0dd7c42f5753379e44a",
+    "keys": [
+      "course/12arln5"
+    ]
+  },
+  "서른 살": {
+    "sha256": "fc6b5387fcbfd4ccf6422641a23a469038d8666ccef587d5262cb6fc8c630cee",
+    "keys": [
+      "course/1sp71lp"
+    ]
+  },
+  "축하하다": {
+    "sha256": "c2470e7c6cb60780f1f6c036cf0a5f3b71d3d5241be96df269e555441a84a305",
+    "keys": [
+      "course/164kix8"
+    ]
+  },
+  "얼마": {
+    "sha256": "d4cb2c4b945468a7e5eb098ff58040f9a86d0342d34f0ff529eb4705e148bfa7",
+    "keys": [
+      "course/o3r26h"
+    ]
+  },
+  "원": {
+    "sha256": "83b399b1d6876808ed00cee84efe31c46a3367ac97c785c04cb6fb5b14d9f9cb",
+    "keys": [
+      "course/nhfe33"
+    ]
+  },
+  "영수증": {
+    "sha256": "d4f8b666f7f59d5ab5e6fdc03b290ed91e4f141f8e09fe72e8917908785cb248",
+    "keys": [
+      "course/1jrczar"
+    ]
+  },
+  "전부": {
+    "sha256": "374e74a64352cb0648ebaae4464db8095b11a1e9f3633e926a718b90fcbf120f",
+    "keys": [
+      "course/jdnd7t"
+    ]
+  },
+  "계산하다": {
+    "sha256": "b580e5a6fc66bc33ea278233ab470fcc78cd3d5beba7ffc119500f407aef3faa",
+    "keys": [
+      "course/8m5r11"
+    ]
+  },
+  "오늘부터": {
+    "sha256": "3f655f6a1204e2f4205c49ecc9a66197910de5646e987005effbdfd7ea3752ed",
+    "keys": [
+      "course/13axh7t"
+    ]
+  },
+  "내일까지": {
+    "sha256": "df09268e4b28ba1ced13163de827e91345396ac32998e2958d86bc608679c334",
+    "keys": [
+      "course/15k2y7d"
+    ]
+  },
+  "여기서": {
+    "sha256": "6f9edfdd56f41a966d4a715242083efeedf0e2a1242263a7fdbf5090db9a29ae",
+    "keys": [
+      "course/4ptg3r"
+    ]
+  },
+  "거기까지": {
+    "sha256": "3c14ae0c0ecf05ea35af659acf835e66f7913a8c62030b663e88bb7dde5f33a1",
+    "keys": [
+      "course/7b9g15"
+    ]
+  },
+  "사흘 동안": {
+    "sha256": "359eed868ac18736611ba21eb3cdc5c4c6e5af638f19d2dee008328acae1d186",
+    "keys": [
+      "course/o8bcka"
+    ]
+  },
+  "맞은편": {
+    "sha256": "acf38b930ab045b738e97c4dbbb70fcc48642bc45bec0865ad2acb2626a103b6",
+    "keys": [
+      "course/1b4wa5t"
+    ]
+  },
+  "사이": {
+    "sha256": "067f3e8641511a460d03946a5888e09cb9f06a1d237095f0350a863ad687c745",
+    "keys": [
+      "course/1h1acrx"
+    ]
+  },
+  "골목": {
+    "sha256": "1c974290700bc90c9210cd72080b43f8b6c9010446ed977d728aeae2796d2524",
+    "keys": [
+      "course/7rojfe"
+    ]
+  },
+  "사거리": {
+    "sha256": "24501b50b354780b9215c385348b028d4cc1ad5402560f50a5b030933b1f8cd5",
+    "keys": [
+      "course/yyrn7b"
+    ]
+  },
+  "쭉": {
+    "sha256": "fbcf8ecb35220f0357902f837f49608789dcf6543a14de3c7cfccf8bcbed6038",
+    "keys": [
+      "course/1kht1lw"
+    ]
+  },
+  "대학": {
+    "sha256": "377e23c6767700d1a0b183e054454c4e39b56a111cb2fb4ff3ed8ab6dea13b07",
+    "keys": [
+      "course/aatdte"
+    ]
+  },
+  "공부": {
+    "sha256": "28656a03ef7559568dd92e3b9ded95581322be9a95da14dbd1bf1837395ee1ee",
+    "keys": [
+      "course/skt4xc"
+    ]
+  },
+  "주문": {
+    "sha256": "19dd1889770593f496d1d3f284362112cc19bfd5976de5a9f7e04092c79f7ef1",
+    "keys": [
+      "course/q6axq1"
+    ]
+  },
+  "예약": {
+    "sha256": "f2a63b71577aa5e9ba823eda92d023411d4f0f25c70ed55fea0789b5e873e696",
+    "keys": [
+      "course/1d02vi6"
+    ]
+  },
+  "약속": {
+    "sha256": "b540d456e8ad3c16b7dffd056a1dea5daebda096be55640f08aec4b48fcf094c",
+    "keys": [
+      "course/1vyndj3"
+    ]
+  },
+  "시장": {
+    "sha256": "e58ff2d06b7b13898508115ff8c949c506a76f6a36796a16d45c1b0e485c1f9d",
+    "keys": [
+      "course/145xgwq"
+    ]
+  },
+  "떡볶이": {
+    "sha256": "3dd8c7247dfc20d465b50a9502e2cdf97b77108de370d2abe1b13b677674896d",
+    "keys": [
+      "course/xzqfam"
+    ]
+  },
+  "멀리": {
+    "sha256": "329dcb33eb1ee8d163d55f0e64f6912421e70d6819144decc317faa7d1a60337",
+    "keys": [
+      "course/9p7k9"
+    ]
+  },
+  "자전거": {
+    "sha256": "5c33faddb3991ad2cb5605c1cacdc1d7446bc9792b8d2181751054c78359eb34",
+    "keys": [
+      "course/3mt643"
+    ]
+  },
+  "한복": {
+    "sha256": "6f08574b0123848c582c0ba7c094d6cf20ff195cad138913bb9aae7751d40de1",
+    "keys": [
+      "course/2wcmei"
+    ]
+  },
+  "입다": {
+    "sha256": "9243572b954a868eef0bb8ecfdac6e3120214400f51be266c3b04ac6d4ac2ab2",
+    "keys": [
+      "course/4pw1ik"
+    ]
+  },
+  "입어 보다": {
+    "sha256": "2f3c5722e55f83fa6f930dd923083cb0fd6eaf081aef378d6fe5949849ce0226",
+    "keys": [
+      "course/gs71t8"
+    ]
+  },
+  "나오다": {
+    "sha256": "f8c97c81efd2e9d1f2197e5c6aa460be829d132f44b55bcce5f54d7e445b51e1",
+    "keys": [
+      "course/jmqyhz"
+    ]
+  },
+  "이를 닦다": {
+    "sha256": "8893ad77419beef8070491c0179ca9130080023582f9b3362c8f918ba63efdf3",
+    "keys": [
+      "course/13gtw79"
+    ]
+  },
+  "끝나다": {
+    "sha256": "89288b2fdf67828f1a508617478f7ffa295fd5569d4d63e6fba5cd22587fb7ae",
+    "keys": [
+      "course/1pk2akc"
+    ]
+  },
+  "음악을 듣다": {
+    "sha256": "ce79efd4a0ae15205d0a757ddc2eba808b345473ae9a33bb64806b5e96070f37",
+    "keys": [
+      "course/x0somx"
+    ]
+  },
+  "걷다": {
+    "sha256": "6e2763099543e5aee8e16542a7e2ec53ca702d0278ba5784e91033aab55448d7",
+    "keys": [
+      "course/1lqv15i"
+    ]
+  },
+  "내일": {
+    "sha256": "0a50a994de36f626cfde95d757e6a0c4794daec6b88044c63ddd98eea5f8f1c8",
+    "keys": [
+      "course/heq6vh"
+    ]
+  },
+  "일찍": {
+    "sha256": "9ba964e16664f3bfa12c1dbbd8e7eee3f95ccc377378e5e95e7753108d096931",
+    "keys": [
+      "course/17m99tu"
+    ]
+  },
+  "예정": {
+    "sha256": "f1b1bb7e842cb99bf7a9606b98fb4bb23d767e2e71ff64c6b22fc7c73beeac0f",
+    "keys": [
+      "course/11wtts6"
+    ]
+  },
+  "표를 사다": {
+    "sha256": "44da8bc156273731a074ff4da5437d85f3d118ef362c52e5592ca04c54d79d74",
+    "keys": [
+      "course/ymubx3"
+    ]
+  },
+  "눈이 오다": {
+    "sha256": "1c3db3a27fbc6dfe07cf75dcfb7de327645f825b1832bafa16192bd1cf793dd5",
+    "keys": [
+      "course/rp7y7f"
+    ]
+  },
+  "전화를 받다": {
+    "sha256": "d49f0990ea39c53242bb22b6a09ab317fa98283da13c9c7933da39c11de6c9cf",
+    "keys": [
+      "course/dfm3ni"
+    ]
+  },
+  "수영하다": {
+    "sha256": "4cddf06c312fb413195d963c8242932b7c33704aea2b4e2e74800c07edc2e0ce",
+    "keys": [
+      "course/17ubw4u"
+    ]
+  },
+  "운전하다": {
+    "sha256": "2c91da123b68e8068270325c199fe6b04964c74ef52e1346deb37de05693dab1",
+    "keys": [
+      "course/u7kq6x"
+    ]
+  },
+  "아직": {
+    "sha256": "7129144625ac15b8decf97f36c6ff55524eee9ca14a061650160cdb7e5aedece",
+    "keys": [
+      "course/3odms6"
+    ]
+  },
+  "한 번도": {
+    "sha256": "9b46098e18bfcdda13f9b97999fe2f1d950f9b5a7d457de26eb66397a06fe06f",
+    "keys": [
+      "course/pwp0bh"
+    ]
+  },
+  "계시다": {
+    "sha256": "ceae771dc0e010b64fd088001332914350cb9000bc7270ec3657749cbe99914c",
+    "keys": [
+      "course/1v5izwb"
+    ]
+  },
+  "드시다": {
+    "sha256": "90d95aafced184193065e2cef6745cfde0705e19ec50ca2bc5d7812306b80a01",
+    "keys": [
+      "course/hrf92r"
+    ]
+  },
+  "주무시다": {
+    "sha256": "f2edd8837854e9cf49920d2849c9a3efe281c437d580c4ec91be013214a51e28",
+    "keys": [
+      "course/1wllf9x"
+    ]
+  },
+  "드리다": {
+    "sha256": "9385266845c58ea01a6f39d9a1926aa3ea9c12d41d715749d47d9002e02af40b",
+    "keys": [
+      "course/s53bj7"
+    ]
+  },
+  "성함": {
+    "sha256": "d54b5ff2b0a75baf5196ba170f53c8d78d86a997a229f2bc8f2dfcdbada65b75",
+    "keys": [
+      "course/1i4ynx8"
+    ]
+  },
+  "댁": {
+    "sha256": "949351f43dfa549eb7acaa945f8f2ce306a898810149a3123698a16c650ee689",
+    "keys": [
+      "course/xmaa4"
+    ]
+  },
+  "봉투": {
+    "sha256": "9805b20710e5a76e165fd2f1247eb7cf9f62a84fa5f76fd3fa1bac8de2eec10f",
+    "keys": [
+      "course/1jwhvh4"
+    ]
+  },
+  "데우다": {
+    "sha256": "7d75767d44d62c2c313364e537d03438713ecbae9846cc3686515b3b02ca3b6f",
+    "keys": [
+      "course/9l8vgr",
+      "word-12"
+    ]
+  },
+  "포장하다": {
+    "sha256": "8254a169c77365e53b9e42bcadbc01e5da91f2b70a74f9de55e1fab4c279dd5b",
+    "keys": [
+      "course/1rvpgk6",
+      "word-11"
+    ]
+  },
+  "사진을 찍다": {
+    "sha256": "b2adf39cc2772a0af8cc3531540bf48539527e6f0aa07a5bef320c393d323a36",
+    "keys": [
+      "course/17xb1c"
+    ]
+  },
+  "얼음": {
+    "sha256": "98965c08ad26bb5caedb8873e9837468802052c1b827f223a332c5921f693df2",
+    "keys": [
+      "course/1oihrx1"
+    ]
+  },
+  "넣다": {
+    "sha256": "17afb7cf77e5954c744162e8e277cf183d3a1512799b12b835dcc24cf04ea65c",
+    "keys": [
+      "course/1i2dohu"
+    ]
+  },
+  "천천히": {
+    "sha256": "f4f77cb5f92191ac48fb5786e697e82fb6f5441d6b35d5d417f8ad9c169bfe3e",
+    "keys": [
+      "course/14ju3xz"
+    ]
+  },
+  "산책하다": {
+    "sha256": "12097d108f7cce105a5a15a3c5eb7888d904e6ee695f3b511a6ea98520cb86ba",
+    "keys": [
+      "course/estiua"
+    ]
+  },
+  "잠깐": {
+    "sha256": "84f93568f3bc5e171ce323b5636902abe5e777b83a3f071f66a03f56fe271b9d",
+    "keys": [
+      "course/1ovp5z1"
+    ]
+  },
+  "쉬다": {
+    "sha256": "343a07312926c5b29df84e7c7c7d774f5a5c294f1f853a0fe4e3a18661ed994f",
+    "keys": [
+      "course/e3xikd"
+    ]
+  },
+  "다음에": {
+    "sha256": "3b91d78e4632b43a69181fe2cddc3714dc2f105d54c09bc95157991698b007b2",
+    "keys": [
+      "course/1r6iimf"
+    ]
+  },
+  "길이 막히다": {
+    "sha256": "0b54a0e647c2977592052da5233b625e90a101d9e782e5ce2b4bead0d3d26a30",
+    "keys": [
+      "course/yts80a"
+    ]
+  },
+  "늦다": {
+    "sha256": "5ca844bce2045152120fc9af718d74d626d621aee1d11241291b60733554d352",
+    "keys": [
+      "course/1npxo93"
+    ]
+  },
+  "멀다": {
+    "sha256": "2d0a30692e0146d0a9d0ab32a620821f829c185f4cd346b1bc9f6a3a70d1b5cc",
+    "keys": [
+      "course/1jqr71d"
+    ]
+  },
+  "가깝다": {
+    "sha256": "77512e9b825981a23caa457e5182c04c8f2c41da744aaba72c8658d50fb9db7b",
+    "keys": [
+      "course/1l02uxy"
+    ]
+  },
+  "더": {
+    "sha256": "27afcdd7a9c91c943a8a7f0a6b4a0339bc39042913e78f0e237d733f62cc2293",
+    "keys": [
+      "course/1ltalvn",
+      "piece-45908"
+    ]
+  },
+  "덜": {
+    "sha256": "83c698463d657497ce7a923e284b63a17bcc5d371fdd864441fc405d256e3f96",
+    "keys": [
+      "course/1o17fff",
+      "piece-45916"
+    ]
+  },
+  "들어가다": {
+    "sha256": "92a9bbc6b1279337321187fdd9793e66612861f25e2908e63b3bb9c71a0a9b0d",
+    "keys": [
+      "course/1iuek2p"
+    ]
+  },
+  "보여 주다": {
+    "sha256": "447dbb7a7f1c218f82f134daf2386f5c949ebcfb4b89f001e4ece9a5b1cda139",
+    "keys": [
+      "course/10obcdb"
+    ]
+  },
+  "미리": {
+    "sha256": "825339262b9e7a3cff5b9c865ebfb009be53cca4c9647bfdcd30b3d10f487567",
+    "keys": [
+      "course/q0wlrl"
+    ]
+  },
+  "예약하다": {
+    "sha256": "a304361ee6fdb8b54c72e38e8ef8aa951f05c977e162efecff20b805a1b0663a",
+    "keys": [
+      "course/9tt8jm"
+    ]
+  },
+  "따로": {
+    "sha256": "89fbee11608b74af2dd561a68c5b54343bfda8bc1b8e4f6d7d6864c269b77d31",
+    "keys": [
+      "course/nfbg5l"
+    ]
+  },
+  "벗다": {
+    "sha256": "47b77fdb4641b055c49b236dfab3cc69c0cff5fe4f457df1ca9f0190fb4d862d",
+    "keys": [
+      "course/1ahs4ja"
+    ]
+  },
+  "덥다": {
+    "sha256": "1e87559c09f619c63ca47b1eae8810344ea2711b6373ddf352763b7e9f172710",
+    "keys": [
+      "course/19pdy6k"
+    ]
+  },
+  "돕다": {
+    "sha256": "b9afe4873655374835b244e32667b5e92184cd84b51b9313c61e64ad164507f2",
+    "keys": [
+      "course/1hv5lto"
+    ]
+  },
+  "모르다": {
+    "sha256": "f76d5acc4a48edceddedce105bf142f8b40312f924359d2fb632f2fdcc5b360a",
+    "keys": [
+      "course/yq207b"
+    ]
+  },
+  "부르다": {
+    "sha256": "1db492b96591fdfa12337bad5017f69501896cc43f46e8c096fc6f636bd413cd",
+    "keys": [
+      "course/1iyaiof"
+    ]
+  },
+  "낫다": {
+    "sha256": "c026b862a331f723059634a36b9bdf23467a38014d23bcc1dad18373e5d79ba5",
+    "keys": [
+      "course/1e3veiy"
+    ]
+  },
+  "빨갛다": {
+    "sha256": "224688dbfd6f868545720a065c5d0737eb9e1efc9612886e4da14080830803a5",
+    "keys": [
+      "course/mf37pc"
+    ]
+  },
+  "쓰다": {
+    "sha256": "d9415796661c446df555d66586ca2920428051a8e6806fdb0a9a66739d029a6a",
+    "keys": [
+      "course/a1wij5"
+    ]
+  },
+  "바쁘다": {
+    "sha256": "d93340d6bdb2ec802cb56a22c7d28c7f1b147b21527645ca849c2b9a0c0547a6",
+    "keys": [
+      "course/1ltkkov"
+    ]
+  },
+  "이거 누구 가방이에요?": {
+    "sha256": "07dc0f3d2afd361e177269bbcbf0cd9cd29f4f69a5de2ef9df8e7767c2d68057",
+    "keys": [
+      "course/g6djfr"
+    ]
+  },
+  "제 가방이에요.": {
+    "sha256": "86ce7baf27e5a330ae248e643e724553e6e72796dd91d3229167cc2a10ff93e2",
+    "keys": [
+      "course/16bf44s"
+    ]
+  },
+  "이거 오이예요?": {
+    "sha256": "632796b1d787736e75f068b6ea1d9b0b8a408450965104bc70e6dabf92a7e39f",
+    "keys": [
+      "course/1o9uf7c"
+    ]
+  },
+  "네, 오이예요.": {
+    "sha256": "45c18036f715e270d261548d37dde974417524757e198749325262993f90904d",
+    "keys": [
+      "course/1w6dz33"
+    ]
+  },
+  "우유 어디 있어요?": {
+    "sha256": "42546585b2b5e7dd9e936c73d678303ad2793695d330d3c2263a1834d23d8524",
+    "keys": [
+      "course/v6zs8o"
+    ]
+  },
+  "여기 있어요.": {
+    "sha256": "4c4fabec3dfb76a4ac0f20770a56c470962e26852ea250f17900cd6dedd0ae1e",
+    "keys": [
+      "course/wipoil"
+    ]
+  },
+  "어디가 아파요?": {
+    "sha256": "abf237873e04deef945313b505f948150ab9882f76d861e1281c6629bacebd86",
+    "keys": [
+      "course/nssn44"
+    ]
+  },
+  "아기가 자요?": {
+    "sha256": "b43dbcff2ec4b055998b603b1eb6f1bc5f3d0d34ebb75e4d57bd9019620fb5ea",
+    "keys": [
+      "course/kwilni"
+    ]
+  },
+  "아니요, 아직 안 자요.": {
+    "sha256": "a843163bfe42cc6e5b274d5988b00b092428288e37ac5205b135b6bf20f0715e",
+    "keys": [
+      "course/1vjioci"
+    ]
+  },
+  "이거 두부예요?": {
+    "sha256": "9efa783a4b5cf9c750f00af3333d5481e6768c3e8358d7df4852f931caeab963",
+    "keys": [
+      "course/1hnkog"
+    ]
+  },
+  "네, 두부구이예요.": {
+    "sha256": "f775cc7922f6954a43b2b88aec991ea500763ca7f3bdc87c98d2f9cd1548dd1c",
+    "keys": [
+      "course/ct8gbj"
+    ]
+  },
+  "택시 탈까요?": {
+    "sha256": "c7dfa838b982571a564e9ca4692dabf4ff61185de26afc118a37fce7170b86ac",
+    "keys": [
+      "course/1473rg1"
+    ]
+  },
+  "네, 택시 타요.": {
+    "sha256": "13d79d136b2ebbe59af67f147c5d83b2c9c3308195863731b8c1844cfbca7a7a",
+    "keys": [
+      "course/ygzqvs"
+    ]
+  },
+  "이 빵 비싸요?": {
+    "sha256": "2007a483d35b0968640580a5f16c67f629cf47bce219cbbaf94de78a4c9e2166",
+    "keys": [
+      "course/szmmvt"
+    ]
+  },
+  "아니요, 아주 싸요.": {
+    "sha256": "55f9ee9cc15a5c13a296f09b9b79db1d71b12d2d4eefb13fdbc8fec0d6b21e3d",
+    "keys": [
+      "course/1u0hi8h"
+    ]
+  },
+  "표를 예매했어요?": {
+    "sha256": "eb8bdf9e5f42fac69fc4f0d30f667a648a9ac2d4a601bd687a6e60d00cc55d2e",
+    "keys": [
+      "course/1mpemkq"
+    ]
+  },
+  "네, 어제 예매했어요.": {
+    "sha256": "9d6dc141d7639ef7cd8b6f5c8e67b5a26d732ef54515c7176332e8057dcc982e",
+    "keys": [
+      "course/iacs4v"
+    ]
+  },
+  "의자 위에 뭐가 있어요?": {
+    "sha256": "4c7a654bf6e52f58e00d0d3166e81275ff21934d5f5a3b4d8ac5220d05b7e902",
+    "keys": [
+      "course/1pr0xmi"
+    ]
+  },
+  "과자가 있어요.": {
+    "sha256": "05eb58a7361bb651886756a045254773bb271b0ba9226736c613383502b76c51",
+    "keys": [
+      "course/1sbkcx3"
+    ]
+  },
+  "물 더 드릴까요?": {
+    "sha256": "1a2cd770b2cac3d7998b382388e5ae675a47de7c68bb04c8b5de71b404aef506",
+    "keys": [
+      "course/1azpec6"
+    ]
+  },
+  "네, 한 잔 더 주세요.": {
+    "sha256": "1b011fe6fb3cca3b8b26f80cc1a19237137d84f0af866878ceaf910ab0f77123",
+    "keys": [
+      "course/phk4tp"
+    ]
+  },
+  "산이 보여요?": {
+    "sha256": "b51f57a2294194c2c14b5695fe8d2f7af434c84956247b9086e54018058f49ff",
+    "keys": [
+      "course/kibpiu"
+    ]
+  },
+  "네, 방에서 보여요.": {
+    "sha256": "9adf66e3d0aeed4388d0fb64d95ae364eec3abb6dd20d339815ccb1915720792",
+    "keys": [
+      "course/tkcup8"
+    ]
+  },
+  "국 더 드릴까요?": {
+    "sha256": "d2dfe525987be1b0ccab2cadc73ed3ed68afad7192e48327d0c697348a7af6d7",
+    "keys": [
+      "course/sebjft"
+    ]
+  },
+  "아니요, 밥 좀 더 주세요.": {
+    "sha256": "7dd837e251a72fe1210218cd9fa8e012225848b3f3a5a5838e46beb97919f586",
+    "keys": [
+      "course/zc9flc"
+    ]
+  },
+  "지금 뭐 해요?": {
+    "sha256": "9cc28cd71da37617027832bd035ff55e3a7706235748ef31c5d79f94c656ff6e",
+    "keys": [
+      "course/1sktr14",
+      "prompt-35"
+    ]
+  },
+  "여기 앉아서 책을 읽고 있어요.": {
+    "sha256": "3d2d7542be4bc1f5f4088626a1f36b00d885120ef2ab400d4882c716c23dae2a",
+    "keys": [
+      "course/kgg3fy"
+    ]
+  },
+  "거기서 뭐 마셔요?": {
+    "sha256": "5fb5634376b59dffbc6d425f7609712911577c9441c92189c2bcb13103e81545",
+    "keys": [
+      "course/1ubw2d8"
+    ]
+  },
+  "커피 마셔요.": {
+    "sha256": "6d3b7890344acbc2de76bb647e171f213be88c0be06ac64b11db88ac7b5d0533",
+    "keys": [
+      "course/spjvuh"
+    ]
+  },
+  "저기 달이 보여요?": {
+    "sha256": "585c4c8b735b028b2d1ecdaa2089d0b9b64e0e157374ed3f5cfef433abcb286d",
+    "keys": [
+      "course/1ug39lw"
+    ]
+  },
+  "네, 정말 밝아요.": {
+    "sha256": "7f470ae71ee4aa20a6fe45c95026c24298ac68ef22216a380054d4124f7b75ee",
+    "keys": [
+      "course/pyu23x"
+    ]
+  },
+  "네, 여기 앉으세요.": {
+    "sha256": "d66fcfd6bfb1729b640fa1a8b64544e999bf9b00960052aa629537edc672f994",
+    "keys": [
+      "course/19wumui"
+    ]
+  },
+  "다음 역이 어디예요?": {
+    "sha256": "71cf08aa42b149a6e883f60e5b2634ddcf2628094da1d9cc6b274db3d22f25e4",
+    "keys": [
+      "course/1ggf2p7"
+    ]
+  },
+  "다음 역은 신림입니다.": {
+    "sha256": "f57886851c92695e05a28e4966da490352259b58d03b9408663f19725197c328",
+    "keys": [
+      "course/wjb0c5"
+    ]
+  },
+  "식당 예약했어요?": {
+    "sha256": "7b4c14e607da62e9bb150f7b2852d39858470b8a02d67f9c67a1f1114c1c397e",
+    "keys": [
+      "course/1spfegb"
+    ]
+  },
+  "네, 일곱 시로 예약했어요.": {
+    "sha256": "bb8fc99694ed58dc5ecabc09a2150626e0a2c70e21162a9270bee18e55e0fda4",
+    "keys": [
+      "course/1x799cp"
+    ]
+  },
+  "내일 같이 해돋이 보러 갈까요?": {
+    "sha256": "3e3d18d5aedd2148720df62282ecce530d5c7e63b8d9eec46607600542b7569a",
+    "keys": [
+      "course/1kv9aqc"
+    ]
+  },
+  "좋아요! 같이 가요.": {
+    "sha256": "e6ac2243581eccc62f4ac4c177220477d93384fd35ffc1a3540ee3e8d1e5a60a",
+    "keys": [
+      "course/ut7ucg"
+    ]
+  },
+  "잘 먹었습니다. 안녕히 계세요.": {
+    "sha256": "96d6ee9cadaf457c98ef13d07979d0e1f258df99a861d4c1cfe1cf38d29e8c43",
+    "keys": [
+      "course/1pe5z0o"
+    ]
+  },
+  "감사합니다. 안녕히 가세요.": {
+    "sha256": "d8bbaf0d2634f317e8ef8f06c3131d535afdef1aeb6c6ffb74b61c8a26dc6c8d",
+    "keys": [
+      "course/5hccor"
+    ]
+  },
+  "누가 커피를 마셔요?": {
+    "sha256": "7b5b43c5f7ed5d03363ee3ab2872cf60494ae7239a6a2af0336be0bad1af8250",
+    "keys": [
+      "course/xhexhy"
+    ]
+  },
+  "제가 마셔요.": {
+    "sha256": "c7f1763b2f1e2f946872f0aabae23fddfbd5b4de3ecec3728920020d9c6d8f8e",
+    "keys": [
+      "course/as9qn1"
+    ]
+  },
+  "안녕하세요. 저는 민수입니다.": {
+    "sha256": "62e2a01a09bfb7425217faf8a38e2acefeabb1007e71178f44abd2146378c1e0",
+    "keys": [
+      "course/1gxy6vz"
+    ]
+  },
+  "저는 유나입니다. 만나서 반갑습니다.": {
+    "sha256": "a24de1c410146d685c217c00312cec8016dbc34f5a44d30689679fc28fd920af",
+    "keys": [
+      "course/4u4t9s"
+    ]
+  },
+  "여기가 한국어 교실이에요?": {
+    "sha256": "121904b75f0ea36fdd38ee8db0ff5484b10c28ade727b822ada2ca002ac2a5b3",
+    "keys": [
+      "course/rrfl3"
+    ]
+  },
+  "네, 맞아요. 들어오세요.": {
+    "sha256": "fbd572eb73d7a5243b08cc1a034b5332c2978b995eff5ddf94f1932d1c683025",
+    "keys": [
+      "course/78bukr"
+    ]
+  },
+  "이게 유나 씨 가방이에요?": {
+    "sha256": "6c1f63c2476864add404e10815864a6b692db2694ce95f1f885b59788e2b9380",
+    "keys": [
+      "course/bk7fl7"
+    ]
+  },
+  "아니요, 제 가방이 아니에요.": {
+    "sha256": "d314c835a3293ccb4ea58e0388448ee23b261d650416085f33e42881c7b8a897",
+    "keys": [
+      "course/5pmxo2"
+    ]
+  },
+  "오늘 수업은 뭐예요?": {
+    "sha256": "0b9dfb54c3aee992310b81c50cdfe9de8771a0d40f5edcf86410fc0102eacb8f",
+    "keys": [
+      "course/1h5xeul"
+    ]
+  },
+  "오늘은 한국어 회화예요.": {
+    "sha256": "a2bd2ffbfb122b1ef429d268bee41d6cbf5ff066690eb1e78edc5ed93fd1a61a",
+    "keys": [
+      "course/1fenjjc"
+    ]
+  },
+  "이 가방이 좋아요, 저 가방이 좋아요?": {
+    "sha256": "d7a9e91d14ef61fa1548ca9e8956a9439aeb3b8679449b038fc619fc30a355ae",
+    "keys": [
+      "course/1c7b5sa"
+    ]
+  },
+  "저게 좋아요. 저걸 주세요.": {
+    "sha256": "58aa66f60e66d4cd32d9aa3ddb49440bbdab05eab441803757b15288f6c9f32a",
+    "keys": [
+      "course/1wqrwjk"
+    ]
+  },
+  "내일 몇 시에 어디서 만나요?": {
+    "sha256": "9c8306ddf959431b3813051c61349e3efdc72d87e5ae4c9b9c703a7a27499c26",
+    "keys": [
+      "course/1yzbl2l"
+    ]
+  },
+  "두 시에 역 앞에서 만나요.": {
+    "sha256": "f722a2c3434d091600390e3f894831cca2659b4c92447a5af5f8a8ea70b4d650",
+    "keys": [
+      "course/1fckm9y"
+    ]
+  },
+  "혹시 교통 카드 있어요?": {
+    "sha256": "66dbad9ccec9e6204ad96cf5fb9746267dfc0e3a676b8821e66cc86c744d080c",
+    "keys": [
+      "course/1u7jq06"
+    ]
+  },
+  "아니요, 교통 카드는 없어요.": {
+    "sha256": "d4ef8902e816866be13841d708ee9c60d8918e24cde413c0d56c507e5aaaf69c",
+    "keys": [
+      "course/m6jdqc"
+    ]
+  },
+  "유나 씨는 누구하고 살아요?": {
+    "sha256": "ed5a2ed8d0da0f12ae102df01f9d2b66629f2ede34883a3d37a6642d18c44288",
+    "keys": [
+      "course/1tvcbfy"
+    ]
+  },
+  "부모님하고 오빠랑 같이 살아요.": {
+    "sha256": "a04da5a936df13a2513568d28f93b5c1eb74ec56efda67715bd961d85333a7ab",
+    "keys": [
+      "course/hsq0m5"
+    ]
+  },
+  "수업이 끝나면 어디에 가요?": {
+    "sha256": "da17469248122fd911e5f5a5116dd94416f30367ba39302289092b122bdd3e83",
+    "keys": [
+      "course/127wo00"
+    ]
+  },
+  "도서관에 가요. 거기서 공부해요.": {
+    "sha256": "94eb386e116217168f90f8e8e7076b3f654ef0d06d4c691217aaabd609d1decc",
+    "keys": [
+      "course/2ydxc6"
+    ]
+  },
+  "어제 본 영화 어땠어요?": {
+    "sha256": "f5ff7562f772f95244ea9cddf9e8fbb7fedfcee843e3edbe8722c1e4590e34e2",
+    "keys": [
+      "course/ng0btj"
+    ]
+  },
+  "재미있었어요. 또 보고 싶어요.": {
+    "sha256": "9b2f70f9f166015011c551b552d113b619d3f913a41346e4a9bc8a81be1b19a3",
+    "keys": [
+      "course/uptbux"
+    ]
+  },
+  "어느 빵이 제일 잘 나가요?": {
+    "sha256": "4875b2c685ccc43349e1d6adda2a71a019038c129f3031dc977436a0e6372b60",
+    "keys": [
+      "course/kr2qan"
+    ]
+  },
+  "이 작은 소금빵이 제일 인기 있어요.": {
+    "sha256": "971eadf69f44e257712d5e397ab95fb5401790dc8909e4f27006ab0b40883b5b",
+    "keys": [
+      "course/1kfylg1"
+    ]
+  },
+  "이 버스는 공항에 갑니까?": {
+    "sha256": "f9a159e70755cc2ade3a21c57e04a23b3269f3df037997a7e8054f0ef9931d1f",
+    "keys": [
+      "course/emivir"
+    ]
+  },
+  "네, 공항까지 바로 갑니다.": {
+    "sha256": "44fae2829078779b9ee5fe2de2c85c5257117f81fd3608da24446bc2dbe36120",
+    "keys": [
+      "course/l6akiq"
+    ]
+  },
+  "점심은 보통 어디서 먹어요?": {
+    "sha256": "98326299eda2e2195cefd760e615e48787f998f7cddb92323d1cddf4a1eb95f2",
+    "keys": [
+      "course/1yysosm"
+    ]
+  },
+  "회사 근처에서 먹어요.": {
+    "sha256": "5b824a3545e199f3fd8f2f975e0a2c13ca80786bbc60d9a39440447114e762bc",
+    "keys": [
+      "course/phl5ha"
+    ]
+  },
+  "지금 어디로 가요?": {
+    "sha256": "00346c62a98558b93aef99d7a322436db114771c11ed08d0f0bd0fa81abebb51",
+    "keys": [
+      "course/3da7q8"
+    ]
+  },
+  "역으로 가요. 친구가 기다려요.": {
+    "sha256": "52db00c1a1ce749c76bf94979473b3784c53eb0d22c7a86a4207db1425ad7e3d",
+    "keys": [
+      "course/16ats54"
+    ]
+  },
+  "누구한테 꽃을 줘요?": {
+    "sha256": "bfb5f498f2d915532c4de655d970f3d4620a62496e872eed1bd2fd7530c80849",
+    "keys": [
+      "course/ubvwkp"
+    ]
+  },
+  "오늘 엄마 생신이라서 엄마한테 드려요.": {
+    "sha256": "c970f2c0f38e7538bbdfb49a8c2ec74733195692dcdc86a25f7f502b1967d090",
+    "keys": [
+      "course/gfeb52"
+    ]
+  },
+  "여기서 호텔까지 어떻게 가요?": {
+    "sha256": "802105b564f89b972c205f75f97cae89e8668160404903671229ca72f419abf9",
+    "keys": [
+      "course/yc4hz7"
+    ]
+  },
+  "버스로 가요. 다음 정류장에서 내리세요.": {
+    "sha256": "57bc5739e12a49ab6d23c1ff83e067234e036940b53881b0c8f21fb3cce33aa4",
+    "keys": [
+      "course/j5nnvx"
+    ]
+  },
+  "오늘 저녁에 같이 영화 볼까요?": {
+    "sha256": "d336bf33a9d250975f05b598e29a0505e854e4210642b88a8b4554cf41ec0de2",
+    "keys": [
+      "course/1ho5xqr"
+    ]
+  },
+  "미안해요. 오늘은 일이 있어서 못 가요.": {
+    "sha256": "87f24e88ab7642859448bf7e96a16042bdf56c376cb1befb8e3c7a0eeabccfe4",
+    "keys": [
+      "course/t5yipo"
+    ]
+  },
+  "어제 퇴근하고 뭐 했어요?": {
+    "sha256": "a5d6f58b11970d748c5d9b9d7bd182309022263d728ae2ec2ecab0ff56a70087",
+    "keys": [
+      "course/bd1x2w"
+    ]
+  },
+  "집에서 저녁을 먹고 영화를 봤어요.": {
+    "sha256": "a0589d15259c02f865bc5f3b52fd4ced8e2cfaeb415af8b803830f6e64980522",
+    "keys": [
+      "course/vszlft"
+    ]
+  },
+  "몇 번 출구에서 만나요?": {
+    "sha256": "1cb2e203ff24feac9ec14472f295695b3ed49c6cef1741ede786a8c061edf74e",
+    "keys": [
+      "course/1lnodcr"
+    ]
+  },
+  "십이 번 출구에서 만나요.": {
+    "sha256": "e4c96b22378276f93ee415a9a418199b8808b92ce9015160ba04d4f1709412c0",
+    "keys": [
+      "course/11i2aq"
+    ]
+  },
+  "빵은 몇 개 드릴까요?": {
+    "sha256": "8785dad47720b27a0ea5bae37365801ead227ae48af1cdb4439aaf90b25ef9be",
+    "keys": [
+      "course/jgri3w"
+    ]
+  },
+  "네 개 주세요.": {
+    "sha256": "bdf685e4a53e10207c3d1120f8ab7176c4a7f24ec45fed91e74717d0a6b066cd",
+    "keys": [
+      "course/idgpwj"
+    ]
+  },
+  "음료는 뭘로 하시겠어요?": {
+    "sha256": "0f0caf9f84e5bab4d91b1ad45ee91e48094e63c391a38fa6db7d7ff3b12751f5",
+    "keys": [
+      "course/4ztksy"
+    ]
+  },
+  "라테 두 잔하고 차 한 잔 주세요.": {
+    "sha256": "171608f40a4930262a95954e5aef153eb75fcac28b32b6dd6e7ebcd410e65c7c",
+    "keys": [
+      "course/ly1ot9"
+    ]
+  },
+  "내일 몇 시에 만나요?": {
+    "sha256": "a26e5ff8153969d113492bd47efa01a731484ae05f7881ed9625cb5316d57177",
+    "keys": [
+      "course/vnq3c9"
+    ]
+  },
+  "오후 네 시 반에 카페에서 만나요.": {
+    "sha256": "ad02cc76a767fb7ea90df3ade738ff2f9c8fc8348b3253c846919e61d4609ecb",
+    "keys": [
+      "course/14htbh5"
+    ]
+  },
+  "다음 주 무슨 요일에 시간 있어요?": {
+    "sha256": "8de0082cae2842c003ae68dad297f05c47cb20880e6fa2f00fe62e4ffe958cc7",
+    "keys": [
+      "course/np4552"
+    ]
+  },
+  "수요일하고 금요일에 시간 있어요.": {
+    "sha256": "5aeac7e778f61307b4a9b41183bb1a1ee2824f4c1d1ad48ff5964325c00bdfaa",
+    "keys": [
+      "course/1menqdn"
+    ]
+  },
+  "이번 생일에 몇 살이 돼요?": {
+    "sha256": "55137df45ab7ca7fa8fe682c4ef06c920eff172e37ed12597136c842cbb3d5c4",
+    "keys": [
+      "course/ndxqyo"
+    ]
+  },
+  "스물한 살이 돼요.": {
+    "sha256": "dcaa32b6dbef0d781ba6415a743d0e70ce8512be19c0b23f164a11078db543bf",
+    "keys": [
+      "course/pumqbr"
+    ]
+  },
+  "모두 팔천 원이에요. 어떻게 결제하시겠어요?": {
+    "sha256": "0b19a17126f7442167d9222be5054c3b3c4df31964f3e35476c2df903c835fc7",
+    "keys": [
+      "course/11jsrrz"
+    ]
+  },
+  "카드로 할게요.": {
+    "sha256": "221893dfc0b9fd40afe7f5e09d90521036cfd95a3c253a3a2e4e5f63811c8cc2",
+    "keys": [
+      "course/146amzr",
+      "scene-611"
+    ]
+  },
+  "공항에서 서울역까지 얼마나 걸려요?": {
+    "sha256": "d490f063faabecaf56eb1ac558bf17a607fcf000416aaa1bdc4908be62cf4c0b",
+    "keys": [
+      "course/1wx1elh"
+    ]
+  },
+  "기차로 사십 분 정도 걸려요.": {
+    "sha256": "f31d96a150a627c2774a0e5c6839ff8236419bedc0cf23c79f5d0b66605a7922",
+    "keys": [
+      "course/1m8au37"
+    ]
+  },
+  "실례합니다. 우체국에 어떻게 가요?": {
+    "sha256": "7fb96295eaf4a2dbcb5fcbc34ae44db294309f4eb249632479fb4be24b2ab65b",
+    "keys": [
+      "course/15myxyx"
+    ]
+  },
+  "쭉 가다가 사거리에서 오른쪽으로 도세요.": {
+    "sha256": "530d6cb9e6ea6f19aa934311d9fe45b8953d4c6aa7da18bf80f39e0fb6e9f347",
+    "keys": [
+      "course/16b9dcj"
+    ]
+  },
+  "몇 시에 어디서 만나요?": {
+    "sha256": "40e0e8c6aeb347b6981b94da6254bc13ebb1b6ba414f59bd30c4b402c352dbab",
+    "keys": [
+      "course/1q5ppvb"
+    ]
+  },
+  "두 시에 학교 앞 카페에서 만나요. 제가 먼저 주문할게요.": {
+    "sha256": "985d30387fdc05f358273bacec1a05e3985f992025d406c121b7d9253578d77b",
+    "keys": [
+      "course/1vh9jew"
+    ]
+  },
+  "제주도에서 어디에 가고 싶어요?": {
+    "sha256": "37e4f7016a01a19766f63f52e0b955b355da4257cff972c577c6799b26808666",
+    "keys": [
+      "course/1p5pbj8"
+    ]
+  },
+  "바다에 가고 싶어요. 거기서 일출도 보고 싶어요.": {
+    "sha256": "30f8912a058bf42e708aad6636add171cc160e0ad7e9687c080c076da5631630",
+    "keys": [
+      "course/1lclan7"
+    ]
+  },
+  "지금 뭐 하고 있어요?": {
+    "sha256": "581c32b01b4725a1e043177dae2c8c71bea5831de52fa888a8346576530ae59e",
+    "keys": [
+      "course/khy34o"
+    ]
+  },
+  "짐을 싸고 있어요. 다 싸고 나서 전화할게요.": {
+    "sha256": "f3b00030998bd78c18a2d89919fa113ca110ac7ee84d8cf966d704f3e021b892",
+    "keys": [
+      "course/nrasdf"
+    ]
+  },
+  "주말에는 뭐 할 거예요?": {
+    "sha256": "79f3b952de7b1d787412ec6263e93c491eeacec0a3f3fbc96245a4b7586bcef0",
+    "keys": [
+      "course/1vzasmy"
+    ]
+  },
+  "기차를 타고 강릉에 가려고 해요.": {
+    "sha256": "32e1972382d3b36a93731e8a5b952f1de5e76b002a770ff480485237923689d2",
+    "keys": [
+      "course/1rduxix"
+    ]
+  },
+  "한복을 입어 본 적이 있어요?": {
+    "sha256": "81e563c82a9e0dbc5be70b56c55671eaa483fb3e90923477d699e9ac159a0914",
+    "keys": [
+      "course/80mclp"
+    ]
+  },
+  "아니요, 한 번도 없어요. 여기서 빌릴 수 있어요?": {
+    "sha256": "3a4ba0391a0155a847ffe592883facd91f6241afeabe0fc6f7ce6ee960156e54",
+    "keys": [
+      "course/gt1hg4"
+    ]
+  },
+  "점심 드셨어요?": {
+    "sha256": "95b38cdf5701c074ff5623d643f0a03ba948b028d0c008ffbf6ff91d4141e7f5",
+    "keys": [
+      "course/xk7xh4"
+    ]
+  },
+  "네, 조금 전에 먹었어요.": {
+    "sha256": "77b268c60eca928650f55d6514660270ded076fdf7a4b662981818b8416c402f",
+    "keys": [
+      "course/10mrjzw"
+    ]
+  },
+  "드시고 가세요?": {
+    "sha256": "f91d0565bcca42e3f40c393f5aa3be5d744c903a1c87c5afbc03aa0a1dfddac8",
+    "keys": [
+      "course/1aevol8",
+      "scene-420",
+      "prompt-56"
+    ]
+  },
+  "아니요, 포장해 주세요.": {
+    "sha256": "9a91ad45082c59ac3cad0c13cfdcfebb552ff7eca03738b01e15b97221084e25",
+    "keys": [
+      "course/grjsme",
+      "scene-422",
+      "reply-56"
+    ]
+  },
+  "저녁 먹고 한강에서 산책할까요?": {
+    "sha256": "74d9b1edfb04ffb4c632b354d419fc05bf01669a31cc6337258604734ddd48c4",
+    "keys": [
+      "course/jl2xj0"
+    ]
+  },
+  "좋아요. 일곱 시에 역 앞에서 만나요.": {
+    "sha256": "7e81366f321d2ed9930c5881905e8d042957ad5ec1d34788ce340bd9fc8e63c7",
+    "keys": [
+      "course/1dji5ga"
+    ]
+  },
+  "이 식당은 어때요?": {
+    "sha256": "f22f83fb25c906a198bdf414742c3ff5ef844e799b15d9ebbd49ecbfbf85ed2e",
+    "keys": [
+      "course/njeqzu"
+    ]
+  },
+  "맛은 있지만 줄이 기니까 다른 데 갈까요?": {
+    "sha256": "225e660a07a086c3ed595ac344821b15137d40f475b9503d577fe7d19111cd28",
+    "keys": [
+      "course/150xbfb"
+    ]
+  },
+  "들어갈 때 신발을 벗어야 돼요?": {
+    "sha256": "c0b6690c210dd9263d1ae7cc07da673d369c5a1d3ad0c8337053124ff5dff531",
+    "keys": [
+      "course/18709p7"
+    ]
+  },
+  "아니요, 안 벗어도 돼요.": {
+    "sha256": "99656d393f83eebd95d68e4a8f3a40e56c89e02d1f3a99cdc1c19eaaf901e263",
+    "keys": [
+      "course/1nyk2tq"
+    ]
+  },
+  "숙소까지 걸어가실 거예요?": {
+    "sha256": "a2686844c05ff151ac719b3b224eec8a93e742d2c0e08fa4116a8174c200d926",
+    "keys": [
+      "course/6r6pvx"
+    ]
+  },
+  "아니요, 너무 더워서 택시를 타고 싶어요. 한 대 불러 주시겠어요?": {
+    "sha256": "21c4dacf404daf777a461558d8450f06e263aacd4947b55c3a219b3a3a0a1c3e",
+    "keys": [
+      "course/pm8645"
+    ]
+  },
+  "가방이에요.": {
+    "sha256": "e1e5aae23e037a5935c193a1cbd86c4014e6c5ec618f8afe2a54d82a937577e8",
+    "keys": [
+      "course/f1knyw"
+    ]
+  },
+  "나무예요.": {
+    "sha256": "28143cc8fefb34225b4d5c1e04d174b30e9b3ca49bbb97cbd0068f545b06be63",
+    "keys": [
+      "course/fds8up"
+    ]
+  },
+  "고기 주세요.": {
+    "sha256": "f130d9534e9469dbda7b8f3052de570005fa89150ea845eac48e9062a6a38475",
+    "keys": [
+      "course/qanb49"
+    ]
+  },
+  "아이가 자요.": {
+    "sha256": "9e2b8cc1673cc149088ff0fc3dc0c9d6028b780e226513303c2c94c413aee5f0",
+    "keys": [
+      "course/e4kvs5"
+    ]
+  },
+  "어디 가요?": {
+    "sha256": "ce0856c51d8610d501ceea236692cc8d115b6eca422da5cdd32544afd5cf2e0a",
+    "keys": [
+      "course/15op15o"
+    ]
+  },
+  "우유 마셔요.": {
+    "sha256": "5dbb3f1960e0b17d0422738418b0680f8476d5753aaaab16aefc7f7022c06630",
+    "keys": [
+      "course/12t8115"
+    ]
+  },
+  "으아, 뜨거워요!": {
+    "sha256": "0c0c0e378a51278976ed700372aada4037754b89ef14caaac974a38e8318c795",
+    "keys": [
+      "course/113b6dc"
+    ]
+  },
+  "야구 좋아해요.": {
+    "sha256": "ea9940b2c029d7ec26560c83d32e0b32d8c1205244040dccabc9dc47b58dc126",
+    "keys": [
+      "course/1c0twu2"
+    ]
+  },
+  "여기 앉아요.": {
+    "sha256": "c7758022616ece6a925893c0071ba8ddee52f844b1e9cef97f8c7d3cf7451486",
+    "keys": [
+      "course/1frp8z4"
+    ]
+  },
+  "요리해요.": {
+    "sha256": "eaa18d2ab6e70c46b6f8b459ae4a134b16da2b6418cb7776d21c8cc2850a14ea",
+    "keys": [
+      "course/1ghhozd"
+    ]
+  },
+  "가구를 사요.": {
+    "sha256": "48be599ea12197f8a963f757e3192a7a3b7a94bbd392d0e3f632de96f601911e",
+    "keys": [
+      "course/u4nzs1"
+    ]
+  },
+  "나무가 보여요.": {
+    "sha256": "391c2937f3b13642e9a01d8bbf9a133cb2814c16e8684a7e501992e51eeee98b",
+    "keys": [
+      "course/xc0kkr"
+    ]
+  },
+  "라디오를 들어요.": {
+    "sha256": "aa8e815e74f865967728428ee82d609bf96b283e454ebb072818a6a8e2c0e7d6",
+    "keys": [
+      "course/10uk18d"
+    ]
+  },
+  "마루에 앉아요.": {
+    "sha256": "777d7f9289a178c3451429385cb7e704ea813b80eb33c69a3dc0eb02beac3848",
+    "keys": [
+      "course/1cyyvhy"
+    ]
+  },
+  "바다에 가요.": {
+    "sha256": "e6e452145486ad5914f7d50e4fcf69967db1b0b8a8f215f2ab0b623d0f687b67",
+    "keys": [
+      "course/wj7ov9"
+    ]
+  },
+  "사자가 자요.": {
+    "sha256": "1cdddec8bc26c3ab46ee62e39b3db9a77ad8f2019e39ebe440dce40604f1bd84",
+    "keys": [
+      "course/ibkcjt"
+    ]
+  },
+  "아기가 웃어요.": {
+    "sha256": "ac76919625112e7967a31a25648faf5147e12a50fcdfdd4045ea06bbc218002f",
+    "keys": [
+      "course/1ycoxbs"
+    ]
+  },
+  "하루 쉬어요.": {
+    "sha256": "61a4c717963d50c1bd07d584da8cad825d5e4f53010429ddcf12abc24dbad9e5",
+    "keys": [
+      "course/1snxj59"
+    ]
+  },
+  "두부 있어요?": {
+    "sha256": "ac14b9217f2339b6fda3716a1f439a1c170d25b1b638e04c57e9ab889594d6c9",
+    "keys": [
+      "course/1g2qewm"
+    ]
+  },
+  "고기구이 주세요.": {
+    "sha256": "bbf8aaae23428cd8d2e562f91fccb637c1af019026c5bee9b8b24bd049921415",
+    "keys": [
+      "course/qnfqld"
+    ]
+  },
+  "바나나를 사요.": {
+    "sha256": "9669992a48eb2294315c019bde51387b47237cf7c1e202fecfcceda9b4fe897d",
+    "keys": [
+      "course/1mtn5yj"
+    ]
+  },
+  "카드로 낼게요.": {
+    "sha256": "afe4172878c02a7f822522751f247f1054b57fe20e6d46ac7321019ce426a50d",
+    "keys": [
+      "course/14jt53f"
+    ]
+  },
+  "택시를 타요.": {
+    "sha256": "f3fb90db19f68eaafed290e314e24e823d351581ed082853bd1baff14bb03359",
+    "keys": [
+      "course/15nupti"
+    ]
+  },
+  "차를 마셔요.": {
+    "sha256": "8c57f294d2a31e3a5d6595f677c2da0c312d4468afc98c92ee6fbe513c63c5d8",
+    "keys": [
+      "course/buj0tp"
+    ]
+  },
+  "꼬리가 길어요.": {
+    "sha256": "9c00c9399f42e2a7758ba4855b850a748382cca440b934fcafc57979fffab0c6",
+    "keys": [
+      "course/orier"
+    ]
+  },
+  "딸이 있어요.": {
+    "sha256": "f87f6cd456ec1c475d7618c3acd3a8b7c238a91f9eb5f91dc0bd565a2e76d10e",
+    "keys": [
+      "course/ssptsl"
+    ]
+  },
+  "빵을 사요.": {
+    "sha256": "35b6c4f85a665bb5721c30ac4ce9a0539a9273a481d9701ad1442e3bac7b91fa",
+    "keys": [
+      "course/6h3zxq"
+    ]
+  },
+  "이거 싸요.": {
+    "sha256": "dd3e7b2c20c6ff10cf54792abfbffb332457a57c9d2d1c36478b55c41c51439a",
+    "keys": [
+      "course/zv6rv"
+    ]
+  },
+  "배 하나 주세요.": {
+    "sha256": "6127b2e8a7edcc6ca192fae60763dca67b9178e6509b7f1cab513ec3945f719e",
+    "keys": [
+      "course/bo60vl"
+    ]
+  },
+  "네, 맞아요.": {
+    "sha256": "087c112755fbf6c894a2b5bd34c06f1a549ff7dc96225105fbf70e0e110412b5",
+    "keys": [
+      "course/blr8qn"
+    ]
+  },
+  "얘는 제 남동생이에요.": {
+    "sha256": "7f9337b125917a9634a2eb17a1912cb2c1ba4fcd1907f41b9fc014b2a0bae051",
+    "keys": [
+      "course/1egnnph"
+    ]
+  },
+  "과자 먹을래요?": {
+    "sha256": "f274f240d9322ceafd4d4f72b01ea736a9abb719a988877b1c1afc9a170c6caa",
+    "keys": [
+      "course/qwr2d3"
+    ]
+  },
+  "왜 웃어요?": {
+    "sha256": "8860cbc9fcb8f17626555407de4d3430a7096be87cf2057a8f7720bec876da8f",
+    "keys": [
+      "course/linv97"
+    ]
+  },
+  "외국에 가요.": {
+    "sha256": "386473237ae2c0313c2b1077052149a10acc561b0075c90af513f90734ef7857",
+    "keys": [
+      "course/83agi4"
+    ]
+  },
+  "뭐 마실래요?": {
+    "sha256": "553b18288932659b33c97fe5fd8f8c63e24c4f2de6c1d60f5e8654d1b2549b0a",
+    "keys": [
+      "course/1j06s5y"
+    ]
+  },
+  "무 주세요.": {
+    "sha256": "d333b3b952d0dc0bdc2873641510d9938e48ddf823fdc5991ccf4db19e97b589",
+    "keys": [
+      "course/sq5d6f"
+    ]
+  },
+  "문 좀 열어 주세요.": {
+    "sha256": "8dc906c5416ec3e66f0625db10d48c3cf74123b53c755ae351f143a0bc5f78f1",
+    "keys": [
+      "course/r3hv9l"
+    ]
+  },
+  "방 있어요?": {
+    "sha256": "b9499f567f3a1d1c9d0e917eed7901e6290264de9f68c6a5d7cf615a3d58bccc",
+    "keys": [
+      "course/1lz1wx"
+    ]
+  },
+  "저 산 좀 보세요.": {
+    "sha256": "13846fdf9a55ae8d2b8a3c26b1646dcf78453ef0457c670b7b1eff9cc860c7dd",
+    "keys": [
+      "course/1bvty6z"
+    ]
+  },
+  "방 좀 보여 주세요.": {
+    "sha256": "49ac1f36c00bfca457b6b4af237c79cc04fff168c2ea6ac4d1d87011e7950783",
+    "keys": [
+      "course/1llvvnq"
+    ]
+  },
+  "한 살 더 많아요.": {
+    "sha256": "f027c53c0d7b9c5c7ef7f5395fd3670a3b44594830389771570dd0c81d99d80d",
+    "keys": [
+      "course/1d5fx3t"
+    ]
+  },
+  "밖 좀 봐요.": {
+    "sha256": "d1f29209d02d537a0f9f546c5827a0bdefb36d6f567f6bfdf7317c640990ffbb",
+    "keys": [
+      "course/144v6dn"
+    ]
+  },
+  "부엌 불 좀 꺼 주세요.": {
+    "sha256": "41f35aec35bfe85d531345e14a481bacfaad3bf6ffde622910282293c1825c05",
+    "keys": [
+      "course/vw876x"
+    ]
+  },
+  "옷 좀 보세요.": {
+    "sha256": "a2d8262a98994cf05912af368e74bedec5444146e8515af4b1aeaceeb767b959",
+    "keys": [
+      "course/8jqpio"
+    ]
+  },
+  "꽃 주세요.": {
+    "sha256": "9295682ef5df875c10e06d98bc5ae66e4deac77efd42bded0840d27354b88e30",
+    "keys": [
+      "course/cpj7tg"
+    ]
+  },
+  "여기 앉아도 돼요?": {
+    "sha256": "8d38352d5560716c6ca4c9f81673bc9c75badd1d83127fe86179a42616e1685d",
+    "keys": [
+      "course/rvypnr"
+    ]
+  },
+  "방이 넓어요.": {
+    "sha256": "a6a494923be36308dd089e638a1432ea02d58f11e6b972a1cbb25fd24764f57d",
+    "keys": [
+      "course/9m13x1"
+    ]
+  },
+  "값이 비싸요.": {
+    "sha256": "ac397ac371d5bd426ed5bfe7d3597bd28e6abb8a39c90b2a050c2a526d92aeaa",
+    "keys": [
+      "course/19l25zz"
+    ]
+  },
+  "사람이 많아요.": {
+    "sha256": "845d67b21e6b303eda43df95c5c70145a93e8fb7a31014e7ce85d1569a502756",
+    "keys": [
+      "course/ao35c1"
+    ]
+  },
+  "코피가 나요.": {
+    "sha256": "b399b40f10ac331dfc63da6fbdc1dc743674e392e5619a5d41094fab71a094a0",
+    "keys": [
+      "course/4161qt"
+    ]
+  },
+  "거기 앉으세요.": {
+    "sha256": "80b44c0a2f3eaf14e052f72292b66915237dbe392f345a5ee8200f3a61eaaddb",
+    "keys": [
+      "course/1otzpao"
+    ]
+  },
+  "고기를 구워요.": {
+    "sha256": "5af067673a9d5412e389d0e5ca1f95f1caa516ac379c3697354f73d8fdf70a51",
+    "keys": [
+      "course/1h95qj"
+    ]
+  },
+  "글을 써요.": {
+    "sha256": "76017ff63d20d734f1e869d6e4c4c6cb55a7bf5171b9b410d4abcc80dffeb164",
+    "keys": [
+      "course/s59x6b"
+    ]
+  },
+  "굴 안에 들어가요.": {
+    "sha256": "3d785e76e95a168bf90a9a9b188c854fafea63b768d58b0de4a02117316fea1b",
+    "keys": [
+      "course/akus1v"
+    ]
+  },
+  "달이 밝아요.": {
+    "sha256": "20c15e91f6a3f65eef62172b5d09751ed4f13ad4c8083a28e44ca6b2c8626b48",
+    "keys": [
+      "course/arvfa8"
+    ]
+  },
+  "탈을 써요.": {
+    "sha256": "d5e76df2493808f278db03fb1e266da3eae30b9299a5b3c1e6f7cec1c4b4f371",
+    "keys": [
+      "course/13qa5cr"
+    ]
+  },
+  "불을 꺼요.": {
+    "sha256": "0451c67d5221d866ad25f4f51d60fa5f4d29457acf5869ae53ac207747fb897b",
+    "keys": [
+      "course/gzps3r"
+    ]
+  },
+  "공을 차요.": {
+    "sha256": "605dd1625764ceab67e89d7a3564a4e45d5e08fb30f12145acb2c084eb720a34",
+    "keys": [
+      "course/x520ay"
+    ]
+  },
+  "국이 짜요.": {
+    "sha256": "84c4265ffae38464480ce2cf0b585b036acda2f4410ad4ea2bfc482b710ee8ee",
+    "keys": [
+      "course/l2os12"
+    ]
+  },
+  "뭐 먹어요?": {
+    "sha256": "3f88eb25ea2a1fa21bf43428b09e105b83a3ef3526bd0a9499a15d11ccb8a3c3",
+    "keys": [
+      "course/11ldamp"
+    ]
+  },
+  "옷이 예뻐요.": {
+    "sha256": "4b9e02e781369b32c14761c88b5f0c00b322c7b4b0b5f454e0419f2aaf0ee46c",
+    "keys": [
+      "course/19hqxjg"
+    ]
+  },
+  "지금 왔어요.": {
+    "sha256": "4c7068cc91f149e34df14c33e203a1093446c59d84c1f3ce432d1c96e31c3cf7",
+    "keys": [
+      "course/l62ecd"
+    ]
+  },
+  "신문을 읽어요.": {
+    "sha256": "7dcf0bcb2d344df616e6caccb39ef3033aec34f6cfab3ff360d74cb2f08a7a2a",
+    "keys": [
+      "course/1q44lcu"
+    ]
+  },
+  "방이 있어요?": {
+    "sha256": "4d8a57c44cc8e587dc78221d9c527026463c3ff006b31ece656a25816303c44f",
+    "keys": [
+      "course/rs3231"
+    ]
+  },
+  "국물이 뜨거워요.": {
+    "sha256": "f3013f7dced3a6cf3a77972e7925f2b65a2a2de0541f07e65eb52b37d9768730",
+    "keys": [
+      "course/36m96i"
+    ]
+  },
+  "한국말을 배워요.": {
+    "sha256": "a147cbe8b4a507c18823e1097b7dc19de0e0730aaaf1e78cedfc92deff24a582",
+    "keys": [
+      "course/jx0hq8"
+    ]
+  },
+  "감사합니다.": {
+    "sha256": "4e3400f3ab310c78246f12f814ac8e17e55fee412fc70ae2ed965910ab1f024a",
+    "keys": [
+      "course/rg8nj2"
+    ]
+  },
+  "설날에 만나요.": {
+    "sha256": "3878bf7854929936af9941c3e0d8ce3f48c18e1037ccba3eb28321c762d55422",
+    "keys": [
+      "course/ah0i2n"
+    ]
+  },
+  "신림에서 내려요.": {
+    "sha256": "8bfe6dc78cae138e8318a337eb887db17c7dbda4c6263309b1c370594b454ace",
+    "keys": [
+      "course/p0f44t"
+    ]
+  },
+  "종로에 가요.": {
+    "sha256": "b39f5cb875af84aeca9c34b5b9406e72fb8209d2500619d1345c28b97967dd9d",
+    "keys": [
+      "course/pbl9ci"
+    ]
+  },
+  "학교에 가요.": {
+    "sha256": "44a9fd050e19ef7aaf62c36fa579bc3a029f1e3330eea2a719232da83bb002ec",
+    "keys": [
+      "course/7ce3my"
+    ]
+  },
+  "저는 학생이에요.": {
+    "sha256": "4840f4bcde7a127aeee52c3886dd203e351e7027221141e0d54f4f1416ae0c00",
+    "keys": [
+      "course/1irnpzb",
+      "scene-222"
+    ]
+  },
+  "국밥 주세요.": {
+    "sha256": "1917b9703ea822c4261b56d383277cd3d9be10778fff6d5a45c8c16fdbdf9932",
+    "keys": [
+      "course/ed1lrv"
+    ]
+  },
+  "입학을 축하해요.": {
+    "sha256": "4c91ea1027cb73dce3fc5eda9645da01d04cb1cd0df37504ef7ff103146e4e9e",
+    "keys": [
+      "course/15czvvg"
+    ]
+  },
+  "미리 예약했어요.": {
+    "sha256": "ea47daaaaf7ab2b1b4d5aa6ea9da7675f5225213cd8a01ef4c5e31118a505f66",
+    "keys": [
+      "course/12ya8rq"
+    ]
+  },
+  "같이 가요.": {
+    "sha256": "07e4d1e45c7c87b6c61ec657bfae679071696ec99f5fbe9e6f302a1b540e9793",
+    "keys": [
+      "course/87eimu"
+    ]
+  },
+  "해돋이를 봐요.": {
+    "sha256": "2e43cca0c85907054f8719e8f121f4b4856cbdede9b87aa9ea130cf96f0751e9",
+    "keys": [
+      "course/1kxedi6"
+    ]
+  },
+  "문이 닫혀요.": {
+    "sha256": "a215b107d497204cf2ca2098858fe8ed03ca08b2a29da331a2922e83ef0628d3",
+    "keys": [
+      "course/1q8ghyu"
+    ]
+  },
+  "날씨가 좋아요.": {
+    "sha256": "6fc75992a58844f36e441553638cf4fdc8ed06942d24c91a92045e2315c1feac",
+    "keys": [
+      "course/3ush90"
+    ]
+  },
+  "많이 드세요.": {
+    "sha256": "a03211cb4dd2a7b1a6365182e9bffc6f216c58da7c4f562e941418dfd200e49a",
+    "keys": [
+      "course/bztln7"
+    ]
+  },
+  "매운 건 싫어요.": {
+    "sha256": "c7a0c170d10708cdb2ef318a48fde0eeb2ad6ba0c5f82381bfbd3f89d4f4b66d",
+    "keys": [
+      "course/1wvalmi"
+    ]
+  },
+  "안녕하세요, 선생님.": {
+    "sha256": "52552d24af2383ea924fccb2a33e43e03ff7123cf9226141428248ca0456d971",
+    "keys": [
+      "course/bsds6f"
+    ]
+  },
+  "정말 감사합니다.": {
+    "sha256": "093eeb15c715ae2e465d11fb4962a6b6ebd7d9afa4c1ca0ea9c724aba44673a2",
+    "keys": [
+      "course/1h781lb"
+    ]
+  },
+  "늦어서 죄송합니다.": {
+    "sha256": "254ba83cdf095a4bff1adbd191d50dbbd08392a8c0d71aec59654ff27b17ea3f",
+    "keys": [
+      "course/5laoc7"
+    ]
+  },
+  "먼저 갈게요. 안녕히 계세요.": {
+    "sha256": "23dbec1f4fccefeb621895107cbb854ba35681a9527c9b142bb033f550030ba3",
+    "keys": [
+      "course/1wcrtei"
+    ]
+  },
+  "민수는 우유를 마셔요.": {
+    "sha256": "44fdf3f97eda625ccdd4a044e3122e28fe86e7f05fc3b5e9dcbb5736a79d8c24",
+    "keys": [
+      "course/1amn5ev"
+    ]
+  },
+  "친구가 와요.": {
+    "sha256": "8053ff6b16863804c9077065cea3aa3ba408860e4d2394f11d3d015a51c558f3",
+    "keys": [
+      "course/1izyhqd"
+    ]
+  },
+  "학생이 책을 읽어요.": {
+    "sha256": "d49973d940c4d160dbc83f1c15eb58d277e7936f38fe61e86dc55017d01cd737",
+    "keys": [
+      "course/7hapxl"
+    ]
+  },
+  "저는 유나입니다.": {
+    "sha256": "409d077994f73a79f0bd1ee59a40b7a49713ac6d62f9be5d5bed7b6b21923eb0",
+    "keys": [
+      "course/mz2y0w"
+    ]
+  },
+  "일본에서 왔습니다.": {
+    "sha256": "c5dfa7182f2f07cbe91243fa356cc186765734340c1280e910f369be676022b7",
+    "keys": [
+      "course/1s6zgeq"
+    ]
+  },
+  "도쿄가 고향입니다.": {
+    "sha256": "5dee214f08ecc71f35abdbcfe72cebe2d543703c4a4b2f7c0051e1968b7cbf7c",
+    "keys": [
+      "course/1cedzht"
+    ]
+  },
+  "잘 부탁드립니다.": {
+    "sha256": "53a5cd23c3822ea52a4f24b771b45cc0fcf86f0bcb4fb9c74328db7616cc2634",
+    "keys": [
+      "course/1nt95t9"
+    ]
+  },
+  "처음입니까?": {
+    "sha256": "783ac7f356a7c7a880228912aff11d4c12adc88a2aadf1452e2da8832eae22a1",
+    "keys": [
+      "course/1h8docd"
+    ]
+  },
+  "네, 처음입니다.": {
+    "sha256": "a56461168d580954e08156e5ff4e20bc88c5b38994b0981b51abd83119168994",
+    "keys": [
+      "course/st7kpc"
+    ]
+  },
+  "아니요, 여기는 출구예요.": {
+    "sha256": "9336de8fcf190a3a72b820ed59406648ca095b1aba432701df24b9a40f4553e9",
+    "keys": [
+      "course/1efb99v"
+    ]
+  },
+  "저는 학생이 아니에요.": {
+    "sha256": "2d04b72b960ba54338cc6a2b7d151896f2c4a272de78965b4bf8c87e2f40fce9",
+    "keys": [
+      "course/1inslmp"
+    ]
+  },
+  "여기는 매표소가 아닙니다.": {
+    "sha256": "d5350c6dcc7623b2758155cb9cf6c479cdf8e30a2b7fff9b6fde3d85f215d837",
+    "keys": [
+      "course/1quby7u"
+    ]
+  },
+  "어제는 휴일이 아니었어요.": {
+    "sha256": "0e667efae17ad1e57eed2cc7658a8bd75011e66fcac5f5301d6443945901d9a8",
+    "keys": [
+      "course/zx5n8v"
+    ]
+  },
+  "오늘은 월요일이에요.": {
+    "sha256": "15a36cbe9152ec85669f97cd9df0b50f180b4f78ff978b19d96b4b5fba75b7f4",
+    "keys": [
+      "course/1qwe4x"
+    ]
+  },
+  "작년에는 학생이었어요.": {
+    "sha256": "66f5a153ae8364a32dc3b61820314b27761a804b8a3156a1c2eae2fe6c76f99b",
+    "keys": [
+      "course/d2vu70"
+    ]
+  },
+  "여기는 예전에 카페였어요.": {
+    "sha256": "4c67d519dd87abb0cd87aba2c67f2155425d3bd3d70a124b83857c85c56dfe04",
+    "keys": [
+      "course/rmfk3f"
+    ]
+  },
+  "이 모자 어때요?": {
+    "sha256": "83a8b417ddba01996cbe46cedec5097ae2625ddbe93915afcf0d558fd712c738",
+    "keys": [
+      "course/1gjlzym"
+    ]
+  },
+  "그건 제 거예요.": {
+    "sha256": "666fa3a125ecd6caa2b6c4ec86d861c84d9b54ebf2e9cc8aadd1a04da20b7630",
+    "keys": [
+      "course/1ftspsd"
+    ]
+  },
+  "저게 서울역이에요.": {
+    "sha256": "ae4501ea76b7d48377ae6afd79ed5adfb1e926c56e991fa0154eb278aea6944a",
+    "keys": [
+      "course/3v65sc"
+    ]
+  },
+  "누가 와요?": {
+    "sha256": "563f7b67fe1a08c49bc3d7043a9e69e5bb4accd2ee436767d165821751e9d1a3",
+    "keys": [
+      "course/9kj35s"
+    ]
+  },
+  "뭘 먹어요?": {
+    "sha256": "9ee4106684db4535d72a50adbaf644cee226be70935522e4708e1700af1f2f4f",
+    "keys": [
+      "course/1jkp7i1"
+    ]
+  },
+  "언제 출발해요?": {
+    "sha256": "0378daee508cfa9e3bfe55b82110d3bde1b70dc19b8341db5b76dee80b2b8618",
+    "keys": [
+      "course/1474vhw"
+    ]
+  },
+  "공항에 어떻게 가요?": {
+    "sha256": "c779d97a737e779a7f864552c9d95786b47424fa32ff0b2d188846067ed2896e",
+    "keys": [
+      "course/vcf1ln"
+    ]
+  },
+  "지금 집에 아무도 없어요.": {
+    "sha256": "03d6f103249c59309719607c624dc55590525b1b5cc7688cb9992157831cc09b",
+    "keys": [
+      "course/12xkqiy"
+    ]
+  },
+  "저는 오후에 시간이 있어요.": {
+    "sha256": "34c35f5242d834ad43d8f614a13b6ce99710eda6c47b5f8b79a32d1cefb9a909",
+    "keys": [
+      "course/1n0kh0x"
+    ]
+  },
+  "여기에 화장실도 있어요.": {
+    "sha256": "10e5976559894994605bde4ef9cc11d29b90f1126c89f95db791955f48f421e9",
+    "keys": [
+      "course/16t7zio"
+    ]
+  },
+  "현금만 있어요.": {
+    "sha256": "3a5ad2de653d15dbbaae6c404cdbb2c10cd9c1bd793b5f51b30eed653103e0b0",
+    "keys": [
+      "course/17hk4kr"
+    ]
+  },
+  "제 이름은 유나예요.": {
+    "sha256": "904d6120149e155c8085fcf442257abf5f922944cfd36508824324e953123a73",
+    "keys": [
+      "course/bhrjsx"
+    ]
+  },
+  "우리 가족은 네 명이에요.": {
+    "sha256": "ea6a3f66abf6e3b26f10977dabbfbcbdda4feb090bd7e5eb1070d1ebacee6029",
+    "keys": [
+      "course/a4dcvh"
+    ]
+  },
+  "저는 오빠가 한 명 있어요.": {
+    "sha256": "883a8fd87ef65aa6c0d6132897dac87e8b37e6131e8391c9d0485c5c5a92a854",
+    "keys": [
+      "course/12ykvng"
+    ]
+  },
+  "아버지와 어머니는 부산에 계세요.": {
+    "sha256": "2688d0be0f84db3be36654b56fd270bd3bfdd36379c9efef74686b0a0b761cdb",
+    "keys": [
+      "course/12cqiqj"
+    ]
+  },
+  "신발이 작아요.": {
+    "sha256": "f9382d2128d2eb9faa965844c958ca9293423a7628970fad77c93ac001f1ffa2",
+    "keys": [
+      "course/ex2jcu"
+    ]
+  },
+  "도서관에서 공부해요.": {
+    "sha256": "56658b3ca862be30de780aeb2f1bfb0a6f12bb3cac52e005450972c489bd4d6b",
+    "keys": [
+      "course/113uvly"
+    ]
+  },
+  "매일 일찍 일어나요.": {
+    "sha256": "821448986599c4545dcdbe5761c4b23f210e9a177538a40cbaca5a94e1326fd3",
+    "keys": [
+      "course/2ia38i"
+    ]
+  },
+  "밤에는 음악을 들어요.": {
+    "sha256": "fcd80dfc90ab26ed2650203dd1f9fc713a087e0ceb8bae29fe2aa01a8306c84d",
+    "keys": [
+      "course/1uyofo0"
+    ]
+  },
+  "지금 읽는 책은 소설이에요.": {
+    "sha256": "937fdfca036fb7e1e252feb8f1f51c4fcb25737f993c2949716b3b238785f6b7",
+    "keys": [
+      "course/14331cb"
+    ]
+  },
+  "어제 읽은 책은 재미있었어요.": {
+    "sha256": "6e9a9ce17d9bfbb414f9e91f8f23244297577e6c10bc93b75ee502c317be02e1",
+    "keys": [
+      "course/v5m6l5"
+    ]
+  },
+  "큰 가게가 보여요.": {
+    "sha256": "979fd993fdb8c7673a983b7a4c38e654502685e19402b424095f7cf3b503731e",
+    "keys": [
+      "course/1dznxir"
+    ]
+  },
+  "여기는 맛있는 빵이 많아요.": {
+    "sha256": "2e734ebf7cea45630811def763fc0d0ef237f9619efccb6e518ea874fa9ec056",
+    "keys": [
+      "course/1imlq7d"
+    ]
+  },
+  "빵을 작게 잘라 주세요.": {
+    "sha256": "4fc592b9d37c0c189430e08b9ae5b13c23a5b16a072693c952e4036e63fca26e",
+    "keys": [
+      "course/rhjsyr"
+    ]
+  },
+  "저는 이게 제일 좋아요.": {
+    "sha256": "261f6668d55f0c489d9084c8a2dae88fffd370f7e540d8c978b1ea6d889117fc",
+    "keys": [
+      "course/132zt8a"
+    ]
+  },
+  "지금 출발합니다.": {
+    "sha256": "9e39c5e1a98a4b44230c92b3f86a67af85ffa0462d272cc986959f71df8892a7",
+    "keys": [
+      "course/1mx46xc"
+    ]
+  },
+  "점심은 구내식당에서 먹습니다.": {
+    "sha256": "e98ce78679ff7fd414a43a98fac5f1290410cb67282816944507bcf89f40d663",
+    "keys": [
+      "course/1d7motj"
+    ]
+  },
+  "오늘은 날씨가 좋습니다.": {
+    "sha256": "9fdf6c1060146ca65b35ee28eae72af2432a12b3b735e573730205c6a7252f7e",
+    "keys": [
+      "course/1cgenm1"
+    ]
+  },
+  "수업은 언제 시작합니까?": {
+    "sha256": "4a1b7d4dc5d6066293f0be42cc3e04be5bf43b21e6edbf1691d6cfbadd026f28",
+    "keys": [
+      "course/chctm5"
+    ]
+  },
+  "창가에 앉아요.": {
+    "sha256": "dbd56658b2b8fa967a4a1a2ded196bf82df007021d440516447604afc50d04bf",
+    "keys": [
+      "course/s7kyav"
+    ]
+  },
+  "이 카페는 조용해요.": {
+    "sha256": "12c121a1bb9b8f3ee50b03568291891149c397519beaf36593ba03ebf922a379",
+    "keys": [
+      "course/9e2iyo"
+    ]
+  },
+  "주말에도 일해요?": {
+    "sha256": "4e5a58cc29421ce63503ea8a9635aacabc0a5515b360c36d1a220b1b896236b7",
+    "keys": [
+      "course/gq9lj6"
+    ]
+  },
+  "친구가 집에 와요.": {
+    "sha256": "5873d889a896aa9aaae5271b4f9353f990077e6ff9ff50430075a90941e7c855",
+    "keys": [
+      "course/drnesi"
+    ]
+  },
+  "주말에 영화를 봐요.": {
+    "sha256": "54d7e2f37725098cf66959dfe0c7dd5cc6278afac403238c1c20b04807752357",
+    "keys": [
+      "course/1ebf3we"
+    ]
+  },
+  "아침에 물을 마셔요.": {
+    "sha256": "391d475662c94eef17eb2f816f876392d7e6240ae60b78205f127a625627692c",
+    "keys": [
+      "course/8qm28t"
+    ]
+  },
+  "카드로 결제해도 돼요?": {
+    "sha256": "c29d59bc8bf6b9b56cb25636829de967ae4a923ff44c67fda76b9b27396c823d",
+    "keys": [
+      "course/1ort7s8"
+    ]
+  },
+  "시장에서 과일을 사요.": {
+    "sha256": "640cb5a1c0c4d894d7aee89d4ae2aeb6450ea9a12f5cb469e13b261bfd471966",
+    "keys": [
+      "course/19pisf4"
+    ]
+  },
+  "남동생한테 사진을 보내요.": {
+    "sha256": "5d203ede764846eec8cf69609752983708877b6216fd634ef9c0aac864ad1115",
+    "keys": [
+      "course/1ndqo2x"
+    ]
+  },
+  "친구에게 편지를 써요.": {
+    "sha256": "b3fdde9c47f4ed192c7c3f01d5e5d137055b17f8ac6413cda4c19c5410a01bf4",
+    "keys": [
+      "course/7714wn"
+    ]
+  },
+  "친구한테서 선물을 받았어요.": {
+    "sha256": "fa59f6b9dbe4812b2ad341419ece1a71f87bdb612742f40ba15cb02382dd64f4",
+    "keys": [
+      "course/neb9fo"
+    ]
+  },
+  "아침에 회사에 가요.": {
+    "sha256": "d1333f16a8e1cc50099b5906c8328bbadbf91d06cb72d75a920bf332f93e70ec",
+    "keys": [
+      "course/y63r4x"
+    ]
+  },
+  "도서관에서 책을 읽어요.": {
+    "sha256": "80eb7fc4e500eb0f02f1608cd93032e0f2dee1a1632f492baf5a4a272b1243af",
+    "keys": [
+      "course/p43i5f"
+    ]
+  },
+  "다음 골목에서 오른쪽으로 가세요.": {
+    "sha256": "c17a33b4418541beb3186e59e0b93b5565f35745ae47b70fae52b8c3a56423df",
+    "keys": [
+      "course/aaah4j"
+    ]
+  },
+  "집에서 역까지 걸어가요.": {
+    "sha256": "9542cf4d9e0c7a2f43c66acdb74920bff650a5cddfc3b9dce39acdd18a5affa2",
+    "keys": [
+      "course/2f4hyd"
+    ]
+  },
+  "저는 술을 안 마셔요.": {
+    "sha256": "9e3c1a1871f7cef1d33c9089a18b50df9f26ed5ca676e99a0782de892fb1f68b",
+    "keys": [
+      "course/1qxtbcb"
+    ]
+  },
+  "이 옷은 안 비싸요.": {
+    "sha256": "ccff158a335e4a2cb692e32524cf1be4f986613319907d117e20d198fd5ccbc5",
+    "keys": [
+      "course/11rxe9c"
+    ]
+  },
+  "오늘은 운동을 안 해요.": {
+    "sha256": "14c8abc933d076d6fa5c06da87199a5af747660d24ffb6aa608098f2bf284f9b",
+    "keys": [
+      "course/btyjg8"
+    ]
+  },
+  "길이 복잡하지 않아요.": {
+    "sha256": "7ad685f40bebd95eb4c12fd1c94a026426f778b0aa0b2d631c01e464978cf702",
+    "keys": [
+      "course/10u1b1r"
+    ]
+  },
+  "요즘 잠을 잘 자지 못해요.": {
+    "sha256": "bd8f57279f4051d0a7c0ad24a06339c9b166e298c743c2f6f862d53c8fb54793",
+    "keys": [
+      "course/1khedeu"
+    ]
+  },
+  "아침에는 공원에 갔어요.": {
+    "sha256": "af855412fd58297cd47976d6d8fba12f601f4247638988e195c6033ead24dfc5",
+    "keys": [
+      "course/ofvn0s"
+    ]
+  },
+  "점심에 친구랑 냉면을 먹었어요.": {
+    "sha256": "dd03fd43907ffeb936ae7dd8f6d1003b7ab5f48688a6c54b7b47a702ff5c616d",
+    "keys": [
+      "course/yretvm"
+    ]
+  },
+  "오후에는 카페에서 공부했어요.": {
+    "sha256": "9a945c298a77027906b04fbac5d86d8c99a3fa7e82114f9b3adefb91b6f24ebf",
+    "keys": [
+      "course/13uahjq"
+    ]
+  },
+  "저녁에는 집에서 영화를 봤어요.": {
+    "sha256": "6c25654ff6c10071243b8d4bbb93e3fbb66c0c4948c8561063f289c061e1087e",
+    "keys": [
+      "course/bwqcsg"
+    ]
+  },
+  "어젯밤에는 잘 못 잤어요.": {
+    "sha256": "937f6b4f613ead3d6826beead028ba2f65f606c2da23ce2167704a01a482aba1",
+    "keys": [
+      "course/fajjtp"
+    ]
+  },
+  "여기는 이 번 출구예요.": {
+    "sha256": "af9585881274a629c86c2cbc7a09ab2f3fb9d336f636515d2237ddb592b567e0",
+    "keys": [
+      "course/1or80uh"
+    ]
+  },
+  "사 번 출구가 어디예요?": {
+    "sha256": "1dbe1b011273c93743b8aa771f98450b1192d3d7a9dd9e3d508d4deb1dd75c76",
+    "keys": [
+      "course/18ysllq"
+    ]
+  },
+  "제 번호는 십육 번이에요.": {
+    "sha256": "df02e01fd64565565e0fb5eb6c788d96be72ac4de958423243c90a92886fb880",
+    "keys": [
+      "course/18s5l1h"
+    ]
+  },
+  "사과 하나 주세요.": {
+    "sha256": "2f6e4eff95ff8bd9f48d4bc19f248e902cc98a243cf964f954041ebf67cd47b0",
+    "keys": [
+      "course/vp6x8r"
+    ]
+  },
+  "저희는 둘이에요.": {
+    "sha256": "3aa1d9e3b5bd3069ef70c6c0eede811a3b30937bbd6730641196b11b1180505d",
+    "keys": [
+      "course/q6gv8p"
+    ]
+  },
+  "쿠키를 열네 개 샀어요.": {
+    "sha256": "50b6aa08af88555028ff43fb20e4e78f079e3f2ea14677aa65c24464d5c6bbe2",
+    "keys": [
+      "course/mrx57h"
+    ]
+  },
+  "저희는 세 명이에요.": {
+    "sha256": "0757e89febb8119eb55a8a566adca40aab93c37c094e16216106257434db0da6",
+    "keys": [
+      "course/qhi30a"
+    ]
+  },
+  "차 한 잔 주세요.": {
+    "sha256": "19e36d855663cc7d61a3ce52e4078651842c68f3ac1074cff05c6d0f2b4cec0e",
+    "keys": [
+      "course/8fqpcj",
+      "reply-43"
+    ]
+  },
+  "표를 네 장 샀어요.": {
+    "sha256": "b6e3eb9f4e5115257717834bcaeb5b47fb62fe3a7f51eff33f33c45cb758a491",
+    "keys": [
+      "course/fjp9kk"
+    ]
+  },
+  "이 카페에 두 번 왔어요.": {
+    "sha256": "7ba6908d73ab3108a5b1d303932f9386dff67af7e58e2ef0a32ed839c3e38127",
+    "keys": [
+      "course/qlgzjz"
+    ]
+  },
+  "지금 열한 시예요.": {
+    "sha256": "95a7ec2ea6307a22417def8106e8b08806751915933215cf95349cd28a467b88",
+    "keys": [
+      "course/18ns7vv"
+    ]
+  },
+  "오전 아홉 시에 문을 열어요.": {
+    "sha256": "3f6e00a442859f2a9b412c7e004664e851c247e4f0b0d9c80ada63f80e547445",
+    "keys": [
+      "course/hfixli"
+    ]
+  },
+  "집까지 한 시간 반 걸려요.": {
+    "sha256": "a3d72977756cf2b5603b4640fa103644fc81d6dfee7973f74055c53e100fea88",
+    "keys": [
+      "course/vdud0u"
+    ]
+  },
+  "오늘은 며칠이에요?": {
+    "sha256": "e2b62b2b4951f3f9b8482c4ebf36cc4746d44b8beaf66d90e25b856c055e8609",
+    "keys": [
+      "course/1ezsnx8"
+    ]
+  },
+  "오월 오일이에요.": {
+    "sha256": "c680810e9414801ec3b0982985c1f56c5c0f4b5dc6fa4142580c21c3b967bafa",
+    "keys": [
+      "course/1uz7fzd"
+    ]
+  },
+  "시월 십일에 공연이 있어요.": {
+    "sha256": "2f92f3ef70949acd993e092991941b2dd72ee701b745583b72b97bd77f40acc9",
+    "keys": [
+      "course/3skoc9"
+    ]
+  },
+  "일요일에 같이 점심을 먹어요.": {
+    "sha256": "a968a50975c2e90a5af935e7b8d7c969b4b8f358e1813199df6bfc232d36ac3a",
+    "keys": [
+      "course/dflkyd"
+    ]
+  },
+  "남동생은 열아홉 살이에요.": {
+    "sha256": "4d9b8db0c22bfd33e14067647708042ace6111ca3a33116ab8f2e2dc15e7b172",
+    "keys": [
+      "course/a509ru"
+    ]
+  },
+  "저는 이천 년생이에요.": {
+    "sha256": "dadcd39ef301884e60a9dda8a5a3db806dfc8a7bc3850a899c3b9f2f6fc55a3c",
+    "keys": [
+      "course/ins5k4"
+    ]
+  },
+  "제 생일은 삼월 이일이에요.": {
+    "sha256": "819cdf201f3a0156dc8e3a0b583a90878f08176cb2b9c5e6c372a527b0ca3490",
+    "keys": [
+      "course/1ip9jw2"
+    ]
+  },
+  "생일 축하해요!": {
+    "sha256": "cb975fb7b1d95ce64815ab23da0e74de6b5d4c32505641fd5ff99fdfb13e8838",
+    "keys": [
+      "course/14oaksw"
+    ]
+  },
+  "이거 한 개에 얼마예요?": {
+    "sha256": "f65e76b099fcf9e8c25d4ca8ec61270707b92c85b60387df71560d7da66e5b61",
+    "keys": [
+      "course/1iqnf3u"
+    ]
+  },
+  "전부 만 이천 원이에요.": {
+    "sha256": "fa63730d10d8950c13539f2628af86f5533ba5c051d5b8edd72a3dfd807c1a59",
+    "keys": [
+      "course/1abz8r5"
+    ]
+  },
+  "현금만 받아요.": {
+    "sha256": "d863fb35d16ad8e0a86486ef300f1fd67d60bd1747f51992c566cd620436f61b",
+    "keys": [
+      "course/c4olss"
+    ]
+  },
+  "영수증도 주세요.": {
+    "sha256": "73e5a065a80a48c7675ea22347ed33d6f204a53ca56cd2b91ab00275d269f78a",
+    "keys": [
+      "course/mqwgxt"
+    ]
+  },
+  "여기는 밤 열 시까지 열어요.": {
+    "sha256": "03adc144eea0b5ae8c1987db22e30e0870e8ed0668dab6cbf1912881a8d5d905",
+    "keys": [
+      "course/su8lo7"
+    ]
+  },
+  "역에서 호텔까지 걸어가요.": {
+    "sha256": "fa0a212e5eb30d72957e24e23d889df30ad5af25114bbb3ec3c7a88df1ef5a14",
+    "keys": [
+      "course/3teo3a"
+    ]
+  },
+  "두 시간 동안 기다렸어요.": {
+    "sha256": "152cb9eb27e0bf7f49e0f286cde21420204d196bc6a7e54e4a53834b0381e837",
+    "keys": [
+      "course/bdv03o"
+    ]
+  },
+  "친구한테서 초대장을 받았어요.": {
+    "sha256": "991b7e2917d0df2d7d860c2d5253c400276248c00eb2273085375794b8f28be1",
+    "keys": [
+      "course/o69s2f"
+    ]
+  },
+  "출구 앞에 편의점이 있어요.": {
+    "sha256": "aa044230a39af1497406c810bcb5d7d3812148e45e93e749e3ef0bcd45e596b5",
+    "keys": [
+      "course/1dpkzwb"
+    ]
+  },
+  "은행은 약국 맞은편에 있어요.": {
+    "sha256": "9b4f116fb218214bbf8428c70721deaab5bd8dae8644fad1a0b9ae8d2db17246",
+    "keys": [
+      "course/hmnbgg"
+    ]
+  },
+  "역 안에서 만나요.": {
+    "sha256": "90b155f94dc883d4f8b60b2a514fbfeae0410f47c7ac14dc5785ebc37190f6f3",
+    "keys": [
+      "course/13x123y"
+    ]
+  },
+  "가방은 의자 아래에 있어요.": {
+    "sha256": "95562c3e74e78e191331b5967a1983d9c0dc2bd76fbb1b68a29a1417acfb16c9",
+    "keys": [
+      "course/ls20r4"
+    ]
+  },
+  "저는 대학생이에요.": {
+    "sha256": "425181ca192f3b370377ad5ef0939ba20fe1b8141109e5081bb148fee5c24ec9",
+    "keys": [
+      "course/1st2jop"
+    ]
+  },
+  "입구와 출구가 달라요.": {
+    "sha256": "f90417c4e6ea70e5368c279022ab946a0b5606bbacae9ee712ed08f09c40e41d",
+    "keys": [
+      "course/1n5z5qi"
+    ]
+  },
+  "커피를 두 잔 주문했어요.": {
+    "sha256": "c1344cb70b96e145a9de97444f7373af775b93d73e59e16b7dd6ddd011fa5796",
+    "keys": [
+      "course/1qk25nj"
+    ]
+  },
+  "세 시에 친구와 약속이 있어요.": {
+    "sha256": "287b2f3e1452052ef1b93c64fa9357a49231266e294382e5eac2f3c14b3c331c",
+    "keys": [
+      "course/1vst95r"
+    ]
+  },
+  "서울에서 뭘 하고 싶어요?": {
+    "sha256": "9e64aa2b8eeaee3c0724f47e56301eb13b385325f96916ccd0048abce589af24",
+    "keys": [
+      "course/1ll7zai"
+    ]
+  },
+  "오늘은 멀리 가고 싶지 않아요.": {
+    "sha256": "10537abe77cb1d63edffc3f2e9cbf68882c8be9c66db2fd0ed17080c4704eafd",
+    "keys": [
+      "course/1b2u9jh"
+    ]
+  },
+  "여동생은 자전거를 타고 싶어 해요.": {
+    "sha256": "d49e9d4894723bb34a6f6830691c2c1ee0d0e28333a672d9415e2c2a58f739ef",
+    "keys": [
+      "course/1q9w4x1"
+    ]
+  },
+  "한복을 입어 보고 싶어요.": {
+    "sha256": "08294db450d00a7b15755cebe6566e0efeaf88245d3204ad4537e4f15938ff8d",
+    "keys": [
+      "course/ivs8nn"
+    ]
+  },
+  "아침을 먹고 집을 나왔어요.": {
+    "sha256": "05aa6c9fe71de9dc9754d8bf13525e7705a588eb92b81816e81c0686ebc519c6",
+    "keys": [
+      "course/1vi7mff"
+    ]
+  },
+  "자기 전에 이를 닦아요.": {
+    "sha256": "bf5a0cbae1015176e866dc703e29ad9b027914bbe37618c193e989a0696367f1",
+    "keys": [
+      "course/1vqwpqj"
+    ]
+  },
+  "수업이 끝난 후에 운동해요.": {
+    "sha256": "2ca4d3d7a6b1074e52633056dde12a06b3f0be91855ab5547cbba6904e8c64f5",
+    "keys": [
+      "course/1d0hlpm"
+    ]
+  },
+  "음악을 들으면서 걸어요.": {
+    "sha256": "f7a8d0b2ffb71836eae3b0c34b9cd538e4384166b680b478c30e144696b04892",
+    "keys": [
+      "course/qksxfs"
+    ]
+  },
+  "집에 가다가 친구를 만났어요.": {
+    "sha256": "9d7c4d8430733d925bf21cf5168774ba04af6899be722d8824429531887af79f",
+    "keys": [
+      "course/1k4bkr2"
+    ]
+  },
+  "내일 아침에 부산에 갈 거예요.": {
+    "sha256": "8723a317068bc181b5722d54ad1bbb3d082dc0f430eded8105343847eb46fddb",
+    "keys": [
+      "course/1uv4hd5"
+    ]
+  },
+  "열 시에 출발할 예정이에요.": {
+    "sha256": "fe28582ed823fabe8a33efaf7ebf0b0ec8b9aaf921e58aa06c2901768bee1693",
+    "keys": [
+      "course/13k34je"
+    ]
+  },
+  "제가 표를 살게요.": {
+    "sha256": "6db91442cc69df7cc526bac7bfefc8b656e5a4f2e67e5f5b0a79d1beb7f76a9d",
+    "keys": [
+      "course/dguwv7"
+    ]
+  },
+  "오후에는 눈이 올 것 같아요.": {
+    "sha256": "eea1fb3ece0eeb210f349e3003649f426f322a165ccfc3855446ba258b80b091",
+    "keys": [
+      "course/t1mdk5"
+    ]
+  },
+  "친구를 만나러 왔어요.": {
+    "sha256": "4bb4365756e5bbcddb14eeb1e334c5ff2efb7634fb0c4cea3a4dc404fe15b0e2",
+    "keys": [
+      "course/h95hyj"
+    ]
+  },
+  "지금은 전화를 받을 수 없어요.": {
+    "sha256": "ee5ce9d6aec56c67bafe3e9b5925de25ae6caa9ce89713f606b1be84b262a54b",
+    "keys": [
+      "course/4id11i"
+    ]
+  },
+  "저는 자전거를 탈 줄 알아요.": {
+    "sha256": "d0d4e4b7e1bbdbc992fb1ff0029f7335ad986a549edcbcbaf8ab668f040a6932",
+    "keys": [
+      "course/4npz93"
+    ]
+  },
+  "어제는 바빠서 못 갔어요.": {
+    "sha256": "669884fbfbb711b717558c6158c98aa4355acff6765139dedd33498cfee38987",
+    "keys": [
+      "course/1jppg04"
+    ]
+  },
+  "김치를 만들어 봤어요.": {
+    "sha256": "2fd08e888dc9a683e05274dbced1e32637fc36fbb479db076452a838eaae7537",
+    "keys": [
+      "course/eqmgwn"
+    ]
+  },
+  "아직 제주도에 간 적이 없어요.": {
+    "sha256": "9b50a5e86eb8ed7fd6c0bb06b5dd1e767ce3d3744f5e281c4c002d52e44f3c80",
+    "keys": [
+      "course/14iog61"
+    ]
+  },
+  "할아버지는 어디에 사세요?": {
+    "sha256": "07b1badd64916d6789f20e87d6d859ec3c22d574b7bff12a9cfffe86cb95df29",
+    "keys": [
+      "course/10xqaf8"
+    ]
+  },
+  "어머니는 벌써 주무세요.": {
+    "sha256": "58efb2006009596fb862d20c70b2708e967d6a105b0dd05321d00edca27af61b",
+    "keys": [
+      "course/yoofv5"
+    ]
+  },
+  "저는 선생님께 꽃을 드렸어요.": {
+    "sha256": "9cf16935c29151be0310c3638126a4e0c3d0bd9de3f531b13eed0ae3294cea8b",
+    "keys": [
+      "course/ps0bgx"
+    ]
+  },
+  "내일 시간 있으세요?": {
+    "sha256": "3e92b6a0e381e03c7b5c852ae340101a1ef5a8e138f55a0f5ae218350efc5d85",
+    "keys": [
+      "course/q8lmim"
+    ]
+  },
+  "봉투 하나 주세요.": {
+    "sha256": "e35d7c37088c07f3cf5358d3570cdab2b742817b1c01e3e253c3a4b0c0d99e75",
+    "keys": [
+      "course/rv255e"
+    ]
+  },
+  "여기서 사진 좀 찍어 주시겠어요?": {
+    "sha256": "b7cc727b5bc3b0185aaca89957cfd322d085055f886b0ac04db2b77fe27a95f1",
+    "keys": [
+      "course/cza5tn"
+    ]
+  },
+  "다시 한번 말해 주실 수 있어요?": {
+    "sha256": "33d52dd26cb07277df3f92ba20dbaaa3a4d0907b507ed18bdc9d30bf19199ab2",
+    "keys": [
+      "course/hma4jc"
+    ]
+  },
+  "얼음은 넣지 마세요.": {
+    "sha256": "a1576f6c841255759b4425cf7d953a3c60f5c5c6cfbcc6055b9348bc03df272f",
+    "keys": [
+      "course/fh2k6k"
+    ]
+  },
+  "점심에 뭘 먹을까요?": {
+    "sha256": "d3e64f6fc6d20e573ed68bf6c7c7b16474df77583cd6037e2740f73d846e196d",
+    "keys": [
+      "course/ihvcwh"
+    ]
+  },
+  "같이 영화를 볼래요?": {
+    "sha256": "caaf8035d07cdb96cabb8561ac2b8a268ba8265b30f7c568e54b3362d9543fe7",
+    "keys": [
+      "course/tsxcfg"
+    ]
+  },
+  "잠깐 쉬는 게 어때요?": {
+    "sha256": "38bf53be44508ea1050ed868c2eef11804aba08cdb07660edce1d82979305b24",
+    "keys": [
+      "course/3173uo"
+    ]
+  },
+  "오늘은 약속이 있어요. 다음에 같이 가요.": {
+    "sha256": "090d750600cf40201e1bf6d77f115a78def2b9f744a7acf526459e0a649fcb5d",
+    "keys": [
+      "course/dbi4gw"
+    ]
+  },
+  "길이 막혀서 늦었어요.": {
+    "sha256": "6a579657ca67538a122ce49e1d2cf4ccd236a48835950a4771e0d3390d7ee784",
+    "keys": [
+      "course/1knn336"
+    ]
+  },
+  "오늘은 휴일이라서 은행이 문을 닫았어요.": {
+    "sha256": "12ff9711e5d08616b6cf0089d9b637d350980bdfec0a5ce3f7f8e99f65d3223e",
+    "keys": [
+      "course/ute2jd"
+    ]
+  },
+  "이 가게는 작지만 맛있어요.": {
+    "sha256": "ca1708dee6f646da0c65e5d4ebcd739a0e394db4a9567e6e43b4d8ce7ab3f475",
+    "keys": [
+      "course/qkp76b"
+    ]
+  },
+  "길을 잘 모르는데 좀 도와주시겠어요?": {
+    "sha256": "211df1d89c7d87f95c112c33507c142ac5ac241500183bf04485d95af1a14ba1",
+    "keys": [
+      "course/pps49c"
+    ]
+  },
+  "오늘은 어제보다 덜 추워요.": {
+    "sha256": "ea924595b2666c7c4e51f3de2c0149fa36e7383aa9b7039489579a9f5271aaa6",
+    "keys": [
+      "course/ft72bx"
+    ]
+  },
+  "시간이 있으면 같이 가요.": {
+    "sha256": "ae7e35a1ba7c55e7a3069928ae84a351cb5497e6dda549b1c897d3858405626e",
+    "keys": [
+      "course/bu00k2"
+    ]
+  },
+  "들어갈 때 표를 보여 주세요.": {
+    "sha256": "324ba884b8c1997707571f0a39bf28563b6e78408ad460fa732c366eccf25e2f",
+    "keys": [
+      "course/eennmn"
+    ]
+  },
+  "미리 예약해야 해요.": {
+    "sha256": "a8108fe821ee8bbb9f0a2696ebf4053b359fd361d2da20d82f41aa5d692412e7",
+    "keys": [
+      "course/2ghz4e"
+    ]
+  },
+  "표를 따로 사지 않아도 돼요.": {
+    "sha256": "236a3586b817850ec6e6eea29cdfd4fe50cbb2675a5ce71e9780192ff7082cb5",
+    "keys": [
+      "course/1jn9w2x"
+    ]
+  },
+  "날씨가 더우면 안에서 쉬어요.": {
+    "sha256": "39f067118376ea454b03988c03ac6f11613c42e480779f710db492bcba79dfdd",
+    "keys": [
+      "course/1smus37"
+    ]
+  },
+  "길을 잘 몰라요.": {
+    "sha256": "38d2a2c24c04b866a216420855efc9db5ee4afc552075a4541e501f275b64311",
+    "keys": [
+      "course/1lukr9x"
+    ]
+  },
+  "감기가 다 나았어요.": {
+    "sha256": "752656469d4a0635f0c55893dd067eb47ae294042e4e4be3fbefd5605f80c60d",
+    "keys": [
+      "course/1m7pxil"
+    ]
+  },
+  "단풍이 정말 빨개요.": {
+    "sha256": "22b4102ff1738cfc1a1bbea2631acff9c77a3638d0bf45103d772a2f0b516a85",
+    "keys": [
+      "course/1ouc7j7"
+    ]
+  },
+  "오늘은 좀 바빠요.": {
+    "sha256": "891e0830ad24a00a7ffc52c0aa89122064fb7633b5a339d1044d7ec3eabf2fd9",
+    "keys": [
+      "course/4pqo3j"
+    ]
+  },
+  "어디에 사세요?": {
+    "sha256": "2e2d8519be40077adee684b4e0d63aae54c7c3c6a800558123d2f27d197c74ac",
+    "keys": [
+      "course/14kd0zk"
+    ]
+  },
+  "안녕하세요!": {
+    "sha256": "42f7bdde958c21578f740c1b8dfc185b018f9facb78b7b1d7d8a78c4bd8b2f8b",
+    "keys": [
+      "scene-100",
+      "scene-101"
+    ]
+  },
+  "저는 호리예요. 이름이 뭐예요?": {
+    "sha256": "8860bab9913083caf8f467099e0d944ea6aa001ad14229234960fc32966986e7",
+    "keys": [
+      "scene-110"
+    ]
+  },
+  "저는 유이예요.": {
+    "sha256": "eb73945590356b1caf502350714c8d87b910086dab6ed6f18a65cb23dd2d944e",
+    "keys": [
+      "scene-111"
+    ]
+  },
+  "저는 하루예요.": {
+    "sha256": "d1cf358144e461c286bb52c160cee4d4d2670de4b97c85ae24d010bcf912f9d7",
+    "keys": [
+      "scene-112"
+    ]
+  },
+  "만나서 반가워요.": {
+    "sha256": "e1685eac4db75bc04eabb7849051577a398d6e7c337312f1f84ccafe37259ad9",
+    "keys": [
+      "scene-120"
+    ]
+  },
+  "저도 반가워요.": {
+    "sha256": "337851e793b23e546b1c249eaddb89c0ba1dca9c64d1c06ecd3fed8b71c9eb9a",
+    "keys": [
+      "scene-121"
+    ]
+  },
+  "어디에서 왔어요?": {
+    "sha256": "1bbfa5e2453567fd0c1adc8e60e65aa561deaaa99853042bf28ef29470fdbe24",
+    "keys": [
+      "scene-200"
+    ]
+  },
+  "일본에서 왔어요.": {
+    "sha256": "13ceac0b04156d31f5f505b2a412fd2354e20c17a19a7747414f7f5bffc1f139",
+    "keys": [
+      "scene-201"
+    ]
+  },
+  "일본 어디요?": {
+    "sha256": "cd90b50f36c333ba9e951912281a3de4eca1bf09303e09b0473171358fad7ef3",
+    "keys": [
+      "scene-210"
+    ]
+  },
+  "도쿄에서 왔어요.": {
+    "sha256": "52c97a2dc8a6bfb2388e16ee81530eb95c187d68fff32d85acb6ec417ca87fbd",
+    "keys": [
+      "scene-211"
+    ]
+  },
+  "오사카에서 왔어요.": {
+    "sha256": "9d745396a18d8012182cc5de9c0c7eb8174b239b1b9e31aaefc1d45a16c004c9",
+    "keys": [
+      "scene-212"
+    ]
+  },
+  "무슨 일 하세요?": {
+    "sha256": "cdd09e5bc76b3d5a112972cb0bf82565f0ff05c82c01938280d718d4661ceab4",
+    "keys": [
+      "scene-220"
+    ]
+  },
+  "회사원이에요.": {
+    "sha256": "c9fce1546d021838175fbb6289059427c524610e877010dc0e1dd1bc249c0e21",
+    "keys": [
+      "scene-221"
+    ]
+  },
+  "이쪽으로 오세요.": {
+    "sha256": "6d06a89820eacdf10609caf16b0d6da2a9294c1d10eb9f1c8ef3af2c84363a54",
+    "keys": [
+      "scene-300"
+    ]
+  },
+  "다시 한번 말씀해 주세요.": {
+    "sha256": "c9a0136974ab1336777c4518b589af418c39a7fb6bb4ae80534f234e259e470e",
+    "keys": [
+      "scene-301"
+    ]
+  },
+  "이쪽으로 오시면 돼요.": {
+    "sha256": "b9c4163e3be1d0ffdc45cf12244334990836522444a24103a8d3498e4fb18a29",
+    "keys": [
+      "scene-310"
+    ]
+  },
+  "좀 천천히 말씀해 주세요.": {
+    "sha256": "3d8351dd491a20ff58252e157cbd8260d96cd761276104c997e6c7b7018a8189",
+    "keys": [
+      "scene-311"
+    ]
+  },
+  "잘 모르겠어요.": {
+    "sha256": "f2d39d35bac1d2e3aa2ba78cc5d777e6c977b8ef7e27178e73f12b4fad06f35e",
+    "keys": [
+      "scene-312"
+    ]
+  },
+  "여기요. 여기로 오세요.": {
+    "sha256": "ffd1e1126b504b81925bc0d4e1627e2e6045b3cd50769141650e5c5a124462a8",
+    "keys": [
+      "scene-320"
+    ]
+  },
+  "아, 네. 감사합니다.": {
+    "sha256": "91bfa0d2eea4333e45eda13b282aa2165b2cacdc2da9cde25d4439e57c576872",
+    "keys": [
+      "scene-321"
+    ]
+  },
+  "뭐 드릴까요?": {
+    "sha256": "81fae51c5354922194a54f3cc2bb2dc5fbc4721a2ae897b5f0d23279e2a719db",
+    "keys": [
+      "scene-400",
+      "prompt-11"
+    ]
+  },
+  "라테 한 잔 주세요.": {
+    "sha256": "11b09abe66392857236a71409e0bee7012b4480bbc503233a49b9f7fb170688a",
+    "keys": [
+      "scene-401"
+    ]
+  },
+  "아메리카노 한 잔 주세요.": {
+    "sha256": "145d5231bc81baeddc72d7fa066468b902cd5c20cb4995d4f1a06e8ef0ab4f0f",
+    "keys": [
+      "scene-402"
+    ]
+  },
+  "따뜻하게 드릴까요?": {
+    "sha256": "e285e1a1206280a81190c5a1cf3921246d0bd57ba7d48031e1e297110fe8477e",
+    "keys": [
+      "scene-410"
+    ]
+  },
+  "아니요, 아이스로 주세요.": {
+    "sha256": "b3b42516bd4ed0b98a1f9562d39da2e6417046c04adb51d7d47a74f0cac664d6",
+    "keys": [
+      "scene-411"
+    ]
+  },
+  "네, 따뜻하게 주세요.": {
+    "sha256": "bdca6115e69625b5332e1f1b9bbb20430bb2aa9a130d603794bc195aa2d2998a",
+    "keys": [
+      "scene-412"
+    ]
+  },
+  "네, 여기서 마실게요.": {
+    "sha256": "8b7d7d884c1a5f262d250de65ca1bf1b3ab2b445461d1b4baca1595123f5d1ad",
+    "keys": [
+      "scene-421"
+    ]
+  },
+  "몇 분이세요?": {
+    "sha256": "8ca2cab67924f139c8b4bb54db6931cdce74ec0adcd1105d5e3c8eb4649ac96e",
+    "keys": [
+      "scene-500"
+    ]
+  },
+  "두 명이에요.": {
+    "sha256": "9702361342c2cf072113e8eed79209cca5429bd9206aa561673a7be5fed1f69a",
+    "keys": [
+      "scene-501"
+    ]
+  },
+  "한 명이에요.": {
+    "sha256": "05a6b5b87ca69fa6b0c1f90850a3d5d9403b1906548de90324b2086d60dace23",
+    "keys": [
+      "scene-502"
+    ]
+  },
+  "주문하시겠어요?": {
+    "sha256": "c85a2968a5ca78ba2e9598b512c810b11624fbca0da21cc12f5c63745ab89770",
+    "keys": [
+      "scene-510",
+      "prompt-43"
+    ]
+  },
+  "이거 많이 매워요?": {
+    "sha256": "9c9d58e79df66db9ce21c6cfe17543e1debe17e2fd4afee3be83994b94b1c347",
+    "keys": [
+      "scene-511"
+    ]
+  },
+  "조금 매워요.": {
+    "sha256": "040dc438bb5a1df13dea8e2ff41428a435d8d96445065d8ddfb69452b85ef95e",
+    "keys": [
+      "scene-520"
+    ]
+  },
+  "덜 맵게 해 주세요.": {
+    "sha256": "c00ed8c7b77a75980f84d2494779ea2167adfbd5e840816f8ae1691e1daa3619",
+    "keys": [
+      "scene-521"
+    ]
+  },
+  "괜찮아요. 이걸로 주세요.": {
+    "sha256": "0dc94933cf3ce7341b7f5b0fd7e5cb460281dbd8931a6d7ade34d92ace004e84",
+    "keys": [
+      "scene-522"
+    ]
+  },
+  "봉투 필요하세요?": {
+    "sha256": "77b634767719e679e1c3390c10ddd116093605ea7255be5f514da4ff86f8724b",
+    "keys": [
+      "scene-600"
+    ]
+  },
+  "네, 하나 주세요.": {
+    "sha256": "0801ecca5c299333c43f0de827c9661034a939cc24c1a89dbde523264205b4b8",
+    "keys": [
+      "scene-601"
+    ]
+  },
+  "아니요, 괜찮아요.": {
+    "sha256": "64e471a73bd680f746588a6d2d408aa859b31932c7dcbeb1cef0e11b473120f7",
+    "keys": [
+      "scene-602"
+    ]
+  },
+  "삼천 원입니다.": {
+    "sha256": "4a8aa1eda1dcb31f7a2fcbf25ffacd87c404d58b60236d313dfebd1a14dc31da",
+    "keys": [
+      "scene-610"
+    ]
+  },
+  "현금으로 할게요.": {
+    "sha256": "0c2c913723c3a47f51d98780b840caacea6ce08c7b0fb89a470be25ad6002b52",
+    "keys": [
+      "scene-612"
+    ]
+  },
+  "영수증 드릴까요?": {
+    "sha256": "73a02071330fd02b956ded590af6120a79568517c596e563e9a9a8eae7d95f63",
+    "keys": [
+      "scene-620"
+    ]
+  },
+  "네, 주세요.": {
+    "sha256": "2aaf795952e7fe2678f31c192ef5550d31ad3f0580d0865c8aecec29439d121f",
+    "keys": [
+      "scene-621"
+    ]
+  },
+  "아니요, 됐어요.": {
+    "sha256": "a5556cf0f5f97acc01be592e0ac271cbc0ae27376e197a20139332e0732a0ef8",
+    "keys": [
+      "scene-622"
+    ]
+  },
+  "어디 찾으세요?": {
+    "sha256": "bada2564c9b5ad196adf48b65ba911cca3a190b7984920c30787fc8d7f5a2e1a",
+    "keys": [
+      "scene-700"
+    ]
+  },
+  "지하철역이 어디예요?": {
+    "sha256": "e577ff602fe05435d1e1f53a7fbd97172e3af2b6e358ec765a6e01a947acc14c",
+    "keys": [
+      "scene-701"
+    ]
+  },
+  "저기서 오른쪽으로 가세요.": {
+    "sha256": "174a13838ca487fef55cd8e821e8e9486b9b078bf0e88933cdfb01bb18f38446",
+    "keys": [
+      "scene-710"
+    ]
+  },
+  "저기 신호등에서요?": {
+    "sha256": "5c12045ac508b3860e75852856b4fbaebf0d5c27009eaebd499fc1e29f168224",
+    "keys": [
+      "scene-711"
+    ]
+  },
+  "네, 바로 보여요.": {
+    "sha256": "844c80918284ffc904cae587d8afac53400d9596ad33ce891b5b158b2d58f99a",
+    "keys": [
+      "scene-720"
+    ]
+  },
+  "감사합니다!": {
+    "sha256": "07e0855f52b6c2a6656a2d2a81e08b8d1b73607c44b1104a2785cc7d96391e88",
+    "keys": [
+      "scene-721"
+    ]
+  },
+  "아, 보여요. 고맙습니다!": {
+    "sha256": "8b170d363b2a572b90ab302b220c8350507e3758f421c02e5be4268f24d17d0a",
+    "keys": [
+      "scene-722"
+    ]
+  },
+  "어디로 가세요?": {
+    "sha256": "012f12a92babb2e4a944c4f6656a55221ca1243a4045a8c7ab2d16790ffe5ebb",
+    "keys": [
+      "scene-800"
+    ]
+  },
+  "서울역까지 가 주세요.": {
+    "sha256": "d1b6bee972f167abf0e8d70f84548787149040ff750965ed64f05a892a9e6a5f",
+    "keys": [
+      "scene-801"
+    ]
+  },
+  "명동역까지 가 주세요.": {
+    "sha256": "daa68f4fb69470ae8384876b467c133bd70ae9c5de5c7c569b8597c8ca604390",
+    "keys": [
+      "scene-802"
+    ]
+  },
+  "어디에 세워 드릴까요?": {
+    "sha256": "1c55d398fca015f6142dd6ea0233eac669b194c38c3b4af63b8d7691fa0ea788",
+    "keys": [
+      "scene-810"
+    ]
+  },
+  "저기 앞에 세워 주세요.": {
+    "sha256": "7d0a10c11a14d0897a3793d03a0536fbb511e77d85aa35ddfba60ab9da390ca6",
+    "keys": [
+      "scene-811"
+    ]
+  },
+  "여기 괜찮으세요?": {
+    "sha256": "6b62153b180d095975aa7987c52dcfd12f72166b932ea91cce5957d7c3b105df",
+    "keys": [
+      "scene-820"
+    ]
+  },
+  "네, 여기서 내릴게요.": {
+    "sha256": "98c12fb2e99c5a6574fd53cc28a4c552a63bf3cd7d449821e70117ed5df1c790",
+    "keys": [
+      "scene-821"
+    ]
+  },
+  "어서 오세요.": {
+    "sha256": "9ef9c35ed93f24619e9b872c1a2f11c640c5b82110d83c50e523e376b9bc487f",
+    "keys": [
+      "scene-900"
+    ]
+  },
+  "체크인하고 싶어요.": {
+    "sha256": "cc7b0e13f614c3bbd7dbfe6f97e8a5071e560d4aea6db182d89848804b25277d",
+    "keys": [
+      "scene-901"
+    ]
+  },
+  "예약하셨어요?": {
+    "sha256": "c22a39043d22f53d4993020126474c0f19131006e567f71a33c06898d6594747",
+    "keys": [
+      "scene-910"
+    ]
+  },
+  "네, 다나카로 예약했어요.": {
+    "sha256": "65570dd0df40e1b9b4f602629e2ac78ba136159fa3fd00e2c2bffbe179d98e97",
+    "keys": [
+      "scene-911"
+    ]
+  },
+  "네, 사토로 예약했어요.": {
+    "sha256": "8e0a22e8327c8f87bdfe074fb14982a0e4266643cbb0998daef71af50a1f94ba",
+    "keys": [
+      "scene-912"
+    ]
+  },
+  "여권 좀 보여 주세요.": {
+    "sha256": "b549a29c5248d503f679c7aed0f537c05506926e5289113255b901adabd1b4c0",
+    "keys": [
+      "scene-920"
+    ]
+  },
+  "네, 여기 있어요.": {
+    "sha256": "0aa3a50fbac14cbadc4218fac05551d8ea15c65778eab31a686b67bf882c40b0",
+    "keys": [
+      "scene-921"
+    ]
+  },
+  "쉬는 날에 뭐 해요?": {
+    "sha256": "c288cae5b55ddbbe122210a8ca984be4c78fe0137e52094ae1a9ee93a2daf6cc",
+    "keys": [
+      "scene-1000"
+    ]
+  },
+  "영화를 봐요.": {
+    "sha256": "df785e054de9a0ab955451d996c9f3c704b488e0950ef9ee8c6d398b3f716e4f",
+    "keys": [
+      "scene-1002"
+    ]
+  },
+  "한국 노래도 좋아해요?": {
+    "sha256": "d4b8cbadfaf8c6934aeb10b047e86b7a3696cba408ff8fad9864a5aec506930a",
+    "keys": [
+      "scene-1010"
+    ]
+  },
+  "네, 자주 들어요.": {
+    "sha256": "e6b36dd77512b839491f6bfc11ec11b36e326fadea52743e34394cc252ed8624",
+    "keys": [
+      "scene-1011"
+    ]
+  },
+  "네, 요즘 관심이 있어요.": {
+    "sha256": "e15bbb318f6164d77f63015ac8bb58e54245910e46f35886d6599723892fed7c",
+    "keys": [
+      "scene-1012"
+    ]
+  },
+  "좋은 노래가 있는데 들어 볼래요?": {
+    "sha256": "85796886c66124e3b9845c54a9003f50555864287b14268bfe5966c54eb24730",
+    "keys": [
+      "scene-1020"
+    ]
+  },
+  "좋아요. 같이 들어요!": {
+    "sha256": "6d6fc0e2ee4fb55b206870dc8b6926eccedbcc2f9b3c444df8ec84ed74c64552",
+    "keys": [
+      "scene-1021"
+    ]
+  },
+  "토요일에 시간 있어요?": {
+    "sha256": "d58b39b420c3dfecf878c4fe930ec8051543e56ddc100271550233d93799b400",
+    "keys": [
+      "scene-1100"
+    ]
+  },
+  "네, 오후에 괜찮아요.": {
+    "sha256": "27ebf7d178e2ddab7c40e4bbbbf35a28c63f79f5802d2fc80e42deadb2863a03",
+    "keys": [
+      "scene-1101"
+    ]
+  },
+  "그럼 몇 시에 만날까요?": {
+    "sha256": "892e2ee2dfd36a24b0e6702b099570fbac934c620537cd84ce7feedad9709dfc",
+    "keys": [
+      "scene-1110"
+    ]
+  },
+  "두 시에 어때요?": {
+    "sha256": "5a411086ab2de8ed0afb2d528b548217aa98c2c56f2cd633548ad7edc98afb3d",
+    "keys": [
+      "scene-1111"
+    ]
+  },
+  "세 시에 어때요?": {
+    "sha256": "91f3bd8ca7e030add1980fc36860e1e7becacb3f8eddc357142ff58bf3f1f5cc",
+    "keys": [
+      "scene-1112"
+    ]
+  },
+  "좋아요. 어디서 볼까요?": {
+    "sha256": "8f2c44b19fa6f916af6dcdfd7ca1a4f9590e38774610ea87e3ca774a61ec9620",
+    "keys": [
+      "scene-1120"
+    ]
+  },
+  "역 앞에서 만나요.": {
+    "sha256": "8d3af8ebd4fcb9f3c0e5263ef9903b253731854dfe580ce4fb57e2fdff9af1aa",
+    "keys": [
+      "scene-1121"
+    ]
+  },
+  "카페에서 만나요.": {
+    "sha256": "bd6ecba1a3cfe1c41c6b4e9d858c3291306b4fe3bd7bc2dea0463d5d6b3ba55b",
+    "keys": [
+      "scene-1122"
+    ]
+  },
+  "오늘 어땠어요?": {
+    "sha256": "21bf33d06921b261ef90143b3b456e45b103e2902d7f37a14d55d2ee2fc60005",
+    "keys": [
+      "scene-1200"
+    ]
+  },
+  "정말 재미있었어요.": {
+    "sha256": "64b2f2ad889916035efddfef401d15c16754e54637f7d2534287788472835dfd",
+    "keys": [
+      "scene-1201"
+    ]
+  },
+  "덕분에 즐거웠어요.": {
+    "sha256": "f619b045e69584f4a450d0db409dd5241267bb2d8b8cb35dcd78b52a29de674b",
+    "keys": [
+      "scene-1202"
+    ]
+  },
+  "다음에 또 같이 가요.": {
+    "sha256": "017436cbdf28e9c1a0fbe71b5e93af300eb1196cdd4da5361f9f075644836842",
+    "keys": [
+      "scene-1210"
+    ]
+  },
+  "좋아요. 제가 연락할게요.": {
+    "sha256": "3d73035b5073913c5b01a86faa7da8044f7157a4be0291cf7c8103abfea5acb3",
+    "keys": [
+      "scene-1211"
+    ]
+  },
+  "조심히 들어가세요.": {
+    "sha256": "bbb320eda3523e691bee1cceec6ae910625035908d4a73746c53bb0218e8d94a",
+    "keys": [
+      "scene-1220"
+    ]
+  },
+  "네, 또 봐요!": {
+    "sha256": "f31a58c9f2ee7117e4aaca0f5ad31aad10721f3c6212dafc07dac1dd5b750af0",
+    "keys": [
+      "scene-1221"
+    ]
+  },
+  "저는 학생입니다.": {
+    "sha256": "f87221908bd70a77e6ebf17af2a6f41ce6e18ae2eb9a1955616bfdfbcb395567",
+    "keys": [
+      "example-5",
+      "reply-23"
+    ]
+  },
+  "차 한 잔": {
+    "sha256": "e81842885d5d1b90cf4609a2232ececa5fbddc9312976a618bed5244eb31e92a",
+    "keys": [
+      "example-9"
+    ]
+  },
+  "라테": {
+    "sha256": "c6b35453f3a4eb4c348ec64a77c6b49b1bed80e883808efe5c5a0cddb6bc3ace",
+    "keys": [
+      "word-10"
+    ]
+  },
+  "라테 두 잔": {
+    "sha256": "8b72361d205c06966fc1c5e459822148d9d79fd618f2ced4b19e27285df8a90f",
+    "keys": [
+      "example-10"
+    ]
+  },
+  "포장해 주세요.": {
+    "sha256": "76f464a5aeab92ab5c693e560c6cfd52da85554138fa1c8c81f3a0850229bd59",
+    "keys": [
+      "example-11"
+    ]
+  },
+  "데워 주세요.": {
+    "sha256": "675e040e44a4d3f4977cc6db37c4938f81dc233da8f8352becc0468785d7ac53",
+    "keys": [
+      "example-12"
+    ]
+  },
+  "누가 가?": {
+    "sha256": "667d950163b5615e61a5195fea18c5c0a3f76155a2341a2e75f443f92d807269",
+    "keys": [
+      "prompt-1"
+    ]
+  },
+  "나!": {
+    "sha256": "4259af9e294f4fc2b72d98f7bcf452e0a9389310daf6a6584f93f24a5542b5f4",
+    "keys": [
+      "reply-1"
+    ]
+  },
+  "물 주세요.": {
+    "sha256": "dab284a6644d6220b72a1ab9cecca80aafb7d2a82e930953682751ed94bf543b",
+    "keys": [
+      "reply-11"
+    ]
+  },
+  "직업이 뭐예요?": {
+    "sha256": "d9b131e742e2739deef6b6469a4e629cc43de96c4c30b565d7b050763e02dc30",
+    "keys": [
+      "prompt-23"
+    ]
+  },
+  "밥 먹어요.": {
+    "sha256": "e3d83b22733386db6e380ee4b70142a6b6780f8d9b4ae86aea86696fb32a9b30",
+    "keys": [
+      "reply-35"
+    ]
+  },
+  "나비": {
+    "sha256": "5da3e03d4d79aec4afea57cfe1adfb2fc3e22d8d93fc380d5df68581aea649e5",
+    "keys": [
+      "puzzle-45208"
+    ]
+  },
+  "오리": {
+    "sha256": "641bc5a37e64f560210dcca319704c90f8cd90de5ff5105917cdf03813331dfc",
+    "keys": [
+      "puzzle-50724"
+    ]
+  },
+  "이름이": {
+    "sha256": "615a753d6082f420c715ce253082d3512c3751ef8bd0dfc2bf1dae51ffecb5d0",
+    "keys": [
+      "rule-1701"
+    ]
+  },
+  "왔어요": {
+    "sha256": "98ac342071a75d91c89407d435914593940baa47bb0443f254174e3979e870e8",
+    "keys": [
+      "rule-1704"
+    ]
+  },
+  "직업이": {
+    "sha256": "bee7ba165077d722ae115ce1860405cf0f58b8ea97e450445e1f954f83320302",
+    "keys": [
+      "rule-1705"
+    ]
+  },
+  "닫는": {
+    "sha256": "b05828b4fb8874dd354b7178921d26b38981d45fbc0e9e4eba237be01e3df875",
+    "keys": [
+      "rule-1801"
+    ]
+  },
+  "감사합니다": {
+    "sha256": "4e3400f3ab310c78246f12f814ac8e17e55fee412fc70ae2ed965910ab1f024a",
+    "keys": [
+      "rule-1803"
+    ]
+  },
+  "밥 먹어요": {
+    "sha256": "e3d83b22733386db6e380ee4b70142a6b6780f8d9b4ae86aea86696fb32a9b30",
+    "keys": [
+      "rule-1804"
+    ]
+  },
+  "신라": {
+    "sha256": "4f77ac3478b31d3a3bb430884ec1c64ec9a810ad75bc565db878339ed126b84a",
+    "keys": [
+      "rule-1810"
+    ]
+  },
+  "예약했어요": {
+    "sha256": "55f8ac59a6f1d6df653341dd3f61ec9afeea5fc6d39b840f52ac3157cccf9d1a",
+    "keys": [
+      "rule-1912"
+    ]
+  },
+  "좋은": {
+    "sha256": "edc65e3c25cf7b973e9cb665f35f047fa37e3a08884589fd9c190f7c3c50fd5b",
+    "keys": [
+      "rule-2011"
+    ]
+  },
+  "히읗": {
+    "sha256": "5f95e121786de269f5fa2ebebecda9050d645cecc7e9501cf3b224cd2dc32711",
+    "keys": [
+      "letter-12622",
+      "piece-12622"
+    ]
+  }
+}

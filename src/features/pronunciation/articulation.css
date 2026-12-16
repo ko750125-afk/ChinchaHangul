@@ -1,0 +1,51 @@
+.articulation{padding:17px;background:#f5f6ed;border-radius:18px;margin:19px 0;text-align:left}
+.articulation dialog{color:var(--ink);width:min(930px,98%);max-width:98%;padding:22px;background:#fffefa;max-height:94dvh;overscroll-behavior:contain;border:none;border-radius:20px}
+.articulation dialog::backdrop{background:#132924ad}
+body:has(.articulation dialog[open]){overflow:hidden}
+.pron-head,.pron-head button,.pron-keys,.pron-keys button,.lip-caption,.lip-head,.oral-actions,.oral-actions button,.compare-sounds{display:flex;align-items:center;gap:7px}
+.pron-head{justify-content:space-between;margin-bottom:12px}
+.pron-head h3{font-size:19px;color:var(--accent)}
+.pron-head button,.oral-actions button,.compare-sounds{font-size:13px;color:var(--accent);font-weight:750;padding:8px 10px;background:white;border:1px solid var(--line);border-radius:12px;white-space:nowrap;flex:none}
+.pron-keys{flex-wrap:wrap}
+.pron-keys button{flex:1;justify-content:center;white-space:nowrap;font-size:16px;border:1px solid var(--line);border-radius:13px;background:white;padding:8px}
+.pron-keys b{font-size:19px}
+.pron-keys [aria-pressed=true],.oral-actions button:first-child[aria-pressed=true]{background:var(--button);border-color:var(--button);color:white}
+.pron-keys button:hover,.articulation button:hover{border-color:var(--accent)}
+.lip-grid>div{margin-bottom:14px}
+.lip-grid button{display:block;width:100%;border-radius:15px;background:white;overflow:hidden;border:1px solid var(--line)}
+.oral-frame{display:block;overflow-x:auto}
+.mouth-pair{display:block;aspect-ratio:3;overflow:hidden;position:relative}
+.mouth-pair img{position:absolute;top:0;left:0;width:100%}
+.mouth-pair .bottom{top:-100%}
+.lip-head{justify-content:space-around;font-size:13px;font-weight:750;color:var(--muted);padding:10px 0 6px}
+.lip-caption{padding:7px 13px;color:var(--accent);font-size:15px}
+.lip-caption b{font-size:24px}
+.lip-caption strong{margin-left:8px}
+.heard .lip-caption{background:var(--button);color:white}
+.compare-sounds{margin:3px auto 0;justify-content:center;font-size:14px;min-height:42px}
+.tongue-detail{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr;align-items:center;gap:18px;margin-top:14px}
+.tongue-detail>div{min-width:0}
+.oral-frame,.oral-view{border-radius:15px}
+.oral-view{position:relative;overflow:hidden;background:#fff}
+.oral-view img,.oral-view svg{display:block;width:100%;aspect-ratio:4/3}
+.oral-view svg{position:absolute;inset:0}
+.oral-actions{justify-content:space-between;margin-top:9px;flex-wrap:wrap}
+.oral-copy strong{color:var(--accent);font-size:18px}
+.oral-copy p,.lip-grid p{margin-top:7px;font-size:15px;line-height:1.8}
+.oral-copy small{font-size:12px;color:var(--accent);font-weight:750;display:block;margin-top:10px}
+.oral-copy i{display:inline-block;background:#1c765f;width:10px;height:10px;margin-right:5px;border-radius:50%}
+.oral-copy span{color:#176599}
+@media(max-width:650px){
+  .articulation,.articulation dialog{padding:12px}
+  .pron-head h3{font-size:16px}
+  .pron-head button{font-size:12px;padding:8px;gap:3px}
+  .tongue-detail{grid-template-columns:1fr;gap:12px}
+  .oral-copy p,.lip-grid p{font-size:14px}
+  .tongue-keys button{flex:1 1 40%}
+  .oral-actions button{font-size:12px;padding:8px 6px}
+  .lip-caption{padding:6px 10px;font-size:14px}
+  .articulation dialog .oral-view{min-width:425px}
+  .articulation dialog .mouth-pair{min-width:560px}
+  .articulation dialog .pron-head:after{content:'拡大した絵は横にスワイプできます';font-size:12px;color:var(--muted);width:100%}
+  .articulation dialog .pron-head{flex-wrap:wrap}
+}

@@ -1,0 +1,5 @@
+.guide-word,.guide-word>div{display:flex;justify-content:center;align-items:center;gap:8px}
+.guide-word{width:100%;aspect-ratio:400/194;max-height:230px;min-height:145px;container-type:inline-size;gap:6%}
+.guide-word img{width:33%;height:82%;max-width:192px;object-fit:contain}
+.guide-word span{display:grid;place-items:center;color:#214c42;font-size:clamp(35px,13cqw,74px);font-weight:750;background:white;line-height:1.36;width:1.36em;border:2px solid transparent;border-radius:16px}
+.guide-word .selected{background:#d6f0df;box-shadow:0 4px 0 #badaca}

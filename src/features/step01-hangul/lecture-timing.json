@@ -1,0 +1,175 @@
+[
+  {
+    "no": 2,
+    "starts": [
+      0,
+      6659,
+      12154,
+      20808,
+      27153
+    ],
+    "duration": 28848,
+    "sha256": "a4dafffa7df110f087dcda6069f9a84c5238a19b690995285764319a14af4fb6",
+    "sourceHash": "8e25a828f54406021529c69079ee9e0e542cf128353913dbcb825259bed17a4d",
+    "exampleHash": "655570bc4feb1eda4b1670ff30bf4612d7bc72c4b3def88508897667c2b2721f",
+    "spoken": [
+      27278,
+      27588,
+      28123
+    ]
+  },
+  {
+    "no": 3,
+    "starts": [
+      0,
+      5460,
+      12985,
+      19050,
+      23753
+    ],
+    "duration": 25392,
+    "sha256": "4c5ce19b4d69b5d8a73f420f3a80c4e17d046575b7e45b6770edaf8eba929fe3",
+    "sourceHash": "1d16a58f89a4c680fd1b89d344cd190bce83bad28b889b0d93e3e41b6729f724",
+    "exampleHash": "8d9cc5a794fcaf111b239928df831bceed8196630a9e9b68d4576c7e879885f2",
+    "spoken": [
+      23878,
+      24203,
+      24688
+    ]
+  },
+  {
+    "no": 4,
+    "starts": [
+      0,
+      6436,
+      11514,
+      17742,
+      22982
+    ],
+    "duration": 24744,
+    "sha256": "e0b951c969c64f6825ae999b6256410b94b200d82478b74d70fbfaa1c23777b1",
+    "sourceHash": "90aea3a5796bde96e98c0f0cdb247c20e3a6c44974f2dcbcec1af501d38741dd",
+    "exampleHash": "71da2dfd1166c6bea78bb4a6a6ddcf4c5f2fc01cada827a4e0a00e894894d07b",
+    "spoken": [
+      23292,
+      23802,
+      24317
+    ]
+  },
+  {
+    "no": 5,
+    "starts": [
+      0,
+      6571,
+      11734,
+      16815,
+      22750
+    ],
+    "duration": 24192,
+    "sha256": "e825712be4aea68193259252d039c3b3f851390bad8e72753db04cf480454d2d",
+    "sourceHash": "1ffff6494d9a118a6a9015cb5082722bcd1c12de29001d482cc270e4fb5231e2",
+    "exampleHash": "0cb956f4413d2acf1950ff8b1d683c4a3bd966236b7f3fcf51df0808416c7f4b",
+    "spoken": [
+      22910,
+      23245,
+      23750
+    ]
+  },
+  {
+    "no": 6,
+    "starts": [
+      0,
+      5135,
+      10078,
+      15745,
+      20853
+    ],
+    "duration": 22704,
+    "sha256": "03fa92ea7597b8614673429971dd5950678b18b6e0eedd91e91dde168c6bf39b",
+    "sourceHash": "8bd308549021f71378059806062fe86cae02862277a64dfdc97e5730a5d56276",
+    "exampleHash": "fc4eebbaccdea9875773037857d94c18b18a82fca230a6d8febd43fa0195c9a4",
+    "spoken": [
+      20983,
+      21438,
+      22028
+    ]
+  },
+  {
+    "no": 7,
+    "starts": [
+      0,
+      5975,
+      14360,
+      21093,
+      27658
+    ],
+    "duration": 29280,
+    "sha256": "81cce0917afd14c3db01c7c3518c2c9e6adf927875befc97b7d43ef25c6bb3ae",
+    "sourceHash": "64968cb9a6203a7ef4e8b1c9c4187d8673a55eed186362422120e4f9210f2fb8",
+    "exampleHash": "8002572d95d02a9714b21c8418cc3929e61264c73d4dddd47a799727782e538d",
+    "spoken": [
+      27783,
+      28123,
+      28293,
+      28803
+    ]
+  },
+  {
+    "no": 8,
+    "starts": [
+      0,
+      5149,
+      11655,
+      16629,
+      21792
+    ],
+    "duration": 23280,
+    "sha256": "c9aced090cb2d8b7500cc134b8e1dce45942d055ff234a1796beecde91df5cca",
+    "sourceHash": "0634f59a1dfd0e6b410d94f618dcd10f40678d9f670c182af5539fa4b2544535",
+    "exampleHash": "3ae1416bbd55c34a9a5eded0ff7d97b16b97eff412c5e7fb73b026c801caee11",
+    "spoken": [
+      21922,
+      22387,
+      22852
+    ]
+  },
+  {
+    "no": 9,
+    "starts": [
+      0,
+      5379,
+      10789,
+      16355,
+      22910
+    ],
+    "duration": 24648,
+    "sha256": "4d675900663ba4b8bb3543e46544904402c8f92c1f2c9b6cc19b3c0d532d6ed9",
+    "sourceHash": "c92622e2bbd6b5eb49a0fc7c67edeb1c0d5065a7723afd6304a201f99e25b271",
+    "exampleHash": "58d4d1a75ed0f621b81b48025399a21be9bf7f89417285564e5c489eb5b7b5b3",
+    "spoken": [
+      23035,
+      23220,
+      24160
+    ]
+  },
+  {
+    "no": 10,
+    "starts": [
+      0,
+      5310,
+      12990,
+      18895,
+      24232
+    ],
+    "duration": 25896,
+    "sha256": "82911815068ad288e7601c29dd58bd8f6534796aecad06941828f5277828759f",
+    "sourceHash": "305b0a7825301ddc42c4578eb51da158e201547ac7141329620675d930a8fa1b",
+    "exampleHash": "64e8165126c02e39830ee7e2b534b6b799811d9c6c8c264f54b2236c0a238cc2",
+    "spoken": [
+      24357,
+      24662,
+      24967,
+      25422
+    ]
+  }
+]

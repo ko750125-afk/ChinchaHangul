@@ -1,0 +1,189 @@
+[
+  {
+    "no": 52,
+    "starts": [
+      0,
+      4107,
+      9984,
+      15225,
+      20851
+    ],
+    "duration": 23208,
+    "sha256": "8fc8e37bdd5827546d379c610efe2afa71509348e031bffe7c3da1ec213ec84c",
+    "sourceHash": "d91397f6fddd49d257401bf20698a04d75f1010ae3bdea0a8db013bc4b5d7cc3",
+    "exampleHash": "7c384aa5b5d259fe6060de913e78920810dde85c2770ebf72e687043f2c540a7",
+    "spoken": [
+      20981,
+      21361,
+      21841,
+      22316,
+      22761
+    ]
+  },
+  {
+    "no": 53,
+    "starts": [
+      0,
+      3852,
+      8363,
+      14645,
+      20080
+    ],
+    "duration": 22128,
+    "sha256": "67cbf98790eb05c04011ee4f02b1275450fffff8189f92a58ab3ca5fdc3fcf45",
+    "sourceHash": "6582da659fd660cc96b0e3b33094ba41fee9e9521a77fd543a2d5707f1084a3d",
+    "exampleHash": "e47580f52cfc0e696aef8a2372c1551935e24611426a99e96bdb6b1573537b7e",
+    "spoken": [
+      20205,
+      20755,
+      20945,
+      21390,
+      21685
+    ]
+  },
+  {
+    "no": 54,
+    "starts": [
+      0,
+      3858,
+      8522,
+      14392,
+      19568
+    ],
+    "duration": 21576,
+    "sha256": "849c6d44df81b07099cf3333c6d7e4fc838df12f04e7ea364844bebbae2ad4fa",
+    "sourceHash": "f43f10346227b0b61e776eebfdbd76578848f845aa2a2bb9a2ceaeb3f0c47c4f",
+    "exampleHash": "98293f3cd6ca6e3df978105aa4e6f6c2cdf259d48844ce76f81462a7a16577db",
+    "spoken": [
+      19703,
+      20178,
+      20498,
+      20658,
+      21133
+    ]
+  },
+  {
+    "no": 55,
+    "starts": [
+      0,
+      3576,
+      9034,
+      14855,
+      19629
+    ],
+    "duration": 22416,
+    "sha256": "d859aa7f8416cfbb35d8faf5920240c5216022906b244b82568cac7303b3a75a",
+    "sourceHash": "a77655c3c9540ef8cbd801b97db2bcfaa70c806b75fc38e9e1b1542cc63fef26",
+    "exampleHash": "81d254c17f0fe84721d1712370ae86b4162174445c8fe30762ce48eee8809d38",
+    "spoken": [
+      19759,
+      20619,
+      20984,
+      21414,
+      21964
+    ]
+  },
+  {
+    "no": 56,
+    "starts": [
+      0,
+      4010,
+      8980,
+      14533,
+      20189
+    ],
+    "duration": 22440,
+    "sha256": "e203e2a9d0096d498ab2e28dfe7a25eddcd3dddb952760e41e043d6acf1c93f1",
+    "sourceHash": "e6322f8f843763c0874a49d1cd4a040dc6348124db91c92e086bedf8148cd58e",
+    "exampleHash": "10b861616c898bdcf1a729c678ffa75359f7e5446010e244e4bf7795856a52db",
+    "spoken": [
+      20654,
+      20804,
+      21099,
+      21279,
+      21539,
+      21984
+    ]
+  },
+  {
+    "no": 57,
+    "starts": [
+      0,
+      4748,
+      10870,
+      17421,
+      22012
+    ],
+    "duration": 23688,
+    "sha256": "9f215bbc1aacc5aeb7d6f70de79f82659e5ec75c2bc5ba31a3e338113929e1db",
+    "sourceHash": "f420d08572f9281a659530c8344098a4bb91186cae5bf9a94aed759732e82a97",
+    "exampleHash": "926117bf33682dd83100472dd1d0b27eed33afc3994f9b7d384167bbf916440b",
+    "spoken": [
+      22157,
+      22472,
+      23257
+    ]
+  },
+  {
+    "no": 58,
+    "starts": [
+      0,
+      4434,
+      10408,
+      14683,
+      20108
+    ],
+    "duration": 22656,
+    "sha256": "e0aecbfdc9a92bad0d7b38c5380fbca8214ce33cc7f833be157c3f8c8eddcdd8",
+    "sourceHash": "7fcaa5eaa327ff17d723fdf0818da1bfc0dda9170f37f44b8b843b0f245cf6ae",
+    "exampleHash": "9deae49a41fe34081bc7ea1c5462ace6d8bb1b5ad9b927b45f6e46936ce254dc",
+    "spoken": [
+      20238,
+      20568,
+      21068,
+      21538,
+      22063
+    ]
+  },
+  {
+    "no": 59,
+    "starts": [
+      0,
+      3523,
+      9155,
+      15157,
+      20572
+    ],
+    "duration": 22920,
+    "sha256": "af8a44b460cbe5ffaaa5941303b65affb078a1f6eec9f4b69d9c067161511a1a",
+    "sourceHash": "503dc9d3d9ec508d465f23ae565c5521d6adf49958314ca385044a12c972cf03",
+    "exampleHash": "446319a8aa808838e020d64251b433fff29d5ba63844b784157d59e5b452a5ce",
+    "spoken": [
+      20702,
+      21142,
+      21517,
+      22077,
+      22172,
+      22467
+    ]
+  },
+  {
+    "no": 60,
+    "starts": [
+      0,
+      4375,
+      9910,
+      15424,
+      19932
+    ],
+    "duration": 21528,
+    "sha256": "312fcdc625ae49d71e188a74426709173eee7ccd004479dedb9ee93189473b5c",
+    "sourceHash": "9f45b7f9002b960897dcc3772ab4e5c290379e6bf6869bd8517e30b007c5fcbc",
+    "exampleHash": "87937d81c9679dfb84f612ab23ba05ce05ab71fb09ba971f24fe17bd6470cd01",
+    "spoken": [
+      20057,
+      20452,
+      20907
+    ]
+  }
+]

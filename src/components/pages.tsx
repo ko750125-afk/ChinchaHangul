@@ -1,11 +1,16 @@
+import { resumeStudy, stages } from '../shared/progress/study-position'
+import { OfflineAudio } from '../shared/audio/offline-audio'
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Clock3, Eye, EyeOff, List, Play, Puzzle, Sun, Sparkles, Volume2 } from 'lucide-react'
-import { courses, digits, extra, unitTitle } from '../data/catalog'
-import { picture, samples, words } from '../data/samples'
-import { labs } from '../data/phonics'
-import { changes } from '../data/changes'
-import { Picture } from './puzzle-art'
-import { Flag, Sound, type Tools } from './tools'
+import { BookOpen, Check, ChevronRight, List, Play, Puzzle, Sun, X } from 'lucide-react'
+import { courses, digits, unitHeading } from '../data/catalog'
+import { lessons } from '../data/course'
+import { Picture } from '../features/puzzle/puzzle-art'
+import type { Voice } from '../shared/audio/use-voice'
+import { levelGuides } from '../shared/lesson-engine/guide-catalog'
+import { LessonGuide } from '../shared/lesson-engine/lesson-guide'
+import { UnitTitle } from '../shared/ui/unit-title'
+import './dashboard.css'
+import './levels.css'
 
 type Progress = {finished:number[]}
 function Label({index}:{index:number}){
@@ -13,112 +18,121 @@ function Label({index}:{index:number}){
 }
 
 export function Dashboard({finished}:Progress){
-  const next=samples.findIndex(item=>!finished.includes(item.no))
-  const current=samples[Math.max(next,0)]
-  const level=samples.indexOf(current)
+  const [resume]=useState(()=>resumeStudy(finished))
+  const next=lessons.find(item=>!finished.includes(item.no))
+  const current=resume?.no??next?.no??lessons[0].no
+  const level=Math.floor((current-1)/10)
+  const step=resume?.step??0
+  const {title,detail,lang}=unitHeading(current)
+  const action=resume?'続きから学ぶ':!next?'もう一度学ぶ':finished.length?'次のレッスンへ':'レッスンを始める'
   return <>
-    <section className="welcome">
+    <section className="welcome" aria-labelledby="home-lesson">
       <div className="scenery"/>
       <div className="welcome-in">
-        <div className="today"><Sun size={21} fill="#ffbc43" strokeWidth={2.5}/>{next<0?'もう一度挑戦':'今日のレッスン'}</div>
-        <h1>{unitTitle(current.no)}</h1>
-        <div className="meta"><span>LEVEL {digits(level+1)}</span><i/>第{current.no}課<em/><Clock3 size={16}/>8分</div>
-        <div className="start-choices">
-          <a className="primary start" href={'#lesson/'+current.no}>
-            <Play size={18} strokeWidth={2.8} fill="currentColor"/>{next<0?'もう一度学ぶ':finished.length ?'次のレッスンへ':'レッスンを始める'}
-          </a>
-          <a className="play-puzzle" href="#puzzle"><Puzzle size={20}/>ハングルパズル</a>
+        <div className="today"><Sun size={19} fill="#ffbc43" strokeWidth={2.5}/>LEVEL {digits(level+1)}・第{current}課</div>
+        <h1 id="home-lesson" className={detail || title.length>9?'long-title':undefined}>
+          {title}{detail && <span lang={lang}>{detail}</span>}
+        </h1>
+        <div className="meta">
+          {next?<><span>ステップ {step+1} / {stages.length}</span><em/>{stages[step]}</>:<>全{lessons.length}課をクリアしました！</>}
         </div>
+        <a className="primary start" href={resume?.url??'#lesson/'+current}>
+          <Play size={18} strokeWidth={2.8} fill="currentColor"/>{action}
+        </a>
       </div>
     </section>
-    <div className="shortcuts">
-      <a className="conversation-link" href="#speak"><img src="/art/hori-face.webp" width="54" height="54" alt=""/><div><b>ひとこと会話</b><small>全12シーン</small></div><ChevronRight size={18}/></a>
-      <a className="garden-link" href="#playground"><Picture motif="butterfly"/><div><b>ハングル広場</b><small>自由に組み立てる</small></div><ChevronRight size={18}/></a>
-    </div>
-    <section className="courses">
+    <section className="courses" aria-labelledby="home-progress">
       <div className="section-title">
-        <h2><BookOpen className="accent" size={27}/>学習コース</h2>
-        <a href="#courses" className="all-link">全60課の目次<ChevronRight size={17}/></a>
+        <h2 id="home-progress"><BookOpen className="accent" size={25}/>学習の進み具合</h2>
+        <small className="course-total">{finished.length} / {lessons.length} 課 完了</small>
       </div>
       <div className="course-grid">
         {courses.map((course,i)=>{
-          const no=samples[i].no
-          const done=finished.includes(no)
-          return <a key={course.name} className={'course color-'+(i+1)} href={'#lesson/'+no}>
+          const count=completedInLevel(finished,i+1)
+          const active=resume && i===level
+          return <a key={course.name} className={'course color-'+(i+1)+(active?' in-progress':'')} href={'#courses/'+(i+1)}>
             <div className="course-info">
-              <Label index={i}/>
+              <div className="level-row"><Label index={i}/>{active && <small>学習中</small>}</div>
               <h3>{course.name}</h3>
-              <span className="go">{done?<><Check size={16}/>体験済み</> : <>第{no}課を体験<ChevronRight size={15}/></>}</span>
+              <span className="go">{count===course.units.length && <Check size={16}/>}{count} / {course.units.length} 課<ChevronRight size={15}/></span>
             </div>
             <img alt="" width="128" height="124" src={'/art/unit-'+(i+1)+'.webp'}/>
           </a>
         })}
       </div>
     </section>
+    <section aria-labelledby="home-games" className="home-games">
+      <div className="section-title">
+        <h2 id="home-games"><Puzzle className="accent" size={25}/>ハングルで遊ぶ</h2>
+      </div>
+      <div className="game-links">
+        <a href="#puzzle"><Picture motif="duck"/><div><b>ハングルパズル</b><small>絵に合う単語を作る</small></div><ChevronRight size={18}/></a>
+        <a href="#playground"><Picture motif="butterfly"/><div><b>ハングル広場</b><small>自由に文字を組み立てる</small></div><ChevronRight size={18}/></a>
+      </div>
+    </section>
   </>
 }
 
-export function CourseIndex({finished,initial}:Progress & {initial:number}){
-  const [active,expand]=useState(initial)
-  const index=[...courses.map((course,i)=>({title:course.name,rows:course.units, task:course.final,no:samples[i].no})),
-    ...extra.map(b=>({title:b.name,rows:b.topics, task:'',no:0}))]
+function completedInLevel(finished:number[],level:number){
+  return finished.filter(no=>Math.ceil(no/10)===level).length
+}
+
+export function CourseIndex({finished}:Progress){
+  const [resume]=useState(()=>resumeStudy(finished))
   return <section className="index narrow">
-    <div className="section-title"><h1><List className="accent"/>コースの目次</h1><small>全60課 ・ 体験レッスンと発音練習</small></div>
-    {index.map((one,i)=><div key={one.title}>
-      {i===courses.length && <div className="section-title addon"><h2><Sparkles className="accent"/>プラス学習</h2><small>全50テーマ・目次のみ</small></div>}
-      <section className="contents">
-        <button className="expand" aria-expanded={i===active} onClick={()=>expand(i===active?-1:i)}>
-          {one.no ? <img src={'/art/unit-'+(i+1)+'.webp'} width="56" height="54" alt=""/> : <span className="plus-no">{digits(i-courses.length+1)}</span>}
-          <span>{one.no>0 && <Label index={i}/>}<strong>{one.title}</strong></span>
-          <small>{one.rows.length}{one.no ? '課' : 'テーマ'}</small>
-          <ChevronDown size={19}/>
-        </button>
-        {i===active && <div className="contents-body">
-          {one.rows.map((title,k)=>{
-            const n=one.no?i*10+k+1:k+1
-            const titleRow=<><span className="unit-id">{digits(n)}</span><span>{title}</span></>
-            if(one.no && (labs[n]||changes[n]))return <div className="sound-index" key={n}>
-              {n===1 && <a className="line open-line" href="#lesson/1">{titleRow}<b>{finished.includes(1)?'もう一度':'体験する'}<ChevronRight size={16}/></b></a>}
-              <a className="line sound-line" href={'#lesson/'+n+(n===1?'/sound':'')}>
-                {n===1?<><span className="unit-id"/><span>子音と母音を入れ替える</span></>:titleRow}
-                <b>{labs[n]?'音で遊ぶ':'発音練習'}<ChevronRight size={16}/></b>
-              </a>
-            </div>
-            return n===one.no ? <a className="line open-line" key={n} href={'#lesson/'+n}>{titleRow}<b>{finished.includes(n)?'もう一度':'体験する'}<ChevronRight size={16}/></b></a> : <div key={n} className="line">{titleRow}</div>
-          })}
-          {one.task && <div className="task"><b>まとめ</b> {one.task}</div>}
-        </div>}
-      </section>
-    </div>)}
+    <div className="section-title"><h1><List className="accent"/>コースの目次</h1><small>{finished.length} / {lessons.length} 課</small></div>
+    {courses.map((course,i)=>{
+      const level=i+1
+      const active=resume && Math.ceil(resume.no/10)===level
+      return <a key={level} className="contents level-link" href={'#courses/'+level}>
+        <img src={'/art/unit-'+level+'.webp'} width="56" height="54" alt=""/>
+        <div>
+          <div className="level-row"><Label index={i}/>{active && <small>学習中</small>}</div>
+          <strong>{course.name}</strong>
+        </div>
+        <small>{completedInLevel(finished,level)} / {course.units.length} 課</small>
+        <ChevronRight size={18}/>
+      </a>
+    })}
+    <OfflineAudio/>
   </section>
 }
 
-export function Vocabulary({review,...tools}:Tools & {review:boolean}){
-  const [hidden,hide]=useState(false)
-  const [reveals,flip]=useState<number[]>([])
-  const list=review?words.filter(w=>tools.flagged.includes(w.id)):words
-  return <section className="words">
-    <div className="section-title">
-      <h1>{review?'復習':'絵で覚える単語'}<small className="counter">{list.length}</small></h1>
-      {list.length>0 && <button className="translate" onClick={()=>{hide(!hidden);flip([])}}>
-        {hidden?<Eye size={18}/>:<EyeOff size={18}/>}{hidden?'訳を表示':'訳を隠す'}
-      </button>}
+export function LevelLessons({finished,level,voice}:Progress & {level:number;voice:Voice}){
+  const guide=levelGuides[level-1]
+  const [open,setOpen]=useState(false)
+  const course=courses[level-1]
+  const [resume]=useState(()=>resumeStudy(finished))
+  return <section className={'narrow level-lessons color-'+level} aria-labelledby="level-title">
+    <header className="level-heading">
+      <img src={'/art/unit-'+level+'.webp'} width="72" height="70" alt=""/>
+      <div><Label index={level-1}/><h1 id="level-title">{course.name}</h1></div>
+      <small>{completedInLevel(finished,level)} / {course.units.length} 課 完了</small>
+    </header>
+    <div className="level-feature">
+      <button className="level-play" aria-expanded={open} aria-controls="level-feature-body"
+        onClick={()=>{voice.clear();setOpen(!open)}}>
+        <span>{open?<X size={18}/>:<Play size={15} fill="currentColor"/>}</span>
+        <b>{open?'閉じる':'ミニ講義'}</b>{guide.topic}<small>第{guide.no}課</small>
+      </button>
+      <div id="level-feature-body">
+        {open && <LessonGuide no={guide.no} voice={voice} active autoStart/>}
+      </div>
     </div>
-    {!list.length && <div className="empty">
-      <img alt="" src="/art/unit-4.webp" width="136"/>
-      <h2>復習するカードはありません</h2><p>ブックマークや間違えた項目がここに並びます。</p>
-      <a className="primary" href="#words">単語帳を開く <ArrowRight size={20}/></a>
-    </div>}
-    <div className="word-grid">
-      {list.map(item=><article key={item.id} className="word">
-        <Flag id={item.id} tools={tools}/>
-        <button className="picture-button" onClick={()=>tools.voice.speak(item.id,'word')} aria-label={item.ko+'を聞く'}>
-          <img src={picture(item)} width="120" height="120" alt=""/>
-          <span lang="ko">{item.ko} <Volume2 className={tools.voice.active==='word-'+item.id?'speaking':''} size={21}/></span>
-        </button>
-        {hidden && !reveals.includes(item.id) ? <button className="flip" onClick={()=>flip([...reveals,item.id])}>訳を見る</button> : <div className="meaning">{item.ja}</div>}
-        <div className="word-model"><span lang="ko">{item.answer}</span><Sound voice={tools.voice} id={item.id} label="学習した音を聞く"/></div>
-      </article>)}
-    </div>
+    <ol className="contents lesson-list">
+      {course.units.map((_,i)=>{
+        const no=(level-1)*10+i+1
+        const current=resume?.no===no
+        return <li key={no}>
+          <a className="lesson-link" href={current?resume.url:'#lesson/'+no} aria-current={current?'step':undefined}>
+            <span className="unit-id">{digits(no)}</span>
+            <span className="unit-name"><UnitTitle no={no}/></span>
+            {current?<strong>続き</strong>:finished.includes(no) && <Check size={18} aria-label="完了"/>}
+            <ChevronRight size={17}/>
+          </a>
+        </li>
+      })}
+    </ol>
+    <p className="level-goal"><b>まとめ</b>{course.final}</p>
   </section>
 }

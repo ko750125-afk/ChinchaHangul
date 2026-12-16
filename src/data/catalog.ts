@@ -1,31 +1,11 @@
-// The syllabus stays independent of the playable sample for each chapter.
-export const courses = [
-  { name: 'ハングル入門', units: [
-    'ハングルのしくみ', '基本母音① ㅏ・ㅓ・ㅗ・ㅜ・ㅡ・ㅣ', '基本母音② ㅑ・ㅕ・ㅛ・ㅠ',
-    '基本子音① ㄱ・ㄴ・ㄷ・ㄹ・ㅁ', '基本子音② ㅂ・ㅅ・ㅇ・ㅈ・ㅎ', '子音と母音の組み合わせ',
-    '激音 ㅋ・ㅌ・ㅍ・ㅊ', '濃音 ㄲ・ㄸ・ㅃ・ㅆ・ㅉ', '母音の組み合わせ① ㅐ・ㅔ・ㅒ・ㅖ', '母音の組み合わせ② ㅘ・ㅙ・ㅚ・ㅝ・ㅞ・ㅟ・ㅢ'],
-    final: '自分の名前を書いて、韓国のメニューを読む' },
-  { name: 'パッチムと発音', units: [
-    'パッチムのしくみ', 'パッチム① ㄴ・ㄹ・ㅁ・ㅇ', 'パッチム② ㄱ・ㄷ・ㅂ', '二重パッチム', '어 と 오、으 と 우',
-    '平音・激音・濃音', '連音化', '子音同化（鼻音化・流音化）', '濃音化と激音化', '口蓋音化と ㅎ の脱落'],
-    final: '看板や駅名を読んで、聞き取った音を書く' },
-  { name: '基本の単語と文法', units: [
-    'あいさつとお礼', '日本語と韓国語の語順', '自己紹介', '質問と返事', '名詞の否定',
-    'ふだんの丁寧語', 'これ・それ・あれ', '誰・何・どこ・いつ', 'あります・ありません', '家族と身近な人'],
-    final: '自分と家族を紹介する' },
-  { name: '動詞と形容詞', units: [
-    '基本形と語幹', 'よく使う動詞', 'よく使う形容詞', 'かしこまった言い方', 'ヘヨ体の作り方',
-    'ヘヨ体の縮約', '目的語を示す 을・를', '場所と移動', 'しない・〜くない', '過去のこと'],
-    final: '一日の流れと昨日の出来事を話す' },
-  { name: '数字と日常生活', units: [
-    '漢数詞', '固有数詞', '数と助数詞', '時刻', '日付と曜日',
-    '年齢と誕生日', '値段と支払い', '〜から〜まで', '位置と方向', '日本語に似た漢字語'],
-    final: 'カフェで注文して、待ち合わせの時間を決める' },
-  { name: '応用文法と会話', units: [
-    '〜したいです', '進行と動作のつながり', 'これからの予定', 'できること・できないこと', '尊敬表現',
-    'お願いの表現', '提案と誘い', '理由と対比', '条件と許可', '変則活用と ㅡ の脱落'],
-    final: '旅行先で希望を伝え、相手の質問に答える' }
-]
+import { course as course1 } from '../features/step01-hangul/index.ts'
+import { course as course2 } from '../features/step02-pronunciation/index.ts'
+import { course as course3 } from '../features/step03-basics/index.ts'
+import { course as course4 } from '../features/step04-verbs/index.ts'
+import { course as course5 } from '../features/step05-daily/index.ts'
+import { course as course6 } from '../features/step06-conversation/index.ts'
+
+export const courses = [course1, course2, course3, course4, course5, course6]
 
 export const extra = [
   {name:'絵で覚える単語', topics:'人と家族|からだと健康|食べ物と飲み物|果物と野菜|家と家具|生活用品|衣服とファッション|乗り物|場所と施設|時間と日付|職業と会社|学校と勉強|趣味と運動|動物と植物|天気と季節|色と形|感情と性格|基本動詞|基本形容詞|副詞と接続詞'.split('|')},
@@ -37,3 +17,12 @@ export function unitTitle(number: number) {
   return courses[Math.floor((number-1)/10)].units[(number-1)%10]
 }
 export const digits = (n:number) => String(n).padStart(2,'0')
+
+// Separate the subject from its practice letters or parenthetical examples.
+export function unitHeading(no:number){
+  const full=unitTitle(no)
+  const letters=/^(.+?) ([ㄱ-ㅎㅏ-ㅣ](?:・[ㄱ-ㅎㅏ-ㅣ])+)$/.exec(full)
+  if(letters)return {title:letters[1],detail:letters[2],lang:'ko'}
+  const examples=/^(.+?)（([^（）]+)）$/.exec(full)
+  return examples?{title:examples[1],detail:examples[2],lang:'ja'}:{title:full}
+}

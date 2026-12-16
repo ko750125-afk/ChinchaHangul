@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {statSync} from 'node:fs'
-import {puzzleClips, playgroundClips, isVowel, compose} from '../src/data/puzzle.ts'
-import {labs, onsets, nuclei, syllableFor, labKey, labClips, contrast} from '../src/data/phonics.ts'
-import {changes, examples, matchingExamples, ruleClips} from '../src/data/changes.ts'
+import {puzzleClips, playgroundClips, isVowel, compose} from '../src/shared/hangul/puzzle.ts'
+import {labs, onsets, nuclei, syllableFor, labKey, labClips, contrast} from '../src/features/step01-hangul/phonics.ts'
+import {changes, examples, matchingExamples, ruleClips} from '../src/features/step02-pronunciation/changes.ts'
 
 const existing={...puzzleClips,...playgroundClips()}
 const extra=labClips()
