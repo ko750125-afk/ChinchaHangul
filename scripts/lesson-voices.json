@@ -5803,10 +5803,11 @@
     ]
   },
   "겅": {
-    "sha256": "b5c83bd28f743f6674b04c67fa34463ddde761481af07bd631ecbbf9ca96de81",
+    "sha256": "2c09204243c7a239c25769ada0f0d821e8cf539d97e08552aa86ab8e76ca1fac",
     "keys": [
       "piece-44165"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "곡": {
     "sha256": "090e8e28411a09a3ae8bbe2cca02ec7c92edc89649387ddd58f3271459eb0806",
@@ -6145,10 +6146,11 @@
     ]
   },
   "늑": {
-    "sha256": "e4c02f7ea0f929d576cf0151bd651e9ac0b52adb9ae6a641a4e4cb51320acfe1",
+    "sha256": "b5cad07924a413a7237fbef4717fe08f78eece69e0e88d0dfa6b8eb9e2f07edf",
     "keys": [
       "piece-45713"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "는": {
     "sha256": "7faa39ca6f56bc79c8bf3782942959c0595df23ed014889957d70b5092c91c39",
@@ -6223,10 +6225,11 @@
     ]
   },
   "닙": {
-    "sha256": "2551b9d9ac55dfcfa66a7caf1b1450bf32c1a2b957155ac5d677fcf14c0c1f90",
+    "sha256": "7fbec4affd7dc3c321c8080d8e0fd25db3ab5143b14bebee61dc525f289e4895",
     "keys": [
       "piece-45785"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "닝": {
     "sha256": "a06e87beda50b8a98cf8768d03bc6485bbf1c733e67aae6b2fb3808fd0740c3f",
@@ -6901,16 +6904,18 @@
     ]
   },
   "뭄": {
-    "sha256": "400fbe8259098674227b5b6fcf1291eba1e1b4a855a1324966da7d7a87c3de9c",
+    "sha256": "f6d0da178faf3b1a6d706c6b7ee1dbc1536d3e53ed1fe5b554091aa5294c2c0d",
     "keys": [
       "piece-47940"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뭅": {
-    "sha256": "e484e8d92a69ed5aded700d74be6d9508a32af3743fd2437706eb903d27bbb73",
+    "sha256": "c3efee8fcf8cf3a709ccc2557f17873519c50b81aceabbd680db98ca2c14f9ff",
     "keys": [
       "piece-47941"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뭉": {
     "sha256": "efbd978f649ebf7d72273f1a4a833298b712a5d8562303f7b3aab7a0c4a54ef4",
@@ -6925,34 +6930,39 @@
     ]
   },
   "믁": {
-    "sha256": "cb3d87519b37981c54f9b14ba7b1ab721cdb20696e6060546c133dda5397f37d",
+    "sha256": "d8a503048483abd3b07deefcdb3b1272a18cdf7d4216fe0f0c409a70361fa8d7",
     "keys": [
       "piece-48065"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "믄": {
-    "sha256": "26cc9e13223d4f962334a436d55a1a48703e78078afa932932e0175e2f156a83",
+    "sha256": "04fbf0311c01318f1fbd839957c127108b20527494dbe80fde496d07b0e87286",
     "keys": [
       "piece-48068"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "믇": {
-    "sha256": "af3d9aae98cb1e1533789fafec3425c2358f6bd797bc43c7755a848ca30f746e",
+    "sha256": "998d748cc1854121ef6c20b437581476ced23b9627151552304ef84fff6893f5",
     "keys": [
       "piece-48071"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "믈": {
-    "sha256": "8fb78e7f7e3f13fe7cbbbc14205055259bc495828f5a70a05df5041141344bdc",
+    "sha256": "0446f48926cdf066011d8bb3455d72edb60ad1afbb3ef9f97bb05c142421d444",
     "keys": [
       "piece-48072"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "믐": {
-    "sha256": "b77b766fc8a433913e7a1ff6eef866c4558488fa0cd7e00537549576deab87b1",
+    "sha256": "4689a069a1c3f637845edc3936b34fc558d5bab85ceefbddb1e349e04c3434e9",
     "keys": [
       "piece-48080"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "믑": {
     "sha256": "756f8a56bf47940fe6e833d4617c72b587e02e918b7257b7f8a92d33c6937ccf",
@@ -6961,10 +6971,11 @@
     ]
   },
   "믕": {
-    "sha256": "49289b37a8276d5c70489bce8700ec0d707bf7ca04f8cd092fba13c500c5c203",
+    "sha256": "ec8d47504b5693eee1e0c1ff408db43a388c7d3308c7c7ba88111f0f3fb6037f",
     "keys": [
       "piece-48085"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "미": {
     "sha256": "0bba57a03e5b95ffe9e15e466160bc78f0066c41617d50c2ae303a936640f9f7",
@@ -7183,10 +7194,11 @@
     ]
   },
   "븓": {
-    "sha256": "e75bf75f23b14ab1d07a782180d0a83168cacc881c45b7ced285d955da0e2256",
+    "sha256": "a523ca2d92b2111b07b96c8e1c05f35709fe578e83dd822d18472e4b4b249de0",
     "keys": [
       "piece-48659"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "블": {
     "sha256": "aa1cbde937ca25b82891f0b1bccd66ad3dfb72c67d08214d22f4c2fa1db4dafa",
@@ -7195,10 +7207,11 @@
     ]
   },
   "븜": {
-    "sha256": "84da55a8b4acb3769259c6b6963dc4ccd928bf863c1ceba0462713bd088d2e25",
+    "sha256": "173a3efe928f453f6124b41f4ce65ab8535c9ad02122d7ead476a408c4d4ab1b",
     "keys": [
       "piece-48668"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "븝": {
     "sha256": "62077073d35dc226811fd552cfb2026afc3bdfd0cfec00506607888c6ad56139",
@@ -7207,10 +7220,11 @@
     ]
   },
   "븡": {
-    "sha256": "6588d867a9222ff294ea66ab8e2c2d944062ed9937486bd01cdc8918c5d8c1d5",
+    "sha256": "6782fe09d424cec0b933a65929a8649157fcd3a8762f4f8f5146b5c8ffe160e6",
     "keys": [
       "piece-48673"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "빅": {
     "sha256": "02cd40a6f74f8d93a68991547a08a15b27867ad8a21e3b383e399541c392bb6c",
@@ -7225,10 +7239,11 @@
     ]
   },
   "빋": {
-    "sha256": "89818b124660ddae448012334c049e0eb1d6b18d65e4f1f5c1c19db9f4915f20",
+    "sha256": "459b2539daeac5e932b1aacd6d0f10f5373b34290e28a49cdad2ca3303acc34b",
     "keys": [
       "piece-48715"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "빌": {
     "sha256": "5b665ccea397a722bac031b176d47521971168bb5c1c11395161261e4b25441c",
@@ -7435,10 +7450,11 @@
     ]
   },
   "슫": {
-    "sha256": "a2f55516afa13c1bd63ca427cc9ebc572984bd30670e6f5625f80a2722438908",
+    "sha256": "2613e1156f58b387b2b5a0a5bc9451ed8452c4baeac5510c1c54f6a422f00287",
     "keys": [
       "piece-49835"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "슬": {
     "sha256": "5bdda2f4e5644a5f8165c56889dc1676ce8a3652b40ef7f4c88ca9a85d800c2b",
@@ -7945,16 +7961,18 @@
     ]
   },
   "즐": {
-    "sha256": "f773e4a6960b96303d0561f1bcd33b40c788e71d262f73f74442ca99b2a07162",
+    "sha256": "b17ee1144dd4a86d431adb49c6f5f53ee3d0abc63fef5b82e79fedcc8d016711",
     "keys": [
       "piece-51600"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "즘": {
-    "sha256": "ed915ef62329a8f7465abb0892b906b1cd03bc23e291de2bd76bb29b2b4d3c30",
+    "sha256": "f6386402b63a099cb7796cf6c3ca8082035f22f32b48e52b613bc1d33a5300f5",
     "keys": [
       "piece-51608"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "즙": {
     "sha256": "1709c80882bb638b516b28817a311f6b8e21b1fdacbfdb7323a1381310cf50ae",
@@ -8119,10 +8137,11 @@
     ]
   },
   "혿": {
-    "sha256": "b7f6cf1e710376b46dd9b8652b6f4dc3b1002955b3566cba081926e49f87a3af",
+    "sha256": "cf4553ba946a25a7bf314d84abfd2dd50dc93c1a9336d20f62a48ccd6f468c2a",
     "keys": [
       "piece-54847"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "홀": {
     "sha256": "b4ed74b703a78b6821f60920900798c63b4867cbebb86d9dca7140ddb7e87208",
@@ -8191,10 +8210,11 @@
     ]
   },
   "훙": {
-    "sha256": "79676521a8769f332166258be1a25ec9fb9f53bb46bc52df8349af50a052c509",
+    "sha256": "1ca23244010a119644aa951f33678cc74a4e9d3b2df4c0de6d7fa4cc3a6dc8f4",
     "keys": [
       "piece-55001"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "흐": {
     "sha256": "e1500f41840ca19fcc4e446fbac00f4f539b5a18be608c595a068fafe85134b6",
@@ -8251,10 +8271,11 @@
     ]
   },
   "힉": {
-    "sha256": "9d5d45c50b0fadd476808dee104e93229b093920ed012edc7cd1b3577bc9eb8b",
+    "sha256": "e3fb3a12eba56a1ae3cc59be7aacf1f74cf156ead5e1eb5f9c9be5a5f698811a",
     "keys": [
       "piece-55177"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "힌": {
     "sha256": "d06f00b7cb0fd2fe47999e4e6c953da9cbb76739978c4a0a85bcbb9db787620b",
@@ -8329,10 +8350,11 @@
     ]
   },
   "걔": {
-    "sha256": "ee416df218da107d1555802bb72af0a1e4ee62c1e35ddbbb5bbb86d1e8c7737e",
+    "sha256": "384f94dc824c96b7b5ffc0773bced9cfba5bf91074f853e571be92066fad317f",
     "keys": [
       "piece-44116"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "계": {
     "sha256": "280e029ee0cf9c5c64a3a8d9e0768878c39e7fca6fe10954588e6dbb0b3a98df",
@@ -8413,10 +8435,11 @@
     ]
   },
   "녜": {
-    "sha256": "a718e11abb771a5be53f5929cb525abe8f82d5f238f6a331208126e0388714bd",
+    "sha256": "2c1d31a6732e9353fb4bec61879fcff4085d7cfb169c1172c0db3055edee87fb",
     "keys": [
       "piece-45404"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "놔": {
     "sha256": "e517b8d88fa967424e61178ffc0a246f255a4866016dd45095a02ce5c41281cc",
@@ -8437,16 +8460,18 @@
     ]
   },
   "눠": {
-    "sha256": "0e448d074a6a62bcdad1746bdb04b85856d97c7966f2bb8894a2063c7af5c481",
+    "sha256": "93061df4bbbcf25274e896000dba8afd8f103ec1adf37f9c2a9bd0b1a682caae",
     "keys": [
       "piece-45600"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "눼": {
-    "sha256": "af5a820b8ff073ac88f4bf28180d8000fc1e251e906086674ebc26f62fc3561b",
+    "sha256": "b642b07fe04f6ab6be6af853050c97c1190587c228fe3445ba58588a37e4e34e",
     "keys": [
       "piece-45628"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뉘": {
     "sha256": "0a3981cf8ef05e7ed9c24c5855ac643b9fd44f10b8efffd129374790b867ad8f",
@@ -8455,10 +8480,11 @@
     ]
   },
   "댜": {
-    "sha256": "7c268cd8c77eaafe228a754f9d986fb2d54b5371d43e29d5a7e9334517e21483",
+    "sha256": "d7addcf2f6e0ca244d6d94e6b4c6982574e6aa566ee1e3f0b92981a6d663942c",
     "keys": [
       "piece-45852"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뎌": {
     "sha256": "d1dcee357726fe6322d7d3386ff275dea335a9ea9cdaf6c97e87d7f6808f308e",
@@ -8467,10 +8493,11 @@
     ]
   },
   "됴": {
-    "sha256": "5e9eb6a26491560afa751e089123bf4d1b569be7db56465462f76f701caac672",
+    "sha256": "13f3eb08bcd0bb60faa40a70d4e49455417123c9ce22d57eeac1c98b61e9c172",
     "keys": [
       "piece-46132"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "듀": {
     "sha256": "cd14e04253ca83a38bffe45f25501dc964325e51f430342e4e90f72aaeaa85f7",
@@ -8491,22 +8518,25 @@
     ]
   },
   "댸": {
-    "sha256": "f23769d63ef0e5320dea0db08141b4b8185037eabbdb387d5efa3c4e37826ea0",
+    "sha256": "6c29ecfad988bc41e314fb9904bc64ab34674347eb0e15b292e77ab917697cdf",
     "keys": [
       "piece-45880"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뎨": {
-    "sha256": "b792e90d03f25a842439fdce9c569cc1997a12e577a507b17e5a4fd11451af41",
+    "sha256": "7def97398d34270a9bc4c473a39453bf41365e6fc25ac165fbfc96f33e8f9c5b",
     "keys": [
       "piece-45992"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "돠": {
-    "sha256": "d9a80ccbd4df8b36cd451686daf0f1a852a3654dee0cf96c26aad58f8ac4b4fa",
+    "sha256": "bff83d2503cbeceac95cf0e9a363ef2eeccc1d3dcd2b57c8de350928a24bced3",
     "keys": [
       "piece-46048"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "돼": {
     "sha256": "19055d4c7e2bc77080a161194f106f7b0908175df1608405ec1975ea818d4834",
@@ -8575,28 +8605,32 @@
     ]
   },
   "럐": {
-    "sha256": "3919e97cb1959630cd3fd33e8f8420e7d43e5cb8e39139f07dd671b1ddd94598",
+    "sha256": "58edd9ea1a312c6f266754b93824fee045cb754b02d78f9328f8dd613d41a968",
     "keys": [
       "piece-47056"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "례": {
-    "sha256": "674863605b427eebeafff51a9cd8db772a08d2afbbced43b0c4971341c2f5c92",
+    "sha256": "14eef657569edc32f566d96e2266ecb11e8a979e68ce3a0be5e0e2bcc8e5501b",
     "keys": [
       "piece-47168"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "롸": {
-    "sha256": "41e151658017d3aa16603411604390381b3d000cbc79a1f58459ca77e7d229c5",
+    "sha256": "11143320ff439959ea96ea2f083b96b0b6f785dad78e1e60dd185fa956566a23",
     "keys": [
       "piece-47224"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뢔": {
-    "sha256": "4191f5248a7ccaaa507d1c863424131af384f13242d01fb2756e36f45184b183",
+    "sha256": "30bce73031a9f0b703d58651cd68bb19b398c0848157567a2d5c5e0cd04c088c",
     "keys": [
       "piece-47252"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뢰": {
     "sha256": "cefaa083d5272873261327a14ac363f9a26777208cf21479524bc550c38510c1",
@@ -8611,10 +8645,11 @@
     ]
   },
   "뤠": {
-    "sha256": "0f58691e71b7d2ac1f19de3a9ef74c58d3287bbc489c610193721d4355fa4679",
+    "sha256": "a6e44a35a993d8eb127f31dbe0510f048f8cc8dbbdad2f468914fa6e03230198",
     "keys": [
       "piece-47392"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뤼": {
     "sha256": "a6df655266ef060cb1bbe394e86d8ab40c2aa3b0f607d25865da4f132aad3d3f",
@@ -8623,10 +8658,11 @@
     ]
   },
   "먀": {
-    "sha256": "2f45418c8218610de61bb1cdc343151a3ce7834f1eedb294e46ef98e348caa4e",
+    "sha256": "400d8e20d5ce729ee24a951da6d0f726dd75e0fdfa78a16bc769c27a6ab233cb",
     "keys": [
       "piece-47616"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "며": {
     "sha256": "4ef8a9f35007c260b4af2b93f2b0a19298a04117328f9cb08fdfac839feb2fea",
@@ -8659,64 +8695,74 @@
     ]
   },
   "먜": {
-    "sha256": "21327b9660f3afc54013c40ca4b9ec4ad6af1628d6731e5cfe05e1fc5bdedb1f",
+    "sha256": "88b1060796ec9e3ba960a89adda9106edc894f977b5a0e88ad86c4eaf2463d59",
     "keys": [
       "piece-47644"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "몌": {
-    "sha256": "9ac655c2c7ce067641f73780f4d52d981295466a6feea9262e03f8529d73bb2f",
+    "sha256": "e1dc5bf742b15f77f650fc148f75bed52d2c7aae290049eb50179775cd3caee9",
     "keys": [
       "piece-47756"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뫄": {
-    "sha256": "10ccbaed29b18848a9ba4335bfd2f839dcf72f84ca9faada0d7aad915d1fad67",
+    "sha256": "3114aa49af6a705264a7e75431806f19d037127d7655fea7e30ff4c68a06de69",
     "keys": [
       "piece-47812"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뫠": {
-    "sha256": "496de0f1c223313ef3b7100be0b2907d177e29d59f49226b1ad548a1827f0161",
+    "sha256": "9a2d6245fe6418eb7e27f4f080a6c4b4fc53f8fde3e3c99b5955786ceaea12de",
     "keys": [
       "piece-47840"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뫼": {
-    "sha256": "c9824938c92529f1f7858c3a2ed5b664b6c14d7caa9b2b45d0fc040f0692b2fd",
+    "sha256": "5bc58f073bc7f2d09440686ca0bd4c13e1a25c7e4659de2e8e68d602c980fba3",
     "keys": [
       "piece-47868"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뭬": {
-    "sha256": "c104df1e007b0b5c3dba43dc44eafd3ec821849c72dc6a43fe94563e7d95d3b7",
+    "sha256": "90319f30d7c192a481b96c5e8e415252541a79fe605700c8338c504419b35435",
     "keys": [
       "piece-47980"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뮈": {
-    "sha256": "6ea7b53f561835734122672897ca9019abbdfb30a8d1f358e1d1e7372dbb585a",
+    "sha256": "ea28e5b13821608e0a1504cce53d993e2049e16719268f09ab659d153b71fcfe",
     "keys": [
       "piece-48008"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뱌": {
-    "sha256": "65b62a8767d0a789ad6d20e7ef6afaee0e23589870e8f92a7abe12d16543869b",
+    "sha256": "5479b4a851595bfddb3c0f0a27b7a90ffcfcb50a882cd64edb7530f92b14fd32",
     "keys": [
       "piece-48204"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "벼": {
-    "sha256": "cfc50405dd606b6bc5695632e900b3bd742f92c5955ab5bde090f1a246d5daee",
+    "sha256": "670da34cf0b9aad3a96501a6f144bb4e24c6028be1e2803b8fda132224bd2c0f",
     "keys": [
       "piece-48316"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뵤": {
-    "sha256": "cb2a11f50577350583b4db4a62a0299d2eaae6ea74c9c903eb2c8d17f03bcd73",
+    "sha256": "acfae570aac2794b09da8db3bd2bb8ea084dfaefe5289a6648f9ea7cda7f60ad",
     "keys": [
       "piece-48484"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뷰": {
     "sha256": "47f707d56bab0537fd855954af42e65ba20e0b8cc2e5efe40e725baad61ae833",
@@ -8725,52 +8771,60 @@
     ]
   },
   "베": {
-    "sha256": "d6003185147485177ee1e53d2aa263976a97ccb727b345ea3306b630491513bd",
+    "sha256": "1f01f2abfd680b982e9fd4033a72b6b14c8f97224aa3c0d1aac8e9c77f15c291",
     "keys": [
       "piece-48288"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뱨": {
-    "sha256": "2669bedcfce65a64f964d56a80e12924f061662085624755c2f5a900dd6ea6f6",
+    "sha256": "838991fde7229c715181d9da6f9d5c2e137e6cba42dd0f659106f20ec1273cb3",
     "keys": [
       "piece-48232"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "볘": {
-    "sha256": "4cb93f702c2e182a3728dce9b7ba18b7c46f39d131958003deaa952451cc71fa",
+    "sha256": "2725ff6dff4eaa32798095e25052e16fe64f3f4e198236a0769baddf2c5ac008",
     "keys": [
       "piece-48344"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "봐": {
-    "sha256": "593622414374163e1f0972f3297a8fa40172cb5c7f71c771ba3c5af067707010",
+    "sha256": "9b5fcb6fb8bd811b70219051d2891e685ba388ac899a2a4021c8f4d1caa9018d",
     "keys": [
       "piece-48400"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "봬": {
-    "sha256": "38b811ce32bc9a07748e44acf60f0daa635b4f5c6ad141104a1e24daac1bc013",
+    "sha256": "f80aab38fa02abf597afcb5b7181e67ea2085f7a2c41fa06863b070705152be5",
     "keys": [
       "piece-48428"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뵈": {
-    "sha256": "2a5ae1620661ed8a7364acdab6880d6f80355e8ffd917cfad9fe65662959f9c0",
+    "sha256": "7ebaec84f682b076a0942230575ceb0589dcaddc5abfbd598dd9a60d43b3c5aa",
     "keys": [
       "piece-48456"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "붜": {
-    "sha256": "91d8d4c0ba2d736bdd30a083609ee5977d17fc479c05afc126066eadaec8bd74",
+    "sha256": "dce516e51364a79f3bd128faddc2a90ca4994d78a648daffccbb0d9cbc1d24fc",
     "keys": [
       "piece-48540"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "붸": {
-    "sha256": "774e60768d56d4ca6c6b09cece9378f623df1fcbf1c8eed31acfc016d8d9e748",
+    "sha256": "c1834c43ad82a5116fd16e15094b5446abe80b17f16d15d2957a5825a0fdebb2",
     "keys": [
       "piece-48568"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뷔": {
     "sha256": "21840335b024d575f57c2a5ba286570bf758be4c8bdf4ea95d69088367822f6f",
@@ -8815,10 +8869,11 @@
     ]
   },
   "솨": {
-    "sha256": "516a0471252927798723d97f2c5e70d0145ed1e057fad93a2b74910384f108a4",
+    "sha256": "54a70c1711fcdffba90e3188eed4632923263777b9517880113182144d4f81b2",
     "keys": [
       "piece-49576"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쇄": {
     "sha256": "bb3fc4b053dcf56c132f50dc6a4669fd8ab544be8a977c7513df7e35372a094a",
@@ -8833,10 +8888,11 @@
     ]
   },
   "숴": {
-    "sha256": "fc77123a02cf967935fd362bcd88745050e67d5ef5eb99f4a6f00db07fc95759",
+    "sha256": "6b2a2e2d7607fb2d1b123084977ceba13d75704d8e5db6c291fc386f0dc19fcd",
     "keys": [
       "piece-49716"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쉐": {
     "sha256": "b2499663ea77a01772b8f1c447310d7601b71f3df4090e561ea94afd42e2ce94",
@@ -8917,16 +8973,18 @@
     ]
   },
   "줘": {
-    "sha256": "8e58957429a1b9281ae132d1e9ec6af005a0b068a4b6fde1f5fb6e90b8d07276",
+    "sha256": "a003dc53500408ceb182f494f30ae3403849efc6f942c3b51d2b618d41aee531",
     "keys": [
       "piece-51480"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "줴": {
-    "sha256": "2efd8d9a996e4aa2207910383f2b60567dd159d4b9b4fd3fd137b2e9e2943eec",
+    "sha256": "b1e6422573ea1e8292ab505a1f969f30a919b9b0a60ee917e2f63c9800702b14",
     "keys": [
       "piece-51508"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쥐": {
     "sha256": "1ea5cd300b3ff56906898b5692c4e895592558ba7b30496d85f9488755335465",
@@ -8971,16 +9029,18 @@
     ]
   },
   "햬": {
-    "sha256": "2bfe2d0caeb146f57dbefdde818c52e79ee7e49f1742256811f41254611e280f",
+    "sha256": "77488b02383e4dbe615658779fb19ef14d32760f5d4cab6b7feecd78bef6930d",
     "keys": [
       "piece-54700"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "혜": {
-    "sha256": "1a3ba8bb7f0cc36e8447251b83fd97b93bd33b59c98070d0726a9447ac2043c8",
+    "sha256": "f70cfe46223ebd3acd482c4a449e27e8c6a0fadbb93b3885c65b5b577e968ebd",
     "keys": [
       "piece-54812"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "화": {
     "sha256": "32ad9c82a42e2fd278c995bf6de9d5feb127abd48c926af0d21d69e7c1638042",
@@ -9013,10 +9073,11 @@
     ]
   },
   "휘": {
-    "sha256": "9342fae480b4f4a1bdba7b73209f54cd86bcae6809878480f316abad4a63ab70",
+    "sha256": "ddab850753db8816042c6894fb410793a1d8e3e634e5ea0078cef3dc23bc12e3",
     "keys": [
       "piece-55064"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "카": {
     "sha256": "9661e3ceb17dee65db99ecef7e48105b8eb23546e587a1b67f6c533de8e8b824",
@@ -9091,16 +9152,18 @@
     ]
   },
   "컈": {
-    "sha256": "405e953ce2c25cfd48d36c5a3ee5637d32018c94a89c15b680b83a08bf59b94c",
+    "sha256": "9c2a9de0286703893200edabd50cf72085669afe3da04874e4fc2f40a6e52042",
     "keys": [
       "piece-52936"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "켸": {
-    "sha256": "e9f5853a5080e58e334685d53ce6b44d91036007925af854afc4a100f3af5fe4",
+    "sha256": "945d2fb4293f9c0916e7e0602d04ad0042ff2d71f43eeb34c7071f6c1fb57c01",
     "keys": [
       "piece-53048"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "콰": {
     "sha256": "75b3b00aa7b8fcfdfb4390f32eab20fe5503436a715501d0128663f229643c8b",
@@ -9175,10 +9238,11 @@
     ]
   },
   "탸": {
-    "sha256": "db8126e8b2d2a48d0f826be39a4b8ae18828d638422c1002dda185db18ae0898",
+    "sha256": "72d3c27555b9e02988be8a3d8f5066f8cdc9c28e5da2119999950d9757e9dddf",
     "keys": [
       "piece-53496"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "텨": {
     "sha256": "c48778b0ea0d950858309c0314279fd033f389539b3bae2a802b61165c014546",
@@ -9187,10 +9251,11 @@
     ]
   },
   "툐": {
-    "sha256": "017a17c4fbbb686a55e835c518c0babc6e88ea2b511f72b54fee9ec3c77b3e6d",
+    "sha256": "89308b0b9beb6aacc99bfc5424d84858cc3c0f5f71df92efe6733ec097702247",
     "keys": [
       "piece-53776"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "튜": {
     "sha256": "ecf380869b078765bbc1f6c5f3a2989f72696ca64f8a1cdfc2134a891d146bd7",
@@ -9211,22 +9276,25 @@
     ]
   },
   "턔": {
-    "sha256": "89b96e9e0104246459e251bb90fbccdfa449da073ecbaf17595345cd1eeaac6d",
+    "sha256": "d18ba498d441feff5b758f6f9c9edab791927b81083390936be7af5c05971ed8",
     "keys": [
       "piece-53524"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "톄": {
-    "sha256": "e141151ef63fd8a6ab539a8f7f3f8e8a9563bdcae0d19c460f9fb78cd2a83990",
+    "sha256": "d0a127a61d07c15c27394d3f63cc84e979e836fba5ee7bb787c3f5f92eb2430c",
     "keys": [
       "piece-53636"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "톼": {
-    "sha256": "23b725164523b204d276d0e5cb66bc7e95c5da87e95e61ed7fa65afac5671b41",
+    "sha256": "14903b9436a6cdd0f599855b18e221cf1fca14b1f41fcab9d80908286cac5246",
     "keys": [
       "piece-53692"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "퇘": {
     "sha256": "ed9f083ebe1c13ec831b8cfe265974f0d35e43e1989f8b50cc5999a91f69f348",
@@ -9241,10 +9309,11 @@
     ]
   },
   "퉈": {
-    "sha256": "bcf4ac0a25357157368770babb8f9703f65c9a0e58017ab1b3a9aede46b576f4",
+    "sha256": "5dfcf8987449d7db9d3623d11f5baf9a63f2db2fafc6daf6868db679f01c272e",
     "keys": [
       "piece-53832"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "퉤": {
     "sha256": "896b7d998b0d0497f0bd3a116f3f1670260ad4f7643a84229c2196f470bc105f",
@@ -9289,10 +9358,11 @@
     ]
   },
   "퍄": {
-    "sha256": "4875004a2dfa4a0fa81abbb49e710021bc82438c1d51eb5ff686d5a150d0273a",
+    "sha256": "72de0384da0f109a6adf132cfecd1b4d124769ea08c0a5a0eb1c563eda1dde1e",
     "keys": [
       "piece-54084"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "펴": {
     "sha256": "8fcc592fbff2ee0c010f345e9fd949ed82f2d3a8c1d52af76ea89a09b4958c61",
@@ -9325,16 +9395,18 @@
     ]
   },
   "퍠": {
-    "sha256": "c62ab06c913bbbebda755f7ffc09c3dced8d01b23aeab863707607ca91224ed9",
+    "sha256": "ea440ad5fbe6f773c6c54818554559ef98d779e034ee60941ce2b8de4ebcb87b",
     "keys": [
       "piece-54112"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "폐": {
-    "sha256": "0f00a1cf0924f6732f27fbd2422522408d62828b77911c7c9164f8e4c83954bb",
+    "sha256": "110a5039d1f2b5e12af0d99e0836af8d1538aa366d3a445f834bbe3c40c7e9b7",
     "keys": [
       "piece-54224"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "퐈": {
     "sha256": "02662a6435007608a72c0cdc717bf000bd92a0815e7295629ea316b62e62fbcb",
@@ -9343,34 +9415,39 @@
     ]
   },
   "퐤": {
-    "sha256": "661c76a088ce710f3b8d52a66bb6be1cda79d97474f83a029aafaab029064153",
+    "sha256": "3f8f64e2336bf4bb8a2d48b3ae3758de3ca3d6ead986ce8c4f1da57e1bd7d6a1",
     "keys": [
       "piece-54308"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "푀": {
-    "sha256": "5bf6667c717858594bb23556a210ce2f709e403a8e85c1e423bdb42a895690d0",
+    "sha256": "12d1c2dd24cd7887781d568f2ad704c89fb027264c1619dcf8ef500500809658",
     "keys": [
       "piece-54336"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "풔": {
-    "sha256": "4a0e9f376a06eb2e0c98ee84aca08b2254f3f28ee32701aadad17b820c7e4afc",
+    "sha256": "35ad80a8dfe7337b5f71e33248ad8c39a35f309849ee2ba0c048cab7f166cdbe",
     "keys": [
       "piece-54420"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "풰": {
-    "sha256": "758ef349f99d94cdb868d78862a5c041913697335b2adf03a162e8519412de6a",
+    "sha256": "828b0c24fe8737b1e99e919dd762b1f76b62fc0d064884a6d1021867fc4bca25",
     "keys": [
       "piece-54448"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "퓌": {
-    "sha256": "cbe8e02ca4364bfba369551042eccd3f8a028b86473ec6bc8c9ee22f9dbd08eb",
+    "sha256": "ad06f39564bfea4354add8d07fbe6b832a110eea92e3018ffd080735bd88f3e0",
     "keys": [
       "piece-54476"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "처": {
     "sha256": "0aa6f319573aed0a43aa43400e504a7f4a03dbbf2821e9eff5d6855226c25093",
@@ -9445,16 +9522,18 @@
     ]
   },
   "쳬": {
-    "sha256": "e9397bbd6f2336302fa681ee2450f89572d8f3771d6e6045a57470117dc450a6",
+    "sha256": "776af73921ac74e3b28e37b2c5960371d5ab57153b99d66ad7805eb00112dad0",
     "keys": [
       "piece-52460"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "촤": {
-    "sha256": "fe5d07c25ce88845b5e5d26c96b74a41866a1080345475ba0d50cbaafdbf7591",
+    "sha256": "c5237402cef56e20a268e657616104f89b48400af1393c1fb6f29ae5f1aa0b75",
     "keys": [
       "piece-52516"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쵀": {
     "sha256": "3da8f5ed3cb1df095dfcc8d3184b2ee05dc294881bc723c059faed1301162058",
@@ -9469,10 +9548,11 @@
     ]
   },
   "춰": {
-    "sha256": "561e76ebdfbc996031247b3686d1984927288afb79f7e51b48fa5361f014d463",
+    "sha256": "1544d73784f67e9e05872c579fcf1a854c2374ddd71c1544e1e5e686621ba76b",
     "keys": [
       "piece-52656"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "췌": {
     "sha256": "0929e68f5916fbee7bf8500be366f19673b000e478c5a83bef518908e3f74cc2",
@@ -9559,16 +9639,18 @@
     ]
   },
   "꺠": {
-    "sha256": "00c8c195c4f2b05843a8e6634c303f1bb3a935116c24683bb78bcf322af4d8e4",
+    "sha256": "9bc1d85c6308d0c63df8a9ceeb61eb32377d6558360973cdff48a389878a7c27",
     "keys": [
       "piece-44704"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "꼐": {
-    "sha256": "6b180d080e88c1f50d37e6b85835bf30f39d7d1396169881f1ecf0b5affc133e",
+    "sha256": "4e0030a12df9251c4480b325b58815409d66ab1d7770d76f26115a1f0a539482",
     "keys": [
       "piece-44816"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "꽈": {
     "sha256": "662c1cb19c6cf6778c5dfb913038485a2a8fe1b2fa18f293511d01082b768c8e",
@@ -9649,22 +9731,25 @@
     ]
   },
   "뗘": {
-    "sha256": "ecf9ed1928d24cf99a6f3e5252d7ef776666cf98d74aef05b5e849d07611b593",
+    "sha256": "36483f00c4724ffaf655595a3fb067a1a30d8886e0e60644c96ca081561ccb8c",
     "keys": [
       "piece-46552"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뚀": {
-    "sha256": "212ebabe53b08de815343808db49d50fdb7d7aa617c16216bc1dfcebef6cf008",
+    "sha256": "02959aa3383bf310188209a7f9909ea6b7070c4dafdad0061f8c11425e9b4061",
     "keys": [
       "piece-46720"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뜌": {
-    "sha256": "b1ef72300efcbbc29630cc68673844544df7a1ec968d95ea4edfaea4c8f1a852",
+    "sha256": "26af830665c7dd060978c5ee9fbd93d6ad069dda8a39285609a433084482a83d",
     "keys": [
       "piece-46860"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "때": {
     "sha256": "1d8b0ebd4679100445b04c2519c6e2f0cc556d86f0711d7caf415b905395fc54",
@@ -9679,28 +9764,32 @@
     ]
   },
   "떄": {
-    "sha256": "0fffba70d1e3fe88d9def260f60c583591da5ec310c73cc070218d470620c7d0",
+    "sha256": "3b4215843aa81b455801b5c42d37458511db5250ee636fa4705e1569949a0d30",
     "keys": [
       "piece-46468"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뗴": {
-    "sha256": "71b0edb9797ccedffca02aaef4e9d77d6cb548b3b2030a8d175025bf32f5f4ef",
+    "sha256": "bd21d11d4969b0ad8d3a1d9139155b3688a53a29f97f1fec228ec891b22c6eb4",
     "keys": [
       "piece-46580"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "똬": {
-    "sha256": "40a7cf9bcf3ad6f0dd04529c08add40797c0d1a447ba25036776bcbb8841d8e6",
+    "sha256": "76ccef51f2a72dfe2b261a4b80b5f22a903d9543771e846b3465b4e4d361c1f1",
     "keys": [
       "piece-46636"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뙈": {
-    "sha256": "3d0d7797c875016fe157a788f258725e0d221992f347ebb5a41d476607d22fe4",
+    "sha256": "4dabef90354fca95f74bcc1965819b9304bf23c35fb26b8c288aff16e6bf3bd6",
     "keys": [
       "piece-46664"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뙤": {
     "sha256": "b0f99cc404e8bd8f67f965c7167be49a1a3d08e62a700635d640d61406a9372e",
@@ -9709,16 +9798,18 @@
     ]
   },
   "뚸": {
-    "sha256": "a14785fc37cc634ec83e72a7c4e1dec4ab57b0a0e41dc3eccc276e14a994ebae",
+    "sha256": "3021d6e78904af7daa2781502e359b6ab9da3f5378e8da1a9404e1f7087c2295",
     "keys": [
       "piece-46776"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뛔": {
-    "sha256": "cb6d20d916416a2e332825c4cb08b0b3af29c9c5ff916993dd929d130ddf09a2",
+    "sha256": "587d49ecf477c242d590b7fa46d3f71707e45a8c0c2c5086056f2aa9c967ef6b",
     "keys": [
       "piece-46804"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뛰": {
     "sha256": "42aafb00acfb233eba107fd466cc546cecc6366bff5ce9385948ff6178746e32",
@@ -9763,10 +9854,11 @@
     ]
   },
   "뺘": {
-    "sha256": "9d20a37f9baa5059c3a1ab90fe71615c3c15a28f6a586153992b6f30a80d0c62",
+    "sha256": "39fc59c3a00e677dc5cdd3142a4d92c94c866c8ab74207bda797c3dfe314b81a",
     "keys": [
       "piece-48792"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뼈": {
     "sha256": "b455b65cdb17406316dd06ec6e991482ee97429354f1e8598a6b16ddcc6db722",
@@ -9781,10 +9873,11 @@
     ]
   },
   "쀼": {
-    "sha256": "217ea5d12556e6bfe5c2ee0945451d2d6649964b3fdb6879368cb17c1f25cc8c",
+    "sha256": "56ee580ffd3a2cd6916febed70c946ca573c508bbe06d5d1f2dc57d46302e3e6",
     "keys": [
       "piece-49212"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "빼": {
     "sha256": "5306c97d78313fcf90980eec44c476aa06295d94de28a073c76f2673cbe12020",
@@ -9793,58 +9886,67 @@
     ]
   },
   "뻬": {
-    "sha256": "0543028cfa68b6c1eaa93b48508a61822d916bf3bf47fefff918656f5c3b3ea7",
+    "sha256": "194bd137561516fbf62f63bfb6e8a17a3677626b53b7a6cb8fdd59a1c3334e54",
     "keys": [
       "piece-48876"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뺴": {
-    "sha256": "16af02048f97fcc8e2a6edf8b17614349a15ac60b4171e87592fbab601bb1c85",
+    "sha256": "a7aca29b9abf1f0ad2ec59447ce137139ef3e53cd5c4e4086e1cd01dc04dbbbc",
     "keys": [
       "piece-48820"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뼤": {
-    "sha256": "f4ddd2fefa7b17c5a58a55c93f46a8438b7501ebcb837201c66446dfa50098c7",
+    "sha256": "bdf0d0c0cbed9e2cfe948d5cf325c34870044249888acb9213f8441c7e909b71",
     "keys": [
       "piece-48932"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뽜": {
-    "sha256": "b0f5b7f2d59e0c9eeffb7ae3c3379f7a1c409d15c8a9fc00d9510eb2887afef0",
+    "sha256": "aed32174549a5d41e4913d2c5295bed2688d6f1e360f2619db60477b16623145",
     "keys": [
       "piece-48988"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뽸": {
-    "sha256": "d1d0103fd78770c0a72ac188d7f006f294c050a5668e89d2793d8de4104bf92d",
+    "sha256": "89e3a3315e045b53a421fa8ed4f2a7b874f872d9f7ae7305c4731ba40e45a619",
     "keys": [
       "piece-49016"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뾔": {
-    "sha256": "91cc9689f34cdc198ca1905b5413c3ab152643d9bc25a965c9e0c14fc91c3342",
+    "sha256": "f0050a6d20282e04d9e17c2a8154ab9e986fb03665f243377e7c5f6b3433da51",
     "keys": [
       "piece-49044"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "뿨": {
-    "sha256": "2d5f57526f391506021cacbe2cf5ce248d3513d37adb2c91eb92da79e5d8cbf8",
+    "sha256": "16cf26bd68d8c311fa9a5ae47c7950ea0486ed8e2accd9216f2e3e783ab8e70d",
     "keys": [
       "piece-49128"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쀄": {
-    "sha256": "626181900f36d9d648a9aec7d5cdd127358c441f9783d3286d84257e8f93d109",
+    "sha256": "871986f2db1c7f79004a3045335b2df29baa330beb4f53187a8b622dcf1df632",
     "keys": [
       "piece-49156"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쀠": {
-    "sha256": "cb6919ff135f2bedd851530d3cc1a00d9b3dcc7f1a905deaf038bf3dcaecfa93",
+    "sha256": "b365a73e8eb012db7d707469036d46b474e85c9025fb209f2a46efe0800bd371",
     "keys": [
       "piece-49184"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "싸": {
     "sha256": "dd6e76a476a78750a757aafbcc997ee1b498aebf84a54bc676ab75fc62cc00c5",
@@ -9883,16 +9985,18 @@
     ]
   },
   "쌰": {
-    "sha256": "f3e0903f4a2edfa3b1247d8d77eb62f5fb183f10e80f90835255af1fe87d1452",
+    "sha256": "19a6b6131bf9c062c8a409ff70c82f5923deafeb66dd61cfc0e982051c2a1ef8",
     "keys": [
       "piece-49968"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쎠": {
-    "sha256": "d57672c2b08f2ff982dc449b0d295196406c35148050c41e9d75d6168abc82c5",
+    "sha256": "96f2786cd11c16f16bfb2e4bf23ecd4376ca5448679cf8fea59b0e207f1170d3",
     "keys": [
       "piece-50080"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쑈": {
     "sha256": "46a5271154d657da3251bfe9b2fe6ff6a3b1785156437017688afcd6c802ef21",
@@ -9901,10 +10005,11 @@
     ]
   },
   "쓔": {
-    "sha256": "43d78cc3c897ef4021fdba1fb98f5a7b63a503a006a2879cc6306e7b6f9cd6b5",
+    "sha256": "ceacd8acf7e4c6582250bfd5f15a014d7659c93dcd93e5014948b029975ddc89",
     "keys": [
       "piece-50388"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쌔": {
     "sha256": "5a63d533f10cb39806e928870611328dfadadafa048f4444e7218d04f050b025",
@@ -9919,16 +10024,18 @@
     ]
   },
   "썌": {
-    "sha256": "672121b9620cea7a82990e1e83c744ecdfcf96d7cb341245f65311adb5642ed0",
+    "sha256": "596a4540ebeca6625e2004516429892e1260804e88f635ee7a7c6e0933934200",
     "keys": [
       "piece-49996"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쎼": {
-    "sha256": "0d79a3ed28dabc24c7975c9600646708268c425697d61a79d4e81530416f0eac",
+    "sha256": "563f5bfee56058efc5464eec5c9837da68cc65bec9356ae16a4b3a55e5ea2c0f",
     "keys": [
       "piece-50108"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쏴": {
     "sha256": "aaac8a953800910cd00a0bd8302204ed62556a0c59ed793f721bca4a7c042b9f",
@@ -9949,10 +10056,11 @@
     ]
   },
   "쒀": {
-    "sha256": "cfd196c63519ddaad71d78dec58221a29f8720c4b119aaf3ace5739f2437faab",
+    "sha256": "413f5faca01b8728a4e6f40fccd0b2fe6323316881b6f259c6788e9e8445cac3",
     "keys": [
       "piece-50304"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쒜": {
     "sha256": "66f830044e5f009d40ef16b138d60e5ca85e3214697ba5de3a8f421b81b864d5",
@@ -10003,10 +10111,11 @@
     ]
   },
   "쨔": {
-    "sha256": "573f2de75105580cf69df3cd8394ecd28bef1d20c43c359d1307c1af8015231d",
+    "sha256": "9eb3eb829b126a255903357f9d5287289027e783e9d717785cb387dba16bfe7f",
     "keys": [
       "piece-51732"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쪄": {
     "sha256": "91d41f38cdfdf9728ecc95fd8efb62019e1886c248f05e6c9c0e87b6367aecee",
@@ -10015,16 +10124,18 @@
     ]
   },
   "쬬": {
-    "sha256": "78492ba7398f75ed177c3a56f86f928fc70b03633e5400020202471d8f089f33",
+    "sha256": "5f332ebead8f9b2641c3631a287ac0ff1ff2425f61bf77b31783cbe830b2969a",
     "keys": [
       "piece-52012"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쮸": {
-    "sha256": "19b2c1b8a7f988083920081ccdb398557a444683a3906332fd28008bb647df87",
+    "sha256": "1dbe7fbb2d2d2be4bf22e7e73cdd091ac3dc6276e000dfd3cf69f3e26ee66478",
     "keys": [
       "piece-52152"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "째": {
     "sha256": "a86af5477a69b81ecc70c088908c3816678ab1b1ec6ebe7f771ad5a45c2841f1",
@@ -10045,22 +10156,25 @@
     ]
   },
   "쪠": {
-    "sha256": "a9ce52b31f05d02f6131d7a13970cdd03cb55a9b11af194f5457b99b6710873b",
+    "sha256": "05002b13c0c806a57be392a280cda05a1b01f2fc2a1bd97fd6d68a7e1cc84eb1",
     "keys": [
       "piece-51872"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쫘": {
-    "sha256": "ae1641174869af4eaed058995223af084acafbe8eea282301fad0364862d64e1",
+    "sha256": "a1fd479b3e4042d1444845cc9b6204072a9150235dd387a3832c8bb1a4e78296",
     "keys": [
       "piece-51928"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쫴": {
-    "sha256": "d5d4ae75b5d379dc91b3046746809970ff20c4a7a1700e682b2cfff2b871ff7e",
+    "sha256": "e8793b4d5ef0e6db5c745ddfce22e5d9a1a59ac1e28e98f46c21cfb256024cd0",
     "keys": [
       "piece-51956"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쬐": {
     "sha256": "26df874df697b9f4e413a10fe56db2dd576375e023070429547611b517edaa07",
@@ -10069,21 +10183,24 @@
     ]
   },
   "쭤": {
-    "sha256": "235130a4b87c63de870706981b140e35ea23d0c3f2d21b1d5a923a8a6a26fb44",
+    "sha256": "db20da7e634dfef5faab34128c9eb8d6f354b4c8ce1b609d0bb3a3459d19402a",
     "keys": [
       "piece-52068"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쮀": {
-    "sha256": "0f210add1f88b34f877307af9b3a0fd82df8851656d76b9ea3f834084f13ca75",
+    "sha256": "913336479cf869e4bf0e5d5cffe9931ab2699b18f343264d782ecb8ba52d7dfc",
     "keys": [
       "piece-52096"
-    ]
+    ],
+    "voice": "Lumi"
   },
   "쮜": {
-    "sha256": "c5eae83ed897240124c09659f8c9fd33bea5da5e9299f5d138d569079dd6843d",
+    "sha256": "44f8bdb8d9ce1e642c4dbeb338d734a7966df45bcb8b90e312858104561ee744",
     "keys": [
       "piece-52124"
-    ]
+    ],
+    "voice": "Lumi"
   }
 }

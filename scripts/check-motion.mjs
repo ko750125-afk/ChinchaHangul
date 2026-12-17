@@ -29,7 +29,15 @@ import { courseLines } from './course-lines.mjs'
 const approvedKeys=new Set()
 const phrases={...clips,...puzzleClips,...playgroundClips(),...labClips(),...sceneClips,
   ...Object.fromEntries(await courseLines()),...Object.fromEntries(changes.map(item=>[item.key,item.ko]))}
-for(const [line,{sha256,keys}] of Object.entries(recordings)){
+const lumiHashes=new Set()
+for(const [line,{sha256,keys,voice}] of Object.entries(recordings)){
+  if(voice!==undefined){
+    assert.equal(voice,'Lumi','Unexpected voice: '+line)
+    assert.match(line,/^[가-힣]$/u)
+    assert.deepEqual(keys,['piece-'+line.charCodeAt(0)],'Unexpected Lumi playback key for '+line)
+    assert.ok(!lumiHashes.has(sha256),'Duplicate Lumi recording: '+line)
+    lumiHashes.add(sha256)
+  }
   for(const key of keys){
     assert.equal(phrases[key],line,'Recording text changed for '+key)
     assert.ok(!approvedKeys.has(key),'Duplicate recording key '+key)
@@ -38,10 +46,11 @@ for(const [line,{sha256,keys}] of Object.entries(recordings)){
     assert.equal(createHash('sha256').update(audio).digest('hex'),sha256,'Reviewed recording replaced: '+line)
   }
 }
+assert.equal(lumiHashes.size,117,'Expected 117 independent Lumi syllables')
 // Include every way a student can hear a clip, even single-letter drills.
 // The offline pack also ships every MP3 in public/voice, including stale files.
 for(const [key,line] of Object.entries(phrases)){
-  assert.ok(approvedKeys.has(key),'Missing Jinhee recording: '+key+' '+line)
+  assert.ok(approvedKeys.has(key),'Missing reviewed recording: '+key+' '+line)
 }
 for(const file of readdirSync('public/voice',{recursive:true})){
   if(!file.endsWith('.mp3'))continue
