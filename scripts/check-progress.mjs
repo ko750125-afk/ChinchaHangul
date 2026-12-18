@@ -15,6 +15,10 @@ import {
 import { evaluatePlacement, PLACEMENT_QUESTIONS } from '../src/features/placement/placement-quiz.ts'
 import { SPECIAL_PACKS } from '../src/features/specials/specials-data.ts'
 import { matchesBilingual, searchLessonSentences } from '../src/features/vocabulary/vocab-search.ts'
+import { resolveWordArt } from '../src/features/vocabulary/word-art-spec.ts'
+import { words as sampleWords } from '../src/data/samples.ts'
+import { scenes } from '../src/features/speaking/scenes.ts'
+import { courseKey } from '../src/shared/audio/course-key.ts'
 import { NATIVE_TEMPO_RATE } from '../src/shared/audio/use-voice.ts'
 import { compareWaveforms, extractWaveform, WAVEFORM_BINS } from '../src/shared/audio/waveform.ts'
 import { cleanStudyDays, computeStreak, recordStudyDay } from '../src/shared/progress/streak.ts'
@@ -315,6 +319,63 @@ for (const pack of SPECIAL_PACKS) {
   }
 }
 
+// 12. Authentic '라떼' pronunciation (no '라테' anywhere) & complete illustration coverage across all 341 words
+const sample10 = sampleWords.find(w => w.id === 10)
+assert.equal(sample10?.ko, '라떼', 'Sample word 10 must be 라떼')
+assert.equal(sample10?.answer, '라떼 두 잔', 'Sample word 10 answer must be 라떼 두 잔')
+assert.ok(statSync('public/voice/word-10.mp3').size > 1024, 'word-10.mp3 must exist')
+assert.ok(statSync('public/voice/example-10.mp3').size > 1024, 'example-10.mp3 must exist')
+
+const scene4Reply = scenes.find(s => s.id === 4)?.turns[0]?.answers[0]
+assert.equal(scene4Reply?.ko, '라떼 한 잔 주세요.', 'Scene 4 reply must use 라떼')
+assert.equal(scene4Reply?.kana, 'ラッテ ハン ジャン ジュセヨ。', 'Scene 4 kana must be ラッテ')
+assert.ok(statSync('public/voice/scene-401.mp3').size > 1024, 'scene-401.mp3 must exist')
+
+const lesson43Reply = lessons.find(l => l.no === 43)?.dialogue.find(([ko]) => ko.includes('라떼'))
+assert.ok(lesson43Reply, 'Lesson 43 must contain 라떼 dialogue line')
+assert.ok(
+  statSync('public/voice/' + courseKey(lesson43Reply[0]) + '.mp3').size > 1024,
+  'Lesson 43 라떼 dialogue audio must exist'
+)
+
+for (const w of sampleWords) {
+  assert.ok(!w.ko.includes('라테') && !w.answer.includes('라테'), `Found obsolete 라테 in sample ${w.id}`)
+  assert.ok(statSync(`public/art/item-${w.id}.webp`).size > 512, `Missing WebP art for sample ${w.id}`)
+}
+for (const s of scenes) {
+  for (const t of s.turns) {
+    for (const line of [t.ask, ...t.answers]) {
+      assert.ok(!line.ko.includes('라테'), `Found obsolete 라테 in scene ${s.id}`)
+    }
+  }
+}
+
+const uniqueCards = new Map()
+for (const w of sampleWords) uniqueCards.set(`${w.ko}|${w.ja}`, w)
+const artKinds = new Set()
+for (const lesson of lessons) {
+  for (const [ko] of lesson.examples) {
+    assert.ok(!ko.includes('라테'), `Found obsolete 라테 in lesson ${lesson.no} example`)
+  }
+  for (const [ko] of lesson.dialogue) {
+    assert.ok(!ko.includes('라테'), `Found obsolete 라테 in lesson ${lesson.no} dialogue`)
+  }
+  for (const [ko, ja] of lesson.words) {
+    assert.ok(!ko.includes('라테'), `Found obsolete 라테 in lesson ${lesson.no} word`)
+    const cardKey = `${ko}|${ja}`
+    if (!uniqueCards.has(cardKey)) {
+      uniqueCards.set(cardKey, { ko, ja })
+      const spec = resolveWordArt(ko, ja)
+      assert.ok(spec.kind && spec.bg.startsWith('#'), `Invalid WordArt spec for ${ko} (${ja})`)
+      artKinds.add(spec.kind)
+    }
+  }
+}
+assert.equal(resolveWordArt('배', '梨').kind, 'fruit')
+assert.notEqual(resolveWordArt('배', '梨').kind, resolveWordArt('배', '船').kind)
+assert.equal(uniqueCards.size, 341, `Expected 341 total vocabulary cards, got ${uniqueCards.size}`)
+assert.ok(artKinds.size >= 40, `Expected >= 40 distinct SVG illustration scenes, got ${artKinds.size}`)
+
 console.log(
-  'All checks passed: SRS, Placement, 180 Drills, 6 Specials (18 JP guides + 42 KO clips), Waveform, Search, Streak & Backup OK'
+  `All checks passed: SRS, Placement, 180 Drills, 6 Specials, Waveform, Search, Streak, 라떼 Audio & ${uniqueCards.size} Illustrated Cards (${artKinds.size} SVG scenes + 12 WebPs) OK`
 )

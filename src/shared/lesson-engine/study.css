@@ -67,9 +67,11 @@
 .study-tiles button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;background:white}
 .study-tiles [aria-pressed=true]{background:var(--button);color:white}
 .review-row{background:white;border-radius:14px;margin-bottom:10px;font-size:15px}
-.new-word .picture-button{margin-top:16px;min-height:62px}
-.new-word .picture-button span{font-size:21px;overflow-wrap:anywhere}
+.new-word .picture-button{margin-top:0;min-height:0}
+.new-word .picture-button span{font-size:20px;overflow-wrap:anywhere}
 .new-word .word-model{justify-content:center;color:var(--accent);font-size:14px;min-height:43px}
+.word-art{transition:transform .16s}
+.picture-button:hover .word-art{transform:scale(1.03)}
 .vocab-header{flex-wrap:wrap}
 .vocab-search-bar{position:relative;display:flex;align-items:center;margin-bottom:15px;background:white;border:1.5px solid var(--line);border-radius:16px;padding:0 14px;box-shadow:var(--shade)}
 .vocab-search-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #25635418}
@@ -88,11 +90,13 @@
 .mask-modes [aria-pressed=true]{background:var(--button);color:white;box-shadow:0 2px 4px #14322814}
 .recall-guide{margin:-8px 0 15px;padding:10px 14px;border-radius:13px;background:var(--soft);color:var(--accent);font-size:14px;font-weight:650}
 .recall-pic{margin-bottom:6px;object-fit:contain}
-.recall-prompt{margin-top:14px;min-height:48px;display:grid;place-items:center;text-align:center;font-size:19px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
-.word:not(.new-word) .recall-prompt{margin-top:2px;min-height:36px}
+.recall-prompt{margin-top:2px;min-height:36px;display:grid;place-items:center;text-align:center;font-size:19px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
 .reveal-ko{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 12px;border-radius:16px;background:var(--soft);text-decoration:none;font-weight:750}
 .reveal-ko:hover{background:#dcece5}
 .recall-placeholder{justify-content:center;color:var(--muted);font-size:13px;min-height:42px}
+@media(max-width:620px){
+ .picture-button .word-art{width:90px;height:90px}
+}
 @media(max-width:600px){
  .mask-modes{width:100%}
  .mask-modes button{flex:1;padding:7px 6px;font-size:12px;text-align:center;justify-content:center}

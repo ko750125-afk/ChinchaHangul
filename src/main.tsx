@@ -4,7 +4,6 @@ import { Album, BookOpen, Bookmark, House, MessagesSquare, X } from 'lucide-reac
 import '@fontsource-variable/noto-sans-jp'
 import '@fontsource-variable/noto-sans-kr'
 import { CourseIndex, Dashboard, LevelLessons } from './components/pages'
-import { Study } from './shared/lesson-engine/study'
 import { lessons } from './data/course'
 import { useSavedIds } from './shared/progress/use-saved-ids'
 import type { ProgressSnapshot } from './shared/progress/progress-backup'
@@ -18,6 +17,7 @@ import { courses, unitHeading } from './data/catalog'
 import './base.css'
 import './shared/lesson-engine/lesson.css'
 
+const Study=lazy(()=>import('./shared/lesson-engine/study').then(({Study})=>({default:Study})))
 const Vocabulary=lazy(()=>import('./features/vocabulary/vocabulary').then(({Vocabulary})=>({default:Vocabulary})))
 const Speaking=lazy(()=>import('./features/speaking/speaking').then(({Speaking})=>({default:Speaking})))
 const Specials=lazy(()=>import('./features/specials/specials').then(({Specials})=>({default:Specials})))
@@ -119,8 +119,8 @@ export function School(){
       <Speed voice={voice}/>
     </div></header>
     <KanaGuide finished={finished}><main className="wrap" key={study && ['write','talk','practice','sound','drill'].includes(entry?.[2]??'')?'lesson/'+no:route}>
-      {study ? <Study lesson={study} {...tools} start={entry?.[2]} complete={()=>{finish(no);srs.enroll(no);streak.markToday()}} done={finished.includes(no)}
-          review={on=>mark(no,on)}/>
+      {study ? <Suspense fallback={<p>読み込み中…</p>}><Study lesson={study} {...tools} start={entry?.[2]} complete={()=>{finish(no);srs.enroll(no);streak.markToday()}} done={finished.includes(no)}
+          review={on=>mark(no,on)}/></Suspense>
        : scene ? <Suspense fallback={<p>読み込み中…</p>}><Speaking id={Number(scene[1])} voice={voice} spoken={spoken}
            specialDone={specialDone} finish={id=>{setSpoken(id);streak.markToday()}}/></Suspense>
        : special ? <Suspense fallback={<p>読み込み中…</p>}><Specials id={Number(special[1])} voice={voice}

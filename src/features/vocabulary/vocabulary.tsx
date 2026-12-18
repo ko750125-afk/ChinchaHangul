@@ -9,6 +9,7 @@ import { Hear } from '../../shared/audio/hear'
 import { Flag, Sound, type Tools } from '../../shared/ui/tools'
 import { SrsBanner } from '../../components/pages'
 import { matchesBilingual, normalizeQuery, searchLessonSentences } from './vocab-search'
+import { WordArt } from './word-art'
 
 type MaskMode = 'none' | 'ja' | 'ko'
 const maskModes: { id: MaskMode; label: string }[] = [
@@ -152,12 +153,14 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
         return <article key={id} className={'word new-word'+(hideKo?' recall-ko':'')}>
           <Flag id={id} tools={tools}/>
           {hideKo?<>
+            <WordArt ko={ko} ja={ja} size={110} className="recall-pic"/>
             <div className="recall-prompt">{ja}</div>
             <button type="button" className="flip reveal-ko" onClick={()=>revealCourseWord(id,ko)}>
               <Eye size={15}/>韓国語を見る
             </button>
           </>:<>
             <button className="picture-button" onClick={()=>tools.voice.play([courseKey(ko)])} aria-label={ko+'を聞く'}>
+              <WordArt ko={ko} ja={ja} size={120}/>
               <span lang="ko">{ko}<Volume2 className={tools.voice.active===courseKey(ko)?'speaking':''} size={19}/></span>
             </button>
             {hideJa ? <button className="flip" onClick={()=>flip([...reveals,id])}>訳を見る</button> : <div className="meaning">{ja}</div>}

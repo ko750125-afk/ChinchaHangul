@@ -3158,12 +3158,6 @@
       "course/4ztksy"
     ]
   },
-  "라테 두 잔하고 차 한 잔 주세요.": {
-    "sha256": "171608f40a4930262a95954e5aef153eb75fcac28b32b6dd6e7ebcd410e65c7c",
-    "keys": [
-      "course/ly1ot9"
-    ]
-  },
   "내일 몇 시에 만나요?": {
     "sha256": "a26e5ff8153969d113492bd47efa01a731484ae05f7881ed9625cb5316d57177",
     "keys": [
@@ -4931,12 +4925,6 @@
       "prompt-11"
     ]
   },
-  "라테 한 잔 주세요.": {
-    "sha256": "11b09abe66392857236a71409e0bee7012b4480bbc503233a49b9f7fb170688a",
-    "keys": [
-      "scene-401"
-    ]
-  },
   "아메리카노 한 잔 주세요.": {
     "sha256": "145d5231bc81baeddc72d7fa066468b902cd5c20cb4995d4f1a06e8ef0ab4f0f",
     "keys": [
@@ -5333,18 +5321,6 @@
     "sha256": "e81842885d5d1b90cf4609a2232ececa5fbddc9312976a618bed5244eb31e92a",
     "keys": [
       "example-9"
-    ]
-  },
-  "라테": {
-    "sha256": "c6b35453f3a4eb4c348ec64a77c6b49b1bed80e883808efe5c5a0cddb6bc3ace",
-    "keys": [
-      "word-10"
-    ]
-  },
-  "라테 두 잔": {
-    "sha256": "8b72361d205c06966fc1c5e459822148d9d79fd618f2ced4b19e27285df8a90f",
-    "keys": [
-      "example-10"
     ]
   },
   "포장해 주세요.": {
@@ -10201,5 +10177,29 @@
       "piece-52124"
     ],
     "voice": "Lumi"
+  },
+  "라떼": {
+    "sha256": "cc0f6e08f42e8fd43b8f3ab09bf14e618d5711745c8f094c37cd8aba27baf427",
+    "keys": [
+      "word-10"
+    ]
+  },
+  "라떼 두 잔": {
+    "sha256": "7703a6073b7286329b11045f4f76e97f8d8dfedd8617110f689b9fb07029eb8c",
+    "keys": [
+      "example-10"
+    ]
+  },
+  "라떼 한 잔 주세요.": {
+    "sha256": "744bad29e7fe97ee622ab71183f9a2937337728963cee126f2a321af5ebd7714",
+    "keys": [
+      "scene-401"
+    ]
+  },
+  "라떼 두 잔하고 차 한 잔 주세요.": {
+    "sha256": "7827f4335683b894dc1cdc24f077ff8ce7d2620ccbc406a39b34a739f65216b7",
+    "keys": [
+      "course/4sd2gd"
+    ]
   }
 }
