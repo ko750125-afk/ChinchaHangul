@@ -1,5 +1,8 @@
+import { blocksFor } from '../../shared/hangul/puzzle'
+import soundCues from './sound-cues.json'
 import { digits } from '../../data/catalog'
 import { lessons } from '../../data/course'
+import { courseKey } from '../../shared/audio/course-key'
 import { GuidePlayer } from '../../shared/lesson-engine/guide-player'
 import type { GuideProps } from '../../shared/lesson-engine/lesson-guide'
 import { ContrastBoard } from './contrast-board'
@@ -8,6 +11,25 @@ import { LetterBoard } from './letter-board'
 import { SituationBoard } from './situation-board'
 import { green, ink, orange } from './frame'
 import './mini-guide.css'
+
+type SoundCue={caption:string;until:number;sounds:{ko:string;start:number;end:number}[]}
+const demonstrations:Partial<Record<number,SoundCue[]>>=soundCues
+
+function SoundCards({cue,ms,reduced,onset,onPick}:{cue:SoundCue;ms:number;reduced:boolean;onset:boolean;onPick:(ko:string)=>void}){
+  const pitch=Math.min(148,378/cue.sounds.length)
+  return <g lang="ko">{cue.sounds.map(({ko,start,end},i)=>{
+    const active=!reduced&&ms>=start&&ms<end
+    const [initial,vowel]=blocksFor(ko)[0].pieces
+    return <g key={i} transform={`translate(${200+(i-(cue.sounds.length-1)/2)*pitch} 107)`}
+      style={{cursor:'pointer'}}
+      onClick={e=>{e.stopPropagation();onPick(ko)}}>
+      <rect x="-56" y="-76" width="112" height="152" rx="18" fill={active?'#ffebd1':'#edf6f0'}
+        stroke={active?orange:'#b7d3c5'} strokeWidth={active?3:1.5}/>
+      <text y="-17" fontSize="64" fill={active?orange:green}>{ko}</text>
+      <text y="42" fontSize="29" fill={ink}>{onset?initial:vowel}</text>
+    </g>
+  })}</g>
+}
 
 const chapters={
   mouth:'口の形',join:'組み立て',change:'形の変化',focus:'注目する部分',
@@ -96,7 +118,9 @@ export function Lecture({no,...props}:GuideProps & {no:number}){
   const {example,scenes}=script
   const layout=sentenceLayout(example,track.spoken)
   const names=[...scenes.map(([,kind])=>chapters[kind]),'韓国語の例文']
+  const exampleKey=courseKey(example)
   return <GuidePlayer {...props} source={'/guides/lesson-'+digits(no)+'.mp3'}
+    koreanKey={exampleKey} koreanLabel={example}
     duration={duration} starts={starts} names={names} render={(ms,reduced)=>{
       const step=starts.findLastIndex(start=>ms>=start)
       if(step===scenes.length){
@@ -105,12 +129,17 @@ export function Lecture({no,...props}:GuideProps & {no:number}){
             <Example {...layout} ms={ms} reduced={reduced}/>
           </svg>}
       }
-      const [caption,kind,a,b,c]=scenes[step]
+      const [narration,kind,a,b,c]=scenes[step]
+      const cue=demonstrations[no]?.[step]
+      const caption=cue?.caption??narration
       const Board=boardFor(kind,no)
-      const t=fraction(ms,starts[step],starts[step+1])
+      const t=fraction(ms,starts[step],cue?.until??starts[step+1])
       return {lang:'ja',caption,picture:
         <svg className="mini-board" viewBox="0 0 400 214" role="img" aria-label={caption}>
-          <Board kind={kind} a={a} b={b} c={c} t={t} reduced={reduced}/>
+          {cue&&ms>=cue.until
+            ? <SoundCards onset={no===5&&kind==='compare'} cue={cue} ms={ms} reduced={reduced}
+                onPick={ko=>props.voice.play(['piece-'+ko.charCodeAt(0)])}/>
+            : <Board kind={kind} a={a} b={b} c={c} t={t} reduced={reduced||!!cue&&kind==='row'}/>}
         </svg>}
     }}/>
 }

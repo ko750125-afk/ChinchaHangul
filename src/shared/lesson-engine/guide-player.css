@@ -2,7 +2,15 @@
 .guide-meta,.guide-controls,.guide-controls button,.guide-caption{display:flex;align-items:center;justify-content:center;gap:8px}
 .guide-meta{justify-content:flex-start;font-size:15px;color:var(--accent);margin-bottom:10px}
 .guide-meta span{margin-left:auto;font-size:13px}
-.guide-picture{background:#fffcf4;border-radius:16px;overflow:hidden;text-align:center;border:1px solid #e6e0d2}
+.guide-picture{position:relative;background:#fffcf4;border-radius:16px;overflow:hidden;text-align:center;border:1px solid #e6e0d2;transition:border-color .16s,box-shadow .16s}
+.guide-picture.clickable-board{cursor:pointer}
+.guide-picture.clickable-board:hover{border-color:#9fc0b0;box-shadow:0 3px 12px #1f4b3b12}
+.guide-picture.speaking-board{border-color:var(--accent);box-shadow:0 0 0 2px #25635424}
+.guide-ko-badge{display:inline-flex;align-items:center;gap:6px;margin:9px 10px 0;padding:4px 11px;border-radius:16px;background:#f0f7f2;border:1px solid #cce0d4;color:var(--accent);font-size:13px;font-weight:750;max-width:calc(100% - 20px)}
+.guide-ko-badge span[lang=ko]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guide-ko-badge small{font-size:11px;color:#567066;font-weight:650;white-space:nowrap}
+.guide-ko-badge.on{background:var(--button);border-color:var(--button);color:white}
+.guide-ko-badge.on small{color:#d9ece3}
 .guide-board{width:100%;aspect-ratio:400/194;max-height:230px;min-height:145px;display:block}
 .guide-caption{background:#fff;border-top:1px solid #ebe4d4;font-size:16px;line-height:1.6;padding:11px 16px;min-height:76px;font-weight:650}
 .guide-caption[lang=ko]{font-size:25px;color:#215b4b}
@@ -11,6 +19,9 @@
 .guide-controls button{border-radius:11px;min-height:40px;min-width:36px;color:var(--button);font-weight:700}
 .guide-controls button:disabled{opacity:.35}
 .guide-controls .guide-start{background:var(--button);color:white;padding:0 13px;min-width:119px;font-size:14px}
+.guide-controls .guide-ko-only{background:white;border:1px solid #c5d8cd;color:var(--accent);padding:0 11px;font-size:13px;gap:5px;white-space:nowrap}
+.guide-controls .guide-ko-only:hover{background:#e4f0e8;border-color:var(--accent)}
+.guide-controls .guide-ko-only.on{background:var(--accent);border-color:var(--accent);color:white}
 .guide-controls small{font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){
   .intro-guide{padding:9px}

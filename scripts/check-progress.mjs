@@ -1,0 +1,253 @@
+import assert from 'node:assert/strict'
+import { statSync } from 'node:fs'
+import { readLessons } from './lessons.mjs'
+import { buildBackup, cleanIds, cleanResume, parseBackup } from '../src/shared/progress/progress-backup.ts'
+import { arrangementFeedback, buildCheckpointSet, splitSentence } from '../src/shared/lesson-engine/checkpoint-quiz.ts'
+import { buildPatternDrill } from '../src/shared/lesson-engine/pattern-drill.ts'
+import {
+  addDays,
+  countDueLessons,
+  enrollLessonSrs,
+  gradeSrsItem,
+  selectDueLessons,
+  syncSrsWithLessons,
+} from '../src/shared/progress/srs-engine.ts'
+import { evaluatePlacement, PLACEMENT_QUESTIONS } from '../src/features/placement/placement-quiz.ts'
+import { SPECIAL_PACKS } from '../src/features/specials/specials-data.ts'
+import { NATIVE_TEMPO_RATE } from '../src/shared/audio/use-voice.ts'
+import {
+  hasGraduatedKana,
+  KANA_GRADUATION_LESSON,
+  parseKanaPreference,
+  resolveKanaVisibility,
+} from '../src/shared/ui/kana-policy.ts'
+
+// 1. Progress backup serialization & validation tests
+assert.deepEqual(cleanIds([1, 2, 2, -1, 0, 60, 61, '3', 1.5], 'lessons'), [1, 2, 60])
+assert.deepEqual(cleanIds([1, 12, 13, 0], 'scenes'), [1, 12])
+assert.deepEqual(cleanIds([1, 999999, 999999, -5], 'bookmarks'), [1, 999999])
+assert.deepEqual(cleanResume({ no: 5, step: 2 }, [1, 2]), { no: 5, step: 2 })
+assert.equal(cleanResume({ no: 5, step: 2 }, [1, 5]), null)
+assert.equal(cleanResume({ no: 61, step: 0 }, []), null)
+assert.equal(cleanResume({ no: 1, step: 4 }, []), null)
+
+const fixedDate = new Date('2026-12-18T00:00:00.000Z')
+const snapshot = buildBackup(
+  {
+    lessons: [1, 2, 2, 70],
+    bookmarks: [5, 1024],
+    missed: [3, -1],
+    scenes: [1, 12, 15],
+    resume: { no: 4, step: 1 },
+  },
+  fixedDate
+)
+assert.deepEqual(snapshot, {
+  version: 1,
+  exportedAt: '2026-12-18T00:00:00.000Z',
+  lessons: [1, 2],
+  bookmarks: [5, 1024],
+  missed: [3],
+  scenes: [1, 12],
+  resume: { no: 4, step: 1 },
+})
+
+const roundTrip = parseBackup(JSON.stringify(snapshot))
+assert.deepEqual(roundTrip, snapshot)
+assert.equal(parseBackup('{broken json'), null)
+assert.equal(parseBackup(JSON.stringify({ ...snapshot, version: 2 })), null)
+assert.equal(parseBackup(JSON.stringify({ version: 1, lessons: 'not-array' })), null)
+
+// Completed lesson in resume must be stripped on import
+const completedResume = parseBackup(
+  JSON.stringify({
+    ...snapshot,
+    lessons: [1, 4],
+    resume: { no: 4, step: 2 },
+  })
+)
+assert.equal(completedResume?.resume, null)
+
+// 2. Checkpoint arrangement quiz tests across all 60 lessons
+const lessons = await readLessons(0)
+let seed = 42
+function seededRng() {
+  seed = (seed * 1664525 + 1013904223) >>> 0
+  return seed / 0x100000000
+}
+
+let threeOrMoreCount = 0
+for (const lesson of lessons) {
+  for (let trial = 0; trial < 10; trial++) {
+    const set = buildCheckpointSet(lesson, seededRng)
+    assert.equal(set.choices.length, 3, `Lesson ${lesson.no} choices`)
+    assert.ok(set.choices.includes(set.target), `Lesson ${lesson.no} target in choices`)
+    assert.ok(set.parts.length >= 2, `Lesson ${lesson.no} parts >= 2`)
+    assert.equal(set.tiles.length, set.parts.length, `Lesson ${lesson.no} tiles length`)
+    assert.deepEqual([...set.tiles].sort(), [...set.parts].sort(), `Lesson ${lesson.no} tiles permutation`)
+    if (new Set(set.parts).size > 1) {
+      assert.notEqual(
+        set.tiles.join('\u0000'),
+        set.parts.join('\u0000'),
+        `Lesson ${lesson.no} tiles must be shuffled`
+      )
+    }
+
+    const candidatesOtherThanTarget = [...lesson.examples, ...lesson.dialogue].filter(
+      ([ko]) => ko !== set.target[0]
+    )
+    const has3WordCandidate = candidatesOtherThanTarget.some(
+      ([ko]) => ko.includes(' ') && splitSentence(ko).length >= 3
+    )
+    if (has3WordCandidate) {
+      assert.ok(
+        set.sentence[0].includes(' ') && set.parts.length >= 3,
+        `Lesson ${lesson.no} must prefer 3+ word sentence`
+      )
+    }
+  }
+  const sampleSet = buildCheckpointSet(lesson, seededRng)
+  if (sampleSet.parts.length >= 3) threeOrMoreCount++
+}
+
+assert.ok(threeOrMoreCount >= 55, `Expected most lessons to yield 3+ tiles, got ${threeOrMoreCount}`)
+assert.equal(arrangementFeedback(['저는', '학생', '입니다'], ['저는', '학생', '입니다']), '')
+assert.match(arrangementFeedback(['저는', '학생', '입니다'], ['학생', '저는', '입니다']), /最初は「저는」/)
+assert.match(arrangementFeedback(['저는', '학생', '입니다'], ['저는', '입니다', '학생']), /1番目までは合っています.*2番目/)
+
+// 3. Smart Katakana graduation policy tests
+assert.equal(KANA_GRADUATION_LESSON, 21)
+assert.equal(parseKanaPreference('on'), 'on')
+assert.equal(parseKanaPreference('off'), 'off')
+assert.equal(parseKanaPreference(null), 'auto')
+assert.equal(parseKanaPreference('invalid'), 'auto')
+
+assert.equal(hasGraduatedKana([]), false)
+assert.equal(hasGraduatedKana([1, 10, 20]), false)
+assert.equal(hasGraduatedKana([1, 20, 21]), true)
+assert.equal(hasGraduatedKana([45]), true)
+
+assert.equal(resolveKanaVisibility('auto', []), true)
+assert.equal(resolveKanaVisibility('auto', [1, 15, 20]), true)
+assert.equal(resolveKanaVisibility('auto', [1, 21]), false)
+assert.equal(resolveKanaVisibility('on', [1, 21, 60]), true)
+assert.equal(resolveKanaVisibility('off', []), false)
+
+// 4. SRS spaced repetition scheduler & backup round-trip tests
+assert.equal(addDays('2026-12-18', 1), '2026-12-19')
+assert.equal(addDays('2026-12-31', 3), '2027-01-03')
+
+let srs = enrollLessonSrs({}, 1, '2026-12-18')
+assert.deepEqual(srs[1], { no: 1, stage: 0, due: '2026-12-19' })
+assert.equal(countDueLessons(srs, [1], [], '2026-12-18'), 0)
+assert.equal(countDueLessons(srs, [1], [], '2026-12-19'), 1)
+
+// Missed lesson immediately becomes due even before scheduled date
+assert.equal(countDueLessons(srs, [1], [1], '2026-12-18'), 1)
+assert.deepEqual(selectDueLessons(srs, [1], [1], '2026-12-18'), [1])
+
+// Remembering advances intervals: stage 1 (3d) -> stage 2 (7d) -> stage 3 (14d) -> stage 4 (30d)
+srs = gradeSrsItem(srs, 1, true, '2026-12-19')
+assert.deepEqual(srs[1], { no: 1, stage: 1, due: '2026-12-22' })
+srs = gradeSrsItem(srs, 1, true, '2026-12-22')
+assert.deepEqual(srs[1], { no: 1, stage: 2, due: '2026-12-29' })
+srs = gradeSrsItem(srs, 1, false, '2026-12-29')
+assert.deepEqual(srs[1], { no: 1, stage: 0, due: '2026-12-30' })
+
+const synced = syncSrsWithLessons(srs, [1, 2, 3], '2026-12-30')
+assert.equal(synced[2].due, '2026-12-30')
+assert.equal(synced[3].due, '2026-12-30')
+
+const backupWithSrs = buildBackup(
+  {
+    lessons: [1, 2],
+    bookmarks: [],
+    missed: [],
+    scenes: [],
+    resume: null,
+    srs: synced,
+  },
+  fixedDate
+)
+const parsedWithSrs = parseBackup(JSON.stringify(backupWithSrs))
+assert.deepEqual(parsedWithSrs?.srs, synced)
+
+// 5. 1-minute Placement Quiz audio integrity & recommendation tests
+assert.equal(PLACEMENT_QUESTIONS.length, 6)
+for (const q of PLACEMENT_QUESTIONS) {
+  const mp3Path = 'public/voice/' + q.audioKey + '.mp3'
+  assert.ok(statSync(mp3Path).size > 1024, `Placement audio missing: ${mp3Path}`)
+}
+assert.equal(evaluatePlacement([0, 0, 0, 0, 0, 0]).startLesson, 1)
+assert.equal(evaluatePlacement([1, 0, 1, 1, 0, 0]).startLesson, 11)
+assert.equal(evaluatePlacement([1, 0, 0, 0, 1, 1]).startLesson, 21)
+assert.equal(evaluatePlacement([1, 0, 0, 0, 0, 0]).startLesson, 31)
+
+// 6. Pattern Substitution & Application Drill across all 60 lessons
+let distractorRounds = 0
+for (const lesson of lessons) {
+  const rounds = buildPatternDrill(lesson, seededRng)
+  assert.equal(rounds.length, 3, `Lesson ${lesson.no} drill must have 3 rounds`)
+  for (const r of rounds) {
+    assert.ok(r.ko && r.ja, `Lesson ${lesson.no} drill ko/ja`)
+    const mp3Path = 'public/voice/' + r.audioKey + '.mp3'
+    assert.ok(statSync(mp3Path).size > 512, `Drill audio missing: ${mp3Path}`)
+    assert.ok(r.bank.length >= r.parts.length, `Lesson ${lesson.no} bank >= parts`)
+    for (const p of r.parts) {
+      assert.ok(r.bank.includes(p), `Lesson ${lesson.no} bank includes ${p}`)
+    }
+    if (r.bank.length > r.parts.length) distractorRounds++
+  }
+}
+assert.equal(distractorRounds, 180, 'All 180 drill rounds across 60 lessons must include distractors')
+
+// 7. Phase 3 Practical Specials (6 packs, 24 clinic cards, 18 quizzes) & Native Tempo verification
+assert.ok(NATIVE_TEMPO_RATE > 1.1 && NATIVE_TEMPO_RATE <= 1.25, 'Native tempo rate must be natural fast speed')
+assert.equal(SPECIAL_PACKS.length, 6)
+assert.deepEqual(cleanIds([1, 6, 7, 0, -1], 'specials'), [1, 6])
+
+for (const pack of SPECIAL_PACKS) {
+  assert.equal(pack.guides.length, 3, `Special pack ${pack.id} must have 3 Japanese audio guide topics`)
+  assert.equal(pack.cards.length, 4, `Special pack ${pack.id} cards count`)
+  assert.equal(pack.quizzes.length, 3, `Special pack ${pack.id} quizzes count`)
+  for (const g of pack.guides) {
+    assert.ok(g.label && g.lessonNo >= 1 && g.lessonNo <= 60, `Pack ${pack.id} guide meta`)
+    const guideMp3 = 'public/guides/lesson-' + String(g.lessonNo).padStart(2, '0') + '.mp3'
+    assert.ok(statSync(guideMp3).size > 1024, `Pack ${pack.id} Japanese guide audio missing: ${guideMp3}`)
+  }
+  for (const c of pack.cards) {
+    assert.ok(c.ko && c.ja && c.tip, `Pack ${pack.id} card text`)
+    assert.ok(c.lessonNo >= 1 && c.lessonNo <= 60, `Pack ${pack.id} lessonNo`)
+    assert.ok(
+      pack.guides.some(g => g.lessonNo === c.lessonNo),
+      `Pack ${pack.id} card lesson ${c.lessonNo} must match one of pack.guides`
+    )
+    const mp3 = 'public/voice/' + c.audioKey + '.mp3'
+    assert.ok(statSync(mp3).size > 512, `Pack ${pack.id} card audio missing: ${mp3} (${c.ko})`)
+  }
+  for (const q of pack.quizzes) {
+    assert.ok(q.situation && q.why && q.modelKo, `Pack ${pack.id} quiz fields`)
+    assert.equal(new Set(q.options).size, 3, `Pack ${pack.id} quiz unique options`)
+    assert.ok([0, 1, 2].includes(q.correct), `Pack ${pack.id} quiz correct index`)
+    const mp3 = 'public/voice/' + q.audioKey + '.mp3'
+    assert.ok(statSync(mp3).size > 512, `Pack ${pack.id} quiz audio missing: ${mp3} (${q.modelKo})`)
+  }
+}
+
+const backupWithSpecials = buildBackup(
+  {
+    lessons: [1, 21],
+    bookmarks: [],
+    missed: [],
+    scenes: [1],
+    specials: [1, 4, 6, 9],
+    resume: null,
+  },
+  fixedDate
+)
+assert.deepEqual(backupWithSpecials.specials, [1, 4, 6])
+assert.deepEqual(parseBackup(JSON.stringify(backupWithSpecials))?.specials, [1, 4, 6])
+
+console.log(
+  'SRS scheduler, 6-item placement test, 180 pattern drills, 6 special packs (42 verified audio refs), backup, and kana policy OK'
+)

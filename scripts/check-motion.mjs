@@ -46,7 +46,14 @@ for(const [line,{sha256,keys,voice}] of Object.entries(recordings)){
     assert.equal(createHash('sha256').update(audio).digest('hex'),sha256,'Reviewed recording replaced: '+line)
   }
 }
-assert.equal(lumiHashes.size,117,'Expected 117 independent Lumi syllables')
+// 훙 now uses the Korean 후 onset and 웅 ending, replacing the ambiguous 홍-like take.
+assert.equal(lumiHashes.size,116,'Expected 116 independent Lumi syllables')
+assert.equal(recordings['훙'].voice,undefined)
+assert.deepEqual(recordings['훙'].keys,['piece-55001'])
+assert.notEqual(recordings['훙'].sha256,recordings['홍'].sha256)
+for(const [target,other] of [['놔','나'],['둬','더'],['뭐','머']]){
+  assert.notEqual(recordings[target].sha256,recordings[other].sha256)
+}
 // Include every way a student can hear a clip, even single-letter drills.
 // The offline pack also ships every MP3 in public/voice, including stale files.
 for(const [key,line] of Object.entries(phrases)){
@@ -266,3 +273,28 @@ for(const {base,list,expected} of lectures){
   }
 }
 console.log('51 lecture timelines, source hashes and complete audio files checked')
+
+// The written Korean targets must remain distinct even when kana overlap.
+const demos=JSON.parse(readFileSync('src/features/mini-lessons/sound-cues.json','utf8'))
+const expectedDemos={2:['아어','어오','우으이','오이'],3:['아야','여요','우유'],5:['바사','아','아하'],9:['애에','얘예','예'],10:['왜외웨','와워','의위'],15:['으우','오','어','커코']}
+assert.deepEqual(Object.keys(demos),Object.keys(expectedDemos))
+for(const [id,groups] of Object.entries(expectedDemos)){
+  const base=+id<11?'step01-hangul':'step02-pronunciation'
+  const {starts}=JSON.parse(readFileSync('src/features/'+base+'/lecture-timing.json','utf8')).find(t=>t.no===+id)
+  assert.equal(demos[id].length,groups.length)
+  for(const [i,group] of groups.entries()){
+    const {caption,until,sounds}=demos[id][i]
+    assert.equal(sounds.map(s=>s.ko).join(''),group)
+    assert.ok(until>starts[i])
+    for(const [j,{ko,start,end}] of sounds.entries()){
+      assert.ok(caption.includes(ko))
+      assert.ok(start>(sounds[j-1]?.end??until)&&start<end&&end<starts[i+1])
+      assert.ok(readFileSync('public/voice/piece-'+ko.charCodeAt(0)+'.mp3').length>0)
+    }
+  }
+}
+assert.match(demos[2][0].caption,/右.*ㅏ（아）.*左.*ㅓ（어）/)
+assert.match(demos[2][1].caption,/上.*ㅗ（오）/)
+assert.match(demos[2][2].caption,/ㅜ（우）.*ㅡ（으）.*ㅣ（이）/)
+console.log('20 Korean demonstration sequences checked')
+

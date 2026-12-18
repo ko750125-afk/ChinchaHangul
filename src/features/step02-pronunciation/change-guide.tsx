@@ -147,7 +147,11 @@ function Player({item,voice,active,autoStart}:DemoProps){
     {narration && <audio ref={player} src={'/guides/'+item.key+'.mp3'} preload="none"
       onPlaying={()=>play(true)} onPause={()=>play(false)}
       onEnded={()=>{play(false);seek(limit)}} onError={()=>{play(false);fail(true)}}/>}
-    <div className="change-picture">
+    <div className="change-picture" role="button" tabIndex={0}
+      aria-label={item.ko+' の発音だけを聞く'}
+      onClick={listen}
+      onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();listen()}}}
+      style={{cursor:'pointer'}}>
       <div className="change-pair">
         <div><small>書き方</small><b lang="ko">{item.ko}</b></div>
         <ArrowRight size={18}/>

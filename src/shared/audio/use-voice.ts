@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type ClipKind = 'word'|'example'|'letter'|'prompt'|'reply'
-type Track={key:string;onStart?:()=>void;preview?:boolean}
+type Track={key:string;onStart?:()=>void;preview?:boolean;rate?:number}
+export const NATIVE_TEMPO_RATE = 1.18
 
 export function useVoice(){
   const player = useRef<HTMLAudioElement | null>(null)
@@ -67,13 +68,13 @@ export function useVoice(){
     }
     setActive(item.key)
     audio.src=item.key.startsWith('blob:')?item.key:'/voice/'+item.key+'.mp3'
-    audio.playbackRate=speedRef.current
+    audio.playbackRate=item.rate??speedRef.current
     audio.onended=()=>finish(false)
     audio.onerror=()=>finish(true)
     void audio.play().then(begin,()=>finish(true))
   }
-  function enqueue(keys:string[],onLastStart?:()=>void){
-    queue.current.push(...keys.map((key,i)=>({key,onStart:i===keys.length-1?onLastStart:undefined})))
+  function enqueue(keys:string[],onLastStart?:()=>void,rateOverride?:number){
+    queue.current.push(...keys.map((key,i)=>({key,rate:rateOverride,onStart:i===keys.length-1?onLastStart:undefined})))
     drain()
   }
   // A loose ㄱ and a completed 그 share a file. Only the preview may be
@@ -84,10 +85,10 @@ export function useVoice(){
     queue.current.push(...keys.map(key=>({key,preview})))
     drain()
   }
-  function play(keys:string[]){
+  function play(keys:string[],rateOverride?:number){
     clear()
     setTogether(keys.length>1)
-    enqueue(keys)
+    enqueue(keys,undefined,rateOverride)
   }
   function speak(id:number, type:ClipKind='example'){play([type+'-'+id])}
   function dialogue(no:number){play(['prompt-'+no,'reply-'+no])}

@@ -1,4 +1,6 @@
 .level-link,.level-heading,.lesson-link{display:flex;align-items:center}
+.placement-link{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:20px;border:1px solid #bfd3c6;background:#fffef9;color:var(--accent);font-size:13px;font-weight:750}
+.placement-link:hover{background:var(--soft);border-color:var(--accent)}
 .level-link,.level-heading{gap:16px}
 .level-link{padding:14px 23px}
 .level-link:hover{background:#f7faf7;border-color:#b6cec2}

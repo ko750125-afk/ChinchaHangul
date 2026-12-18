@@ -1,0 +1,36 @@
+.daily-review .study-title small{display:inline-flex;align-items:center;gap:4px}
+.srs-hint{color:var(--muted);font-size:15px;margin-top:6px}
+.srs-ja-cue{display:block;font-size:19px;color:var(--ink);line-height:1.5}
+.srs-grade{margin-top:20px;padding-top:16px;border-top:1px solid #eae7df}
+.srs-grade>p{font-size:14px;font-weight:750;color:var(--muted);margin-bottom:12px}
+.srs-grade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:490px;margin:0 auto}
+.srs-grade-buttons button{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 14px;border-radius:16px;text-align:left;border:1.5px solid var(--line)}
+.srs-grade-buttons b{display:block;font-size:16px}
+.srs-grade-buttons small{display:block;font-size:12px;margin-top:2px}
+.grade-again{background:#fff8f1;border-color:#ebd0b8!important;color:#8a451c}
+.grade-again:hover{background:#ffefe0}
+.grade-again small{color:#9a5b35}
+.grade-good{background:var(--soft);border-color:#a5cbb9!important;color:var(--accent)}
+.grade-good:hover{background:#dceee5}
+.grade-good small{color:#356e5c}
+.srs-summary{display:grid;gap:8px;max-width:480px;margin:18px auto 6px;text-align:left}
+.srs-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:13px;background:#f8f7f1;font-size:14px;font-weight:700}
+.srs-row.ok{background:var(--soft)}
+.srs-row .srs-title{flex:1;min-width:0}
+.srs-row small{font-size:12px;color:var(--accent);white-space:nowrap}
+.srs-row.retry-row small{color:#9a5226}
+
+.srs-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;margin-bottom:20px;border-radius:20px;background:linear-gradient(100deg,#fff6df,#f3fbf6);border:1px solid #d9dfc8;box-shadow:var(--shade)}
+.srs-banner:hover{border-color:var(--accent);transform:translateY(-2px)}
+.srs-banner-info{display:flex;align-items:center;gap:13px;min-width:0}
+.srs-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff;color:#c97b18;box-shadow:0 2px 6px #3a4f4112;flex:none}
+.srs-banner b{display:block;font:900 18px/1.35 var(--round);color:var(--ink)}
+.srs-banner small{display:block;margin-top:2px;font-size:13px;color:#4f6158}
+.srs-banner-go{display:inline-flex;align-items:center;gap:5px;padding:9px 15px;border-radius:13px;background:var(--button);color:white;font-size:14px;font-weight:800;white-space:nowrap;flex:none}
+@media(max-width:600px){
+  .srs-banner{padding:14px 15px;gap:10px}
+  .srs-banner b{font-size:16px}
+  .srs-banner small{font-size:12px}
+  .srs-banner-go{padding:8px 11px;font-size:13px}
+  .srs-grade-buttons{grid-template-columns:1fr}
+}

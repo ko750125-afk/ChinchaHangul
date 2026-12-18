@@ -50,3 +50,12 @@ for(const key of [...new Set([...glyphs].map(labKey)),...Object.keys(ruleClips)]
   assert.ok(statSync('public/voice/'+key+'.mp3').size>1024,key)
 }
 console.log('10 sound labs, 399 combinations, 4 pronunciation lessons, 29 examples and contextual hints OK')
+
+// Reference pairs are independent of the composition table.
+const referenceVowels='ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ'
+const referenceSounds='아야어여오요우유으이애에얘예와왜외워웨위의'
+for(const [i,v] of [...referenceVowels].entries()){
+  const glyph=syllableFor(v,'ㅇ')
+  assert.equal(glyph,referenceSounds[i],v)
+  assert.equal(sounds[labKey(glyph)],referenceSounds[i],v+' recording')
+}

@@ -1,7 +1,8 @@
 import { resumeStudy, stages } from '../shared/progress/study-position'
+import { BackupPanel, type ProgressControls } from '../shared/progress/backup-panel'
 import { OfflineAudio } from '../shared/audio/offline-audio'
 import { useState } from 'react'
-import { BookOpen, Check, ChevronRight, List, Play, Puzzle, Sun, X } from 'lucide-react'
+import { BookOpen, Check, ChevronRight, Compass, List, Play, Puzzle, Sparkles, Sun, X } from 'lucide-react'
 import { courses, digits, unitHeading } from '../data/catalog'
 import { lessons } from '../data/course'
 import { Picture } from '../features/puzzle/puzzle-art'
@@ -9,6 +10,8 @@ import type { Voice } from '../shared/audio/use-voice'
 import { levelGuides } from '../shared/lesson-engine/guide-catalog'
 import { LessonGuide } from '../shared/lesson-engine/lesson-guide'
 import { UnitTitle } from '../shared/ui/unit-title'
+import '../features/review/daily-review.css'
+import '../features/placement/placement.css'
 import './dashboard.css'
 import './levels.css'
 
@@ -17,15 +20,31 @@ function Label({index}:{index:number}){
   return <span className={'tag color-'+(index+1)}>LEVEL {digits(index+1)}</span>
 }
 
-export function Dashboard({finished}:Progress){
-  const [resume]=useState(()=>resumeStudy(finished))
+export function SrsBanner({dueCount}:{dueCount:number}){
+  if(dueCount<=0)return null
+  return <a className="srs-banner" href="#daily-review">
+    <div className="srs-banner-info">
+      <span className="srs-badge"><Sparkles size={22}/></span>
+      <div>
+        <b>今日の3分復習（{dueCount}問）</b>
+        <small>忘れる前に韓国語で声に出して定着させましょう</small>
+      </div>
+    </div>
+    <span className="srs-banner-go">始める<ChevronRight size={16}/></span>
+  </a>
+}
+
+export function Dashboard({finished,dueCount,specialDone=0}:{finished:number[];dueCount:number;specialDone?:number}){
+  const resume=resumeStudy(finished)
   const next=lessons.find(item=>!finished.includes(item.no))
   const current=resume?.no??next?.no??lessons[0].no
   const level=Math.floor((current-1)/10)
   const step=resume?.step??0
   const {title,detail,lang}=unitHeading(current)
   const action=resume?'続きから学ぶ':!next?'もう一度学ぶ':finished.length?'次のレッスンへ':'レッスンを始める'
+  const showPlacement=!finished.length && !resume
   return <>
+    <SrsBanner dueCount={dueCount}/>
     <section className="welcome" aria-labelledby="home-lesson">
       <div className="scenery"/>
       <div className="welcome-in">
@@ -36,9 +55,14 @@ export function Dashboard({finished}:Progress){
         <div className="meta">
           {next?<><span>ステップ {step+1} / {stages.length}</span><em/>{stages[step]}</>:<>全{lessons.length}課をクリアしました！</>}
         </div>
-        <a className="primary start" href={resume?.url??'#lesson/'+current}>
-          <Play size={18} strokeWidth={2.8} fill="currentColor"/>{action}
-        </a>
+        <div className="welcome-actions">
+          <a className="primary start" href={resume?.url??'#lesson/'+current}>
+            <Play size={18} strokeWidth={2.8} fill="currentColor"/>{action}
+          </a>
+          {showPlacement && <a className="placement-cta" href="#placement">
+            <Compass size={18}/>1分レベル診断
+          </a>}
+        </div>
       </div>
     </section>
     <section className="courses" aria-labelledby="home-progress">
@@ -63,8 +87,18 @@ export function Dashboard({finished}:Progress){
     </section>
     <section aria-labelledby="home-games" className="home-games">
       <div className="section-title">
-        <h2 id="home-games"><Puzzle className="accent" size={25}/>ハングルで遊ぶ</h2>
+        <h2 id="home-games"><Puzzle className="accent" size={25}/>実践特講 ＆ ハングル遊び</h2>
       </div>
+      <a className="srs-banner" href="#specials">
+        <div className="srs-banner-info">
+          <span className="srs-badge"><Sparkles size={22}/></span>
+          <div>
+            <b>実践スペシャル特講（{specialDone} / 6 パック完了）</b>
+            <small>日本人の直訳ミス・漢字語のワナ・旅行＆推し活サバイバルを攻略</small>
+          </div>
+        </div>
+        <span className="srs-banner-go">開く<ChevronRight size={16}/></span>
+      </a>
       <div className="game-links">
         <a href="#puzzle"><Picture motif="duck"/><div><b>ハングルパズル</b><small>絵に合う単語を作る</small></div><ChevronRight size={18}/></a>
         <a href="#playground"><Picture motif="butterfly"/><div><b>ハングル広場</b><small>自由に文字を組み立てる</small></div><ChevronRight size={18}/></a>
@@ -77,10 +111,13 @@ function completedInLevel(finished:number[],level:number){
   return finished.filter(no=>Math.ceil(no/10)===level).length
 }
 
-export function CourseIndex({finished}:Progress){
-  const [resume]=useState(()=>resumeStudy(finished))
+export function CourseIndex({finished,backup}:Progress & {backup:ProgressControls}){
+  const resume=resumeStudy(finished)
   return <section className="index narrow">
-    <div className="section-title"><h1><List className="accent"/>コースの目次</h1><small>{finished.length} / {lessons.length} 課</small></div>
+    <div className="section-title">
+      <h1><List className="accent"/>コースの目次</h1>
+      <a className="placement-link" href="#placement"><Compass size={16}/>1分レベル診断</a>
+    </div>
     {courses.map((course,i)=>{
       const level=i+1
       const active=resume && Math.ceil(resume.no/10)===level
@@ -94,7 +131,17 @@ export function CourseIndex({finished}:Progress){
         <ChevronRight size={18}/>
       </a>
     })}
+    <a className="contents level-link color-3" href="#specials">
+      <span className="srs-badge"><Sparkles size={22}/></span>
+      <div>
+        <div className="level-row"><span className="tag color-3">SPECIAL</span><small>日本人の弱点＆現地サバイバル</small></div>
+        <strong>実践スペシャル特講（全6パック）</strong>
+      </div>
+      <small>{backup.specials.length} / 6 完了</small>
+      <ChevronRight size={18}/>
+    </a>
     <OfflineAudio/>
+    <BackupPanel {...backup}/>
   </section>
 }
 
@@ -102,7 +149,7 @@ export function LevelLessons({finished,level,voice}:Progress & {level:number;voi
   const guide=levelGuides[level-1]
   const [open,setOpen]=useState(false)
   const course=courses[level-1]
-  const [resume]=useState(()=>resumeStudy(finished))
+  const resume=resumeStudy(finished)
   return <section className={'narrow level-lessons color-'+level} aria-labelledby="level-title">
     <header className="level-heading">
       <img src={'/art/unit-'+level+'.webp'} width="72" height="70" alt=""/>

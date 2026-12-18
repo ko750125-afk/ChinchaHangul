@@ -6,6 +6,14 @@ export function rememberStudy(no:number,step:number){
   try{localStorage.setItem(key,JSON.stringify({no,step}))}catch{/* private storage */}
 }
 
+export function clearStudyPosition(){
+  try{localStorage.removeItem(key)}catch{/* private storage */}
+}
+
+export function readRawResume(): unknown {
+  try{return JSON.parse(localStorage.getItem(key)??'null')}catch{return null}
+}
+
 export function resumeStudy(finished:number[]){
   try{
     const {no,step}=JSON.parse(localStorage.getItem(key)??'null')??{}

@@ -3,32 +3,12 @@ import { ArrowRight, Check, Undo2, Volume2 } from 'lucide-react'
 import type { StudyLesson } from '../types/lesson'
 import type { Voice } from '../audio/use-voice'
 import { courseKey } from '../audio/course-key'
-
-function shuffle<T>(items:T[]){
-  const result=[...items]
-  for(let i=result.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1))
-    ;[result[i],result[j]]=[result[j],result[i]]
-  }
-  return result
-}
+import { arrangementFeedback, buildCheckpointSet } from './checkpoint-quiz'
 
 type Props={lesson:StudyLesson;voice:Voice;finish:()=>void;review:(add:boolean)=>void}
 
-function questions(lesson:StudyLesson){
-  const pool=shuffle(lesson.examples)
-  const choices=pool.slice(0,3)
-  const target=choices[Math.floor(Math.random()*choices.length)]
-  const sentence=pool.find(([ko])=>ko!==target[0] && ko.includes(' '))??lesson.dialogue.find(([ko])=>ko.includes(' '))??pool[1]
-  const text=sentence[0].replace(/[.!?]$/,'')
-  const parts=text.includes(' ')?text.split(' '):[...text]
-  const tiles=shuffle(parts)
-  if(tiles.join()===parts.join())tiles.push(tiles.shift()!)
-  return {choices,target,sentence,parts,tiles}
-}
-
 export function Checkpoint({lesson,voice,finish,review}:Props){
-  const [{choices,target,sentence,parts,tiles}]=useState(()=>questions(lesson))
+  const [{choices,target,sentence,parts,tiles}]=useState(()=>buildCheckpointSet(lesson))
   const [step,move]=useState(0)
   const [picked,pick]=useState(-1)
   const [order,arrange]=useState<number[]>([])
@@ -39,7 +19,8 @@ export function Checkpoint({lesson,voice,finish,review}:Props){
   const assembling=step===1
   const correct=listening?choices.indexOf(target):q.correct
   const options=listening?choices.map(pair=>pair[1]):q.options
-  const pass=assembling?order.length===parts.length && order.every((id,i)=>tiles[id]===parts[i]):picked===correct
+  const chosenTiles=order.map(i=>tiles[i])
+  const pass=assembling?order.length===parts.length && chosenTiles.every((tile,i)=>tile===parts[i]):picked===correct
   const tried=assembling?order.length===parts.length:picked!==-1
   function wrong(){
     miss(true)
@@ -74,7 +55,7 @@ export function Checkpoint({lesson,voice,finish,review}:Props){
     </button>}
     {assembling?<div className="arrange">
       <p>{sentence[1]}</p>
-      <div className="placed" lang="ko">{order.map(i=>tiles[i]).join(' ')||'…'}</div>
+      <div className="placed" lang="ko">{chosenTiles.join(' ')||'…'}</div>
       <div>{tiles.map((part,i)=><button lang="ko" key={i} disabled={pass||order.includes(i)} onClick={()=>choose(i)}>{part}</button>)}</div>
       <button className="remove-part" disabled={pass||!order.length} onClick={()=>arrange(order.slice(0,-1))}><Undo2 size={16}/>一つ戻す</button>
     </div>:<div className="answers">
@@ -84,7 +65,7 @@ export function Checkpoint({lesson,voice,finish,review}:Props){
     <div aria-live="polite">
       {tried && <p className={pass?'passed':'retry'}>
         {pass?'正解！ ':'もう一度挑戦。 '}
-        {listening?(pass?target[0]:'音声をもう一度聞いてみましょう。'):assembling?(pass?sentence[0]:'最後の言葉を一つずつ戻せます。'):q.why}
+        {listening?(pass?target[0]:'音声をもう一度聞いてみましょう。'):assembling?(pass?sentence[0]:arrangementFeedback(parts,chosenTiles)):q.why}
       </p>}
     </div>
     {pass && <button className="primary advance" onClick={next}>{step===2?'学習を終える':'次の問題へ'}<ArrowRight size={19}/></button>}

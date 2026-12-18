@@ -1,15 +1,24 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Play, Pause, SkipBack, SkipForward, RotateCcw } from 'lucide-react'
+import { AudioLines, Play, Pause, SkipBack, SkipForward, RotateCcw, Volume2 } from 'lucide-react'
 import type { GuideProps } from './lesson-guide'
 import './guide-player.css'
 
+export type GuideFrame = {
+  picture: ReactNode
+  caption: string
+  lang: string
+  koreanKey?: string
+  koreanLabel?: string
+}
+
 type Props=GuideProps & {
   source:string;duration:number;starts:number[];names:string[]
-  render:(ms:number,reduced:boolean)=>{picture:ReactNode;caption:string;lang:string}
+  koreanKey?:string;koreanLabel?:string
+  render:(ms:number,reduced:boolean)=>GuideFrame
 }
 const time=(ms:number)=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')
 
-export function GuidePlayer({source,duration,starts,names,render,active,voice,autoStart}:Props){
+export function GuidePlayer({source,duration,starts,names,koreanKey,koreanLabel,render,active,voice,autoStart}:Props){
   const player=useRef<HTMLAudioElement>(null)
   const [ms,setTime]=useState(0)
   const [playing,setPlaying]=useState(false)
@@ -17,7 +26,11 @@ export function GuidePlayer({source,duration,starts,names,render,active,voice,au
   const chapter=starts.findLastIndex(start=>start<=ms)
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const ended=ms>=duration-1
-  const {picture,caption,lang}=render(ms,reduced)
+  const frame=render(ms,reduced)
+  const {picture,caption,lang}=frame
+  const targetKey=frame.koreanKey??koreanKey
+  const targetLabel=frame.koreanLabel??koreanLabel
+  const koPlaying=!!targetKey && voice.active===targetKey
   useEffect(()=>{
     const audio=player.current
     if(autoStart && audio)void audio.play().catch(err=>{
@@ -57,6 +70,12 @@ export function GuidePlayer({source,duration,starts,names,render,active,voice,au
     audio.playbackRate=voice.rate
     void audio.play().catch(err=>{if(err.name!=='AbortError')setError(true)})
   }
+  function listenKorean(){
+    if(!targetKey)return
+    player.current?.pause()
+    if(koPlaying)voice.clear()
+    else voice.play([targetKey])
+  }
   return <section className="intro-guide" aria-label="音声レッスン">
     <audio ref={player} preload="none" src={source}
       onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
@@ -66,7 +85,17 @@ export function GuidePlayer({source,duration,starts,names,render,active,voice,au
       <img src="/art/hori-face.webp" width="38" height="38" alt=""/>
       <b>音声レッスン</b><span>{chapter+1} / {starts.length}　{names[chapter]}</span>
     </div>
-    <div className="guide-picture">
+    <div className={'guide-picture'+(targetKey?' clickable-board':'')+(koPlaying?' speaking-board':'')}
+      onClick={targetKey?listenKorean:undefined}
+      role={targetKey?'button':undefined}
+      tabIndex={targetKey?0:undefined}
+      aria-label={targetKey?(targetLabel??'韓国語')+' の韓国語音声を聞く':undefined}
+      onKeyDown={targetKey?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();listenKorean()}}:undefined}>
+      {targetKey && <span className={'guide-ko-badge'+(koPlaying?' on':'')}>
+        {koPlaying?<AudioLines size={14}/>:<Volume2 size={14}/>}
+        <span lang="ko">{targetLabel??'韓国語'}</span>
+        <small>タップで発音</small>
+      </span>}
       {picture}
       <div className="guide-caption" lang={lang}>{caption}</div>
     </div>
@@ -75,6 +104,10 @@ export function GuidePlayer({source,duration,starts,names,render,active,voice,au
         {playing?<Pause size={17}/>:ended?<RotateCcw size={17}/>:<Play size={17}/>}
         {playing?'一時停止':ended?'もう一度':ms?'再開':'授業を聞く'}
       </button>
+      {targetKey && <button type="button" className={'guide-ko-only'+(koPlaying?' on':'')} onClick={listenKorean}
+        aria-pressed={koPlaying} aria-label={(targetLabel??'韓国語')+(koPlaying?' の音声を停止':' の韓国語だけ聞く')}>
+        {koPlaying?<AudioLines size={16}/>:<Volume2 size={16}/>}音だけ
+      </button>}
       <button aria-label="前の説明" onClick={()=>seek(starts[Math.max(0,chapter-1)])}><SkipBack size={17}/></button>
       <input type="range" aria-label="授業の位置" min="0" max={duration} step="1" aria-valuetext={names[chapter]+' '+time(ms)} value={ms} onChange={e=>seek(Number(e.target.value))}/>
       <button aria-label="次の説明" disabled={chapter===starts.length-1} onClick={()=>seek(starts[chapter+1])}><SkipForward size={17}/></button>

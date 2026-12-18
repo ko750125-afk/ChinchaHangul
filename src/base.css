@@ -214,3 +214,9 @@ main.wrap{padding:30px 0 58px}
 .offline-audio{padding:16px 4px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
 .offline-audio p{color:var(--muted);margin-top:4px}
 .offline-audio button{display:flex;gap:6px;align-items:center;border:1px solid #bed1c7;padding:12px;border-radius:14px;font-weight:700;color:var(--accent);background:white}
+.offline-audio button:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}
+.backup-panel{border-top:1px solid #e7e3d8}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.backup-msg{display:flex;align-items:center;gap:6px;font-weight:700;margin-top:6px}
+.offline-audio .backup-msg.ok{color:var(--accent)}
+.offline-audio .backup-msg.err{color:#af4838}

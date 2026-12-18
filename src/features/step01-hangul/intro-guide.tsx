@@ -12,6 +12,10 @@ const names=['かばん','左右に並べる','子音を替える','上下に並
 const sounds:Record<string,string[]>={
   가:['ㄱ','ㅏ'],나:['ㄴ','ㅏ'],고:['ㄱ','ㅗ'],아:['ㅇ','ㅏ'],방:['ㅂ','ㅏ','ㅇ']
 }
+const wordClips:Record<string,string>={
+  가방:'word-1',나무:'word-2',가:'example-1',나:'example-2',
+  고:'piece-44256',아:'piece-50500',바:'piece-48148',방:'piece-48169'
+}
 const strokes:Record<string,string>={
   'ㄱ':'M14 18 H84 Q83 60 17 84',
   'ㄴ':'M15 15 V82 H87',
@@ -81,7 +85,9 @@ function render(ms:number,reduced:boolean){
   const focus=cue===4?(local<3160?'left':'right'):stage
   const movement=cue===4 && local>=3160 && !reduced?local-3160:elapsed
   const picture=sounds[word]?<Formation word={word} stage={focus} elapsed={movement}/>:<WordScene {...{word,stage,elapsed}}/>
-  return {picture,lang:clip?'ko':'ja',caption:ms===0?'音声に合わせて文字が動きます。':line}
+  const koreanKey=clip??wordClips[word]
+  const koreanLabel=clip?line:word
+  return {picture,lang:clip?'ko':'ja',caption:ms===0?'音声に合わせて文字が動きます。':line,koreanKey,koreanLabel}
 }
 
 const starts=chapters.map(i=>cues[i][0])

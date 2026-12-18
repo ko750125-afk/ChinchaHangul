@@ -1,3 +1,4 @@
+import { courseKey } from '../../shared/audio/course-key'
 import { GuidePlayer } from '../../shared/lesson-engine/guide-player'
 import type { GuideProps } from '../../shared/lesson-engine/lesson-guide'
 import order from '../step03-basics/mini-lesson.json'
@@ -20,7 +21,9 @@ export function MiniGuide({no,...props}:GuideProps & {no:number}){
   const guide=guides.find(g=>g.track.no===no)
   if(!guide)return null
   const {track:{duration,starts,captions},chapters}=guide
+  const koSentence=captions[captions.length-1]
   return <GuidePlayer {...props} source={'/guides/lesson-'+no+'.mp3'} duration={duration}
+    koreanKey={courseKey(koSentence)} koreanLabel={koSentence}
     names={[...chapters,'韓国語の例文']} starts={starts} render={(ms,reduced)=>{
       const step=starts.findLastIndex(t=>t<=ms)
       const frame={ms,reduced,step}

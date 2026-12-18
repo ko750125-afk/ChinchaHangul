@@ -8,9 +8,10 @@ import { Vocabulary } from './features/vocabulary/vocabulary'
 import { Study } from './shared/lesson-engine/study'
 import { lessons } from './data/course'
 import { useSavedIds } from './shared/progress/use-saved-ids'
+import type { ProgressSnapshot } from './shared/progress/progress-backup'
+import { useSrs } from './shared/progress/use-srs'
 import { Speed } from './shared/ui/tools'
 import { KanaGuide } from './shared/ui/kana'
-import { Playground } from './features/playground/playground'
 import { PuzzleBoard } from './features/puzzle/puzzle'
 import { useVoice } from './shared/audio/use-voice'
 import { courses, unitHeading } from './data/catalog'
@@ -18,6 +19,10 @@ import './base.css'
 import './shared/lesson-engine/lesson.css'
 
 const Speaking=lazy(()=>import('./features/speaking/speaking').then(({Speaking})=>({default:Speaking})))
+const Specials=lazy(()=>import('./features/specials/specials').then(({Specials})=>({default:Specials})))
+const DailyReview=lazy(()=>import('./features/review/daily-review').then(({DailyReview})=>({default:DailyReview})))
+const PlacementTest=lazy(()=>import('./features/placement/placement').then(({PlacementTest})=>({default:PlacementTest})))
+const Playground=lazy(()=>import('./features/playground/playground').then(({Playground})=>({default:Playground})))
 const siteName = 'チンチャハングル'
 const navigation = [
   {to:'home', label:'ホーム', Icon:House},
@@ -31,19 +36,45 @@ function currentPage() { return location.hash.slice(1) || 'home' }
 
 export function School(){
   const [route, visit] = useState(currentPage)
-  const [flagged, save] = useSavedIds('bookmarks')
-  const [finished, finish] = useSavedIds('lessons')
-  const [missed, mark] = useSavedIds('missed')
+  const [flagged, save, replaceBookmarks] = useSavedIds('bookmarks')
+  const [finished, finish, replaceFinished] = useSavedIds('lessons')
+  const [missed, mark, replaceMissed] = useSavedIds('missed')
+  const srs = useSrs(finished, missed)
   const voice = useVoice()
   const {clear} = voice
-  const entry = /^lesson\/(\d+)(?:\/(write|talk|sound|practice|check|words|dialogue))?$/.exec(route)
+  const entry = /^lesson\/(\d+)(?:\/(write|talk|sound|practice|drill|check|words|dialogue))?$/.exec(route)
   const no=Number(entry?.[1])
   const study = lessons.find(s=>s.no===no)
   const course = /^courses(?:\/([1-6]))?$/.exec(route)
   const level=Number(course?.[1]??0)
-  const [spoken, setSpoken] = useSavedIds('scenes')
+  const [spoken, setSpoken, replaceSpoken] = useSavedIds('scenes')
+  const [specialDone, finishSpecial, replaceSpecials] = useSavedIds('specials')
+  const backup = {
+    lessons: finished,
+    bookmarks: flagged,
+    missed,
+    scenes: spoken,
+    specials: specialDone,
+    srs: srs.map,
+    apply(snapshot: ProgressSnapshot) {
+      replaceFinished(snapshot.lessons)
+      replaceBookmarks(snapshot.bookmarks)
+      replaceMissed(snapshot.missed)
+      replaceSpoken(snapshot.scenes)
+      if (snapshot.specials) replaceSpecials(snapshot.specials)
+      if (snapshot.srs) srs.replace(snapshot.srs)
+    }
+  }
   const scene = /^speak(?:\/(\d+))?$/.exec(route)
-  const page = navigation.find(n => n.to === (scene?'speak':course||study?'courses':route)) ?? navigation[0]
+  const special = /^specials(?:\/(\d+))?$/.exec(route)
+  const activeNav = scene
+    ? 'speak'
+    : course || study || special || route === 'placement'
+      ? 'courses'
+      : route === 'daily-review'
+        ? 'review'
+        : route
+  const page = navigation.find(n => n.to === activeNav) ?? navigation[0]
 
   useEffect(() => {
     function navigate(){ visit(currentPage()) }
@@ -53,7 +84,22 @@ export function School(){
   useEffect(() => {
     window.scrollTo(0,0)
     clear()
-    document.title = (study ? unitHeading(no).title : level ? courses[level-1].name : route==='puzzle'?'ハングルパズル':route==='playground'?'ハングル広場':page.label) + '｜' + siteName
+    const heading = study
+      ? unitHeading(no).title
+      : level
+        ? courses[level-1].name
+        : route==='puzzle'
+          ? 'ハングルパズル'
+          : route==='playground'
+            ? 'ハングル広場'
+            : route==='placement'
+              ? '1分レベル診断'
+              : route==='daily-review'
+                ? '今日の3分復習'
+                : route.startsWith('specials')
+                  ? '実践スペシャル特講'
+                  : page.label
+    document.title = heading + '｜' + siteName
   },[route, no, study, level, page, clear])
   const tools = {voice, flagged, save}
   const brand=<><img width="46" height="46" src="/art/hori-ga-192.png" alt=""/>{siteName}</>
@@ -68,17 +114,21 @@ export function School(){
       </nav>
       <Speed voice={voice}/>
     </div></header>
-    <KanaGuide><main className="wrap" key={study && ['write','talk','practice','sound'].includes(entry?.[2]??'')?'lesson/'+no:route}>
-      {study ? <Study lesson={study} {...tools} start={entry?.[2]} complete={()=>finish(no)} done={finished.includes(no)}
+    <KanaGuide finished={finished}><main className="wrap" key={study && ['write','talk','practice','sound','drill'].includes(entry?.[2]??'')?'lesson/'+no:route}>
+      {study ? <Study lesson={study} {...tools} start={entry?.[2]} complete={()=>{finish(no);srs.enroll(no)}} done={finished.includes(no)}
           review={on=>mark(no,on)}/>
        : scene ? <Suspense fallback={<p>読み込み中…</p>}><Speaking id={Number(scene[1])} voice={voice} spoken={spoken}
-           finish={setSpoken}/></Suspense>
-       : route==='playground' ? <Playground voice={voice}/>
+           specialDone={specialDone} finish={setSpoken}/></Suspense>
+       : special ? <Suspense fallback={<p>読み込み中…</p>}><Specials id={Number(special[1])} voice={voice}
+           completed={specialDone} finish={finishSpecial}/></Suspense>
+       : route==='daily-review' ? <Suspense fallback={<p>読み込み中…</p>}><DailyReview srs={srs} voice={voice} clearMissed={n=>mark(n,false)}/></Suspense>
+       : route==='placement' ? <Suspense fallback={<p>読み込み中…</p>}><PlacementTest voice={voice}/></Suspense>
+       : route==='playground' ? <Suspense fallback={<p>読み込み中…</p>}><Playground voice={voice}/></Suspense>
        : route==='puzzle' ? <PuzzleBoard voice={voice}/>
        : level ? <LevelLessons finished={finished} level={level} voice={voice}/>
-       : page.to === 'courses' ? <CourseIndex finished={finished}/>
-       : page.to === 'words' || page.to === 'review' ? <Vocabulary {...tools} missed={missed} review={page.to==='review'}/>
-       : <Dashboard finished={finished}/>}
+       : page.to === 'courses' ? <CourseIndex finished={finished} backup={backup}/>
+       : page.to === 'words' || page.to === 'review' ? <Vocabulary {...tools} missed={missed} dueCount={srs.dueCount} review={page.to==='review'}/>
+       : <Dashboard finished={finished} dueCount={srs.dueCount} specialDone={specialDone.length}/>}
     </main></KanaGuide>
     {voice.failed && <button type="button" role="alert" className="notice" onClick={voice.clear}>音声を再生できませんでした。<X size={17}/></button>}
   </>

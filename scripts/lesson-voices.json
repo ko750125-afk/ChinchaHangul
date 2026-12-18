@@ -948,7 +948,7 @@
     ]
   },
   "뭐": {
-    "sha256": "14a719cfd7bf2696582e54b2b04e073dd373b156b715a4ee5c1a64d8ded4d6b7",
+    "sha256": "d8052bb7b29b0ebdbaab81bd5896fb68f20617e0f68c14b9760fe56631e542ab",
     "keys": [
       "course/1mwrbtb",
       "piece-47952"
@@ -3428,7 +3428,7 @@
     ]
   },
   "요리해요.": {
-    "sha256": "eaa18d2ab6e70c46b6f8b459ae4a134b16da2b6418cb7776d21c8cc2850a14ea",
+    "sha256": "04879bcc75beee2714d22ca8030c16df3b5324120684c3a88c86b6fe066389eb",
     "keys": [
       "course/1ghhozd"
     ]
@@ -8210,11 +8210,10 @@
     ]
   },
   "훙": {
-    "sha256": "1ca23244010a119644aa951f33678cc74a4e9d3b2df4c0de6d7fa4cc3a6dc8f4",
+    "sha256": "83ceaec4a326613035b94f0080545b38f6d8e0ada1dabeb50d24d8b870261ef5",
     "keys": [
       "piece-55001"
-    ],
-    "voice": "Lumi"
+    ]
   },
   "흐": {
     "sha256": "e1500f41840ca19fcc4e446fbac00f4f539b5a18be608c595a068fafe85134b6",
@@ -8442,7 +8441,7 @@
     "voice": "Lumi"
   },
   "놔": {
-    "sha256": "e517b8d88fa967424e61178ffc0a246f255a4866016dd45095a02ce5c41281cc",
+    "sha256": "d07908ebf74da1b763354779a6521bbae08c2c042cd0c17ff68b425f66ab5fb3",
     "keys": [
       "piece-45460"
     ]
@@ -8551,7 +8550,7 @@
     ]
   },
   "둬": {
-    "sha256": "0782bbf7bfd428da46b1415852f1f0e7b703b8ed2efb93970aa64693fff70cbb",
+    "sha256": "4780af8ed0811fcb996ee02a92a832b20e9a7a3005f1ad52ed7f9a0dec6eeec5",
     "keys": [
       "piece-46188"
     ]

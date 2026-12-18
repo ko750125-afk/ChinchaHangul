@@ -75,8 +75,8 @@ export function Ending({wish,...frame}:Frame & {wish:boolean}){
     {wish&&step===3?<g fill={orange} transform={'translate('+gapPoint+' 0)'}>
       <path d="M-7 145v7H7v-7M0 152v12" fill="none" stroke={orange} strokeWidth="2.5"/>
       <text y="181" fontSize="18">スペース</text>
-    </g>:<text x="200" y="181" fill={ink} fontSize={last?18:21}>
-      {last?(wish?'市場でトッポッキを食べたいです':'キンパを食べます'):vowel?'短い線は左向き':step===1?'「다」を取る':add>.5?(wish?'食べたいです':'食べます'):'食べる'}
+    </g>:<text x="200" y="181" fill={ink} fontSize={vowel?16:last?18:21}>
+      {last?(wish?'市場でトッポッキを食べたいです':'キンパを食べます'):vowel?'먹 の母音は ㅓ（어）。短い線は左向き':step===1?'「다」を取る':add>.5?(wish?'食べたいです':'食べます'):'食べる'}
     </text>}
   </>
 }

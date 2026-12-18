@@ -1,6 +1,6 @@
 import { pages, stages, rememberStudy } from '../progress/study-position'
 import { useEffect, useRef, useState } from 'react'
-import { List, ArrowRight, Headphones, BookOpen, PenLine, ChevronLeft, ChevronRight, MessageCircle, Eye } from 'lucide-react'
+import { List, ArrowRight, Headphones, BookOpen, PenLine, ChevronLeft, ChevronRight, Gauge, MessageCircle, Eye, RotateCcw, Sparkles, Volume2 } from 'lucide-react'
 import { UnitTitle } from '../ui/unit-title'
 import { digits } from '../../data/catalog'
 import { wordId } from '../../data/course'
@@ -10,13 +10,17 @@ import { Articulation } from '../../features/pronunciation/articulation'
 import { labs, labKey } from '../../features/step01-hangul/phonics'
 import { finalModels } from '../../features/step02-pronunciation/finals'
 import { changes } from '../../features/step02-pronunciation/changes'
+import { ChangeHint } from '../../features/step02-pronunciation/sound-changes'
 import { compose, isVowel } from '../hangul/puzzle'
 import { Classroom } from './classroom'
+import { DrillStage } from './drill-stage'
 import { SoundLesson } from '../../features/pronunciation/sound-lesson'
 import { Writing } from './writing'
 import { Checkpoint } from './checkpoint'
 import { Flag, type Tools } from '../ui/tools'
 import { Hear } from '../audio/hear'
+import { Recorder } from '../audio/recorder'
+import { NATIVE_TEMPO_RATE } from '../audio/use-voice'
 import { courseKey } from '../audio/course-key'
 import type { StudyLesson } from '../types/lesson'
 import { hasGuide } from './guide-catalog'
@@ -34,13 +38,13 @@ function Explanation({lesson,tools,active,remember}:{lesson:StudyLesson;tools:To
     <h2>{lesson.goal}</h2>
     {hasGuide(no) && <LessonGuide no={no} voice={tools.voice} active={active && !panel}/>}
     <Articulation no={no} voice={tools.voice} panel={panel} setPanel={setPanel}/>
-    <details className="study-summary"><summary>{no<=20?'説明と発音のポイント':'説明と文型を見る'}</summary>{notes}</details>
+    <details className="study-summary" open><summary>{no<=20?'説明と発音のポイント':'説明と文型を見る'}</summary>{notes}</details>
     <ExtraLinks no={no} path={path} remember={remember}/>
   </div>
 }
 
 function ExtraLinks({no,path,remember}:{no:number;path:string;remember:(el:HTMLElement)=>void}){
-  const options=[{id:"sound",Icon:Headphones},{id:"write",Icon:PenLine},{id:"practice",Icon:BookOpen}]
+  const options=[{id:"sound",Icon:Headphones},{id:"write",Icon:PenLine},{id:"practice",Icon:BookOpen},{id:"drill",Icon:Sparkles}]
   if(!options.some(o=>lessonAction(no,o.id)))return null
   return <aside className="extra-lessons">
     <h3>補足練習 <small>必要なときだけ</small></h3>
@@ -89,18 +93,84 @@ function Examples({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
 }
 
 function Exchange({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
+  const [challenge,setChallenge]=useState(false)
   const [visible,show]=useState(false)
+  const [nativeTempo,setNativeTempo]=useState(false)
   const {voice}=tools
+  const [ask,reply]=lesson.dialogue
+  const blind=challenge && !visible
+  const askRate=nativeTempo?NATIVE_TEMPO_RATE:undefined
+
+  function selectMode(nextChallenge:boolean){
+    setChallenge(nextChallenge)
+    show(false)
+    if(nextChallenge) voice.play([courseKey(ask[0])],askRate)
+    else voice.clear()
+  }
+  function toggleTempo(){
+    const next=!nativeTempo
+    setNativeTempo(next)
+    voice.play([courseKey(ask[0])],next?NATIVE_TEMPO_RATE:undefined)
+  }
+  function checkReply(){
+    show(true)
+    voice.play([courseKey(reply[0])])
+  }
+  function retryBlind(){
+    show(false)
+    voice.play([courseKey(ask[0])],askRate)
+  }
+
   return <div className="exchange">
-    <h2>声に出して答えよう</h2>
-    <p>日本語をヒントに、B の返事を言ってみましょう。</p>
-    {lesson.dialogue.map(([ko,ja],i)=><div className="study-line" key={ko}>
-      <strong>{i?'B':'A'}</strong>
-      <div>{i&&!visible?<button className="reveal-reply" onClick={()=>show(true)}><Eye size={18}/>返事を見る</button>:<b lang="ko">{ko}</b>}<p>{ja}</p></div>
-      <Hear voice={voice} text={ko} label={i?'返事を聞く':'話しかける声を聞く'}/>
-    </div>)}
-    <button className="course-hear" onClick={()=>voice.together?voice.clear():voice.play(lesson.dialogue.map(([ko])=>courseKey(ko)))}>
-      <MessageCircle size={19}/>{voice.together?'停止':'会話を続けて聞く'}</button>
+    <div className="exchange-head">
+      <h2>声に出して答えよう</h2>
+      <button type="button" className={'tempo-chip'+(nativeTempo?' on':'')} aria-pressed={nativeTempo} onClick={toggleTempo} title="相手の声を現地の自然な速さ（1.2倍）で聞く">
+        <Gauge size={14}/>現地スピード{nativeTempo?' 1.2×':''}
+      </button>
+    </div>
+    <div className="exchange-modes" role="group" aria-label="会話の練習モード">
+      <button type="button" aria-pressed={!challenge} onClick={()=>selectMode(false)}>まねして話す</button>
+      <button type="button" aria-pressed={challenge} onClick={()=>selectMode(true)}>ヒントなしで話す</button>
+    </div>
+    <p>{challenge?'相手の韓国語を聞いて、日本語の意味に合う返事を声に出してみましょう。':'日本語をヒントに、B の返事を声に出して言ってみましょう。'}</p>
+    <div className="study-line">
+      <strong>A</strong>
+      <div>
+        {blind?<button type="button" className="reveal-reply" onClick={()=>voice.play([courseKey(ask[0])],askRate)}>
+          <Volume2 size={18}/>相手の声をもう一度聞く{nativeTempo?'（1.2×）':''}
+        </button>:<>
+          <b lang="ko">{ask[0]}</b>
+          <p>{ask[1]}</p>
+          <ChangeHint text={ask[0]} voice={voice}/>
+        </>}
+      </div>
+      <Hear voice={voice} text={ask[0]} label="話しかける声を聞く"/>
+    </div>
+    <div className="study-line reply-turn">
+      <strong>B</strong>
+      <div>
+        {!visible?<button type="button" className="reveal-reply" onClick={checkReply}>
+          <Eye size={18}/>{challenge?'お手本を確認する':'返事を見て聞く'}
+        </button>:<>
+          <b lang="ko">{reply[0]}</b>
+        </>}
+        <p>{reply[1]}</p>
+        {visible && <ChangeHint text={reply[0]} voice={voice}/>}
+      </div>
+      <Hear voice={voice} text={reply[0]} label="返事を聞く"/>
+    </div>
+    <div className="exchange-tools">
+      <Recorder key={`${lesson.no}-${challenge}`} voice={voice}/>
+      <button type="button" className="course-hear" onClick={()=>voice.together?voice.clear():voice.play(lesson.dialogue.map(([ko])=>courseKey(ko)))}>
+        <MessageCircle size={19}/>{voice.together?'停止':'会話を続けて聞く'}
+      </button>
+      {visible && <button type="button" className="retry-exchange" onClick={challenge?retryBlind:()=>show(false)}>
+        <RotateCcw size={16}/>隠してもう一度
+      </button>}
+      <a className="retry-exchange drill-link" href={'#lesson/'+lesson.no+'/drill'}>
+        <Sparkles size={16}/>応用ドリル（3問）
+      </a>
+    </div>
   </div>
 }
 
@@ -115,6 +185,7 @@ function lessonAction(no:number,section?:string){
   if(section==='sound' && (labs[no]||changes[no]))return labs[no]?'音を組み合わせる':'発音練習'
   if(section==='write' && (practice[no]||labs[no]))return '書いてみる'
   if((section==='practice'||section==='talk') && samples.some(s=>s.no===no))return 'イラスト練習'
+  if(section==='drill')return '応用ドリル'
 }
 
 export function Study({lesson,complete,review,done,start,...tools}:Props){
@@ -176,6 +247,7 @@ export function Study({lesson,complete,review,done,start,...tools}:Props){
     {action && <>
       {start==='sound'?<SoundLesson no={no} voice={tools.voice}/>:
        start==='write'?<article className="stage"><Writing voice={tools.voice} no={no} selection={writingSet(no)} learned={false} next={back}/></article>:
+       start==='drill'?<DrillStage lesson={lesson} voice={tools.voice} done={back}/>:
        sample && <Classroom {...tools} lesson={sample} start={start} leave={back}/>}
       {start==='sound' && <button className="primary advance" onClick={back}>ポイントに戻る<ArrowRight size={18}/></button>}
     </>}

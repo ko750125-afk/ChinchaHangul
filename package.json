@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/offline.mjs",
     "lint": "oxlint src scripts vite.config.ts",
-    "test": "node scripts/audit.mjs && node scripts/check-tracing.mjs && node scripts/check-studio.mjs && node scripts/check-phonics.mjs && node scripts/check-course.mjs && node scripts/check-materials.mjs && node scripts/check-motion.mjs",
+    "test": "node scripts/audit.mjs && node scripts/check-tracing.mjs && node scripts/check-studio.mjs && node scripts/check-phonics.mjs && node scripts/check-course.mjs && node scripts/check-materials.mjs && node scripts/check-motion.mjs && node scripts/check-progress.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test:step": "node scripts/check-course.mjs"

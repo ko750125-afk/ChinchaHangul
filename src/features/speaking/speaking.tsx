@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { ArrowRight, AudioLines, Check, ChevronLeft, ChevronRight, CirclePlay, Square, Volume2, Repeat2, MessagesSquare,
+import { ArrowRight, AudioLines, Check, ChevronLeft, ChevronRight, CirclePlay, Gauge, Sparkles, Square, Volume2, Repeat2, MessagesSquare,
   Hand, Contact, Ear, Coffee, Soup, ShoppingBasket, MapPinned, CarTaxiFront, Hotel, Music, CalendarDays, Heart } from 'lucide-react'
 import { scenes, chapters, type Line } from './scenes'
 import { digits } from '../../data/catalog'
-import type { Voice } from '../../shared/audio/use-voice'
+import { NATIVE_TEMPO_RATE, type Voice } from '../../shared/audio/use-voice'
 import { Recorder } from '../../shared/audio/recorder'
 import { Kana, KanaToggle } from '../../shared/ui/kana'
 import { ChangeHint } from '../step02-pronunciation/sound-changes'
@@ -12,12 +12,22 @@ import './speaking.css'
 type Props={voice:Voice; id:number; spoken:number[]; finish:(id:number)=>void}
 const icons=[Hand,Contact,Ear,Coffee,Soup,ShoppingBasket,MapPinned,CarTaxiFront,Hotel,Music,CalendarDays,Heart]
 
-function SceneList({spoken}:{spoken:number[]}){
+function SceneList({spoken,specialDone}:{spoken:number[];specialDone:number[]}){
   return <section className="scene-library">
     <div className="section-title">
       <h1><MessagesSquare className="accent"/>ひとこと会話</h1>
       <div className="reading-options"><small>{spoken.length} / {scenes.length} シーン</small><KanaToggle/></div>
     </div>
+    <a className="srs-banner special-entry" href="#specials">
+      <div className="srs-banner-info">
+        <span className="srs-badge"><Sparkles size={21}/></span>
+        <div>
+          <b>実践スペシャル特講（{specialDone.length} / 6 パック完了）</b>
+          <small>日本人の直訳ミス・助詞のワナ・旅行＆推し活サバイバルを集中攻略</small>
+        </div>
+      </div>
+      <span className="srs-banner-go">開く<ChevronRight size={16}/></span>
+    </a>
     {chapters.map((chapter,c)=><div className={'chapter color-'+(c+1)} key={chapter}>
       <h2><span>{digits(c+1)}</span>{chapter}</h2>
       <div>{scenes.slice(c*3,c*3+3).map(s=>{
@@ -25,7 +35,7 @@ function SceneList({spoken}:{spoken:number[]}){
         const example=s.turns[0].answers[0]
         return <a href={'#speak/'+s.id} key={s.id}>
           <span><Icon size={23}/></span>
-          <div><b>{s.title}</b><small lang="ko">{example.ko}</small><Kana text={example.kana}/></div>
+          <div><b>{s.title}</b><small lang="ko">{example.ko}</small><Kana text={example.kana} peekable={false}/></div>
           {spoken.includes(s.id)?<Check size={19} aria-label="練習済み"/>:<ChevronRight size={17}/>}
         </a>
       })}</div>
@@ -33,12 +43,12 @@ function SceneList({spoken}:{spoken:number[]}){
   </section>
 }
 
-function Script({line,voice}:{line:Line;voice:Voice}){
+function Script({line,voice,rate}:{line:Line;voice:Voice;rate?:number}){
   const current=voice.active===line.key
   return <>
     <div className="speech">
       <b lang="ko">{line.ko}</b>
-      <button className={'sound'+(current?' on':'')} aria-label={line.ja+'を聞く'} onClick={()=>voice.play([line.key])}>
+      <button className={'sound'+(current?' on':'')} aria-label={line.ja+'を聞く'} onClick={()=>voice.play([line.key],rate)}>
         {current?<AudioLines size={20}/>:<Volume2 size={20}/>}
       </button>
     </div>
@@ -48,13 +58,14 @@ function Script({line,voice}:{line:Line;voice:Voice}){
   </>
 }
 
-export function Speaking({id,voice,spoken,finish}:Props){
+export function Speaking({id,voice,spoken,specialDone=[],finish}:Props & {specialDone?:number[]}){
   const scene=scenes.find(s=>s.id===id)
   const [turn,move]=useState(0)
   const [choices,select]=useState<number[]>([])
   const [role,practice]=useState(false)
   const [shown,reveal]=useState(false)
-  if(!scene)return <SceneList spoken={spoken}/>
+  const [nativeTempo,setNativeTempo]=useState(false)
+  if(!scene)return <SceneList spoken={spoken} specialDone={specialDone}/>
   const {turns,title}=scene
   const hidden=role&&!shown
   const done=turn===turns.length
@@ -62,11 +73,17 @@ export function Speaking({id,voice,spoken,finish}:Props){
   const pick=choices[turn]??0
   const answer=current?.answers[pick]
   const last=turn===turns.length-1
-  function begin(i:number,solo:boolean){
+  const partnerRate=nativeTempo?NATIVE_TEMPO_RATE:undefined
+  function begin(i:number,solo:boolean,fast=nativeTempo){
     practice(solo)
     reveal(false)
     move(i)
-    voice.play([turns[i].ask.key])
+    voice.play([turns[i].ask.key],fast?NATIVE_TEMPO_RATE:undefined)
+  }
+  function toggleTempo(){
+    const nextTempo=!nativeTempo
+    setNativeTempo(nextTempo)
+    if(!done) voice.play([current.ask.key],nextTempo?NATIVE_TEMPO_RATE:undefined)
   }
   function next(){
     if(hidden){
@@ -92,7 +109,12 @@ export function Speaking({id,voice,spoken,finish}:Props){
   return <section className="speaking-room color-1">
     <div className="room-heading">
       <a href="#speak"><ChevronLeft size={18}/>会話一覧</a>
-      <div className="reading-options"><small>SCENE {digits(id)}</small><KanaToggle/></div>
+      <div className="reading-options">
+        <button type="button" className={'tempo-toggle'+(nativeTempo?' on':'')} aria-pressed={nativeTempo} onClick={toggleTempo} title="相手の韓国語を現地の自然な速さ（1.2倍）で聞く">
+          <Gauge size={14}/>現地スピード
+        </button>
+        <KanaToggle/>
+      </div>
     </div>
     <article className="stage">
       <h1>{title}</h1>
@@ -120,9 +142,9 @@ export function Speaking({id,voice,spoken,finish}:Props){
           <div className="turn partner">
             <img src="/art/hori-face.webp" width="58" height="58" alt="ホリ"/>
             <div className={'balloon'+(voice.active===current.ask.key?' talking':'')}>
-              <div className="you">{scene.role}</div>
-              {hidden?<button className="listen-ask" onClick={()=>voice.play([current.ask.key])}><Volume2 size={22}/>もう一度聞く</button>:
-                <Script line={current.ask} voice={voice}/>}
+              <div className="you">{scene.role}{nativeTempo && <span className="tempo-badge">1.2×</span>}</div>
+              {hidden?<button className="listen-ask" onClick={()=>voice.play([current.ask.key],partnerRate)}><Volume2 size={22}/>もう一度聞く</button>:
+                <Script line={current.ask} voice={voice} rate={partnerRate}/>}
             </div>
           </div>
           <div className="turn learner">
