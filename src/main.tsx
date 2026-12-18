@@ -4,12 +4,12 @@ import { Album, BookOpen, Bookmark, House, MessagesSquare, X } from 'lucide-reac
 import '@fontsource-variable/noto-sans-jp'
 import '@fontsource-variable/noto-sans-kr'
 import { CourseIndex, Dashboard, LevelLessons } from './components/pages'
-import { Vocabulary } from './features/vocabulary/vocabulary'
 import { Study } from './shared/lesson-engine/study'
 import { lessons } from './data/course'
 import { useSavedIds } from './shared/progress/use-saved-ids'
 import type { ProgressSnapshot } from './shared/progress/progress-backup'
 import { useSrs } from './shared/progress/use-srs'
+import { useStreak } from './shared/progress/streak'
 import { Speed } from './shared/ui/tools'
 import { KanaGuide } from './shared/ui/kana'
 import { PuzzleBoard } from './features/puzzle/puzzle'
@@ -18,6 +18,7 @@ import { courses, unitHeading } from './data/catalog'
 import './base.css'
 import './shared/lesson-engine/lesson.css'
 
+const Vocabulary=lazy(()=>import('./features/vocabulary/vocabulary').then(({Vocabulary})=>({default:Vocabulary})))
 const Speaking=lazy(()=>import('./features/speaking/speaking').then(({Speaking})=>({default:Speaking})))
 const Specials=lazy(()=>import('./features/specials/specials').then(({Specials})=>({default:Specials})))
 const DailyReview=lazy(()=>import('./features/review/daily-review').then(({DailyReview})=>({default:DailyReview})))
@@ -40,6 +41,7 @@ export function School(){
   const [finished, finish, replaceFinished] = useSavedIds('lessons')
   const [missed, mark, replaceMissed] = useSavedIds('missed')
   const srs = useSrs(finished, missed)
+  const streak = useStreak()
   const voice = useVoice()
   const {clear} = voice
   const entry = /^lesson\/(\d+)(?:\/(write|talk|sound|practice|drill|check|words|dialogue))?$/.exec(route)
@@ -55,6 +57,7 @@ export function School(){
     missed,
     scenes: spoken,
     specials: specialDone,
+    studyDays: streak.days,
     srs: srs.map,
     apply(snapshot: ProgressSnapshot) {
       replaceFinished(snapshot.lessons)
@@ -62,6 +65,7 @@ export function School(){
       replaceMissed(snapshot.missed)
       replaceSpoken(snapshot.scenes)
       if (snapshot.specials) replaceSpecials(snapshot.specials)
+      if (snapshot.studyDays) streak.replace(snapshot.studyDays)
       if (snapshot.srs) srs.replace(snapshot.srs)
     }
   }
@@ -115,20 +119,20 @@ export function School(){
       <Speed voice={voice}/>
     </div></header>
     <KanaGuide finished={finished}><main className="wrap" key={study && ['write','talk','practice','sound','drill'].includes(entry?.[2]??'')?'lesson/'+no:route}>
-      {study ? <Study lesson={study} {...tools} start={entry?.[2]} complete={()=>{finish(no);srs.enroll(no)}} done={finished.includes(no)}
+      {study ? <Study lesson={study} {...tools} start={entry?.[2]} complete={()=>{finish(no);srs.enroll(no);streak.markToday()}} done={finished.includes(no)}
           review={on=>mark(no,on)}/>
        : scene ? <Suspense fallback={<p>読み込み中…</p>}><Speaking id={Number(scene[1])} voice={voice} spoken={spoken}
-           specialDone={specialDone} finish={setSpoken}/></Suspense>
+           specialDone={specialDone} finish={id=>{setSpoken(id);streak.markToday()}}/></Suspense>
        : special ? <Suspense fallback={<p>読み込み中…</p>}><Specials id={Number(special[1])} voice={voice}
-           completed={specialDone} finish={finishSpecial}/></Suspense>
-       : route==='daily-review' ? <Suspense fallback={<p>読み込み中…</p>}><DailyReview srs={srs} voice={voice} clearMissed={n=>mark(n,false)}/></Suspense>
+           completed={specialDone} finish={id=>{finishSpecial(id);streak.markToday()}}/></Suspense>
+       : route==='daily-review' ? <Suspense fallback={<p>読み込み中…</p>}><DailyReview srs={srs} voice={voice} clearMissed={n=>mark(n,false)} onStudy={streak.markToday}/></Suspense>
        : route==='placement' ? <Suspense fallback={<p>読み込み中…</p>}><PlacementTest voice={voice}/></Suspense>
        : route==='playground' ? <Suspense fallback={<p>読み込み中…</p>}><Playground voice={voice}/></Suspense>
        : route==='puzzle' ? <PuzzleBoard voice={voice}/>
        : level ? <LevelLessons finished={finished} level={level} voice={voice}/>
        : page.to === 'courses' ? <CourseIndex finished={finished} backup={backup}/>
-       : page.to === 'words' || page.to === 'review' ? <Vocabulary {...tools} missed={missed} dueCount={srs.dueCount} review={page.to==='review'}/>
-       : <Dashboard finished={finished} dueCount={srs.dueCount} specialDone={specialDone.length}/>}
+       : page.to === 'words' || page.to === 'review' ? <Suspense fallback={<p>読み込み中…</p>}><Vocabulary {...tools} missed={missed} dueCount={srs.dueCount} review={page.to==='review'}/></Suspense>
+       : <Dashboard finished={finished} dueCount={srs.dueCount} specialDone={specialDone.length} streak={streak.summary}/>}
     </main></KanaGuide>
     {voice.failed && <button type="button" role="alert" className="notice" onClick={voice.clear}>音声を再生できませんでした。<X size={17}/></button>}
   </>

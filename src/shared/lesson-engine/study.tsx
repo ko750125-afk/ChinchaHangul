@@ -160,7 +160,7 @@ function Exchange({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
       <Hear voice={voice} text={reply[0]} label="返事を聞く"/>
     </div>
     <div className="exchange-tools">
-      <Recorder key={`${lesson.no}-${challenge}`} voice={voice}/>
+      <Recorder key={`${lesson.no}-${challenge}`} voice={voice} modelKey={courseKey(reply[0])}/>
       <button type="button" className="course-hear" onClick={()=>voice.together?voice.clear():voice.play(lesson.dialogue.map(([ko])=>courseKey(ko)))}>
         <MessageCircle size={19}/>{voice.together?'停止':'会話を続けて聞く'}
       </button>

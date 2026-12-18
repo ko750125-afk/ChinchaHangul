@@ -10,11 +10,12 @@ export type ProgressControls = {
   missed: number[]
   scenes: number[]
   specials: number[]
+  studyDays: string[]
   srs: SrsMap
   apply: (snapshot: ProgressSnapshot) => void
 }
 
-export function BackupPanel({ lessons, bookmarks, missed, scenes, specials, srs, apply }: ProgressControls) {
+export function BackupPanel({ lessons, bookmarks, missed, scenes, specials, studyDays, srs, apply }: ProgressControls) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
 
@@ -25,6 +26,7 @@ export function BackupPanel({ lessons, bookmarks, missed, scenes, specials, srs,
       missed,
       scenes,
       specials,
+      studyDays,
       srs,
       resume: readRawResume() as ProgressSnapshot['resume'],
     })

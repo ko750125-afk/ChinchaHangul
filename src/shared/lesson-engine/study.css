@@ -71,6 +71,18 @@
 .new-word .picture-button span{font-size:21px;overflow-wrap:anywhere}
 .new-word .word-model{justify-content:center;color:var(--accent);font-size:14px;min-height:43px}
 .vocab-header{flex-wrap:wrap}
+.vocab-search-bar{position:relative;display:flex;align-items:center;margin-bottom:15px;background:white;border:1.5px solid var(--line);border-radius:16px;padding:0 14px;box-shadow:var(--shade)}
+.vocab-search-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #25635418}
+.vocab-search-bar .search-icon{color:var(--muted);flex:none}
+.vocab-search-bar input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:15px;padding:12px 10px;color:var(--ink);outline:none}
+.vocab-search-bar .clear-search{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--muted)}
+.vocab-search-bar .clear-search:hover{background:var(--soft);color:var(--accent)}
+.search-sentences{margin:4px 0 22px}
+.search-sentences h2{font-size:17px;margin-bottom:10px;color:var(--accent)}
+.sentence-hit-list{background:white;border:1px solid var(--line);border-radius:18px;padding:4px 16px;box-shadow:var(--shade)}
+.sentence-hit:last-child{border-bottom:0}
+.hit-lesson{display:inline-flex;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:750;white-space:nowrap}
+.hit-lesson:hover{background:#dcece5}
 .mask-modes{display:flex;background:#ecebe3;padding:3px;border-radius:13px;gap:3px}
 .mask-modes button{padding:7px 12px;border-radius:10px;font-size:13px;font-weight:750;color:var(--muted)}
 .mask-modes [aria-pressed=true]{background:var(--button);color:white;box-shadow:0 2px 4px #14322814}

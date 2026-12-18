@@ -160,7 +160,7 @@ export function Speaking({id,voice,spoken,specialDone=[],finish}:Props & {specia
         </div>
         <div className="room-actions">
           {!hidden && <button className="model" onClick={model}>{voice.together?<><Square size={15}/>停止</>:<><CirclePlay size={19}/>お手本</>}</button>}
-          <Recorder key={[turn,role,pick].join('-')} voice={voice}/>
+          <Recorder key={[turn,role,pick].join('-')} voice={voice} modelKey={answer.key}/>
         </div>
         <button className="primary room-next" onClick={next}>
           {hidden?'お手本を確認':!last?'次のやりとりへ':role?'会話を終える':'自分で答えてみる'}<ArrowRight size={19}/>

@@ -14,7 +14,10 @@ import {
 } from '../src/shared/progress/srs-engine.ts'
 import { evaluatePlacement, PLACEMENT_QUESTIONS } from '../src/features/placement/placement-quiz.ts'
 import { SPECIAL_PACKS } from '../src/features/specials/specials-data.ts'
+import { matchesBilingual, searchLessonSentences } from '../src/features/vocabulary/vocab-search.ts'
 import { NATIVE_TEMPO_RATE } from '../src/shared/audio/use-voice.ts'
+import { compareWaveforms, extractWaveform, WAVEFORM_BINS } from '../src/shared/audio/waveform.ts'
+import { cleanStudyDays, computeStreak, recordStudyDay } from '../src/shared/progress/streak.ts'
 import {
   hasGraduatedKana,
   KANA_GRADUATION_LESSON,
@@ -248,6 +251,70 @@ const backupWithSpecials = buildBackup(
 assert.deepEqual(backupWithSpecials.specials, [1, 4, 6])
 assert.deepEqual(parseBackup(JSON.stringify(backupWithSpecials))?.specials, [1, 4, 6])
 
+// 8. Waveform envelope extraction & rhythm similarity tests
+const silentWave = extractWaveform(new Float32Array(2400), 2400)
+assert.equal(silentWave.silent, true)
+assert.equal(silentWave.bars.length, WAVEFORM_BINS)
+assert.equal(compareWaveforms(silentWave, silentWave).score, 0)
+
+const synthSamples = new Float32Array(24000) // 1.0s at 24kHz
+for (let i = 2400; i < 21600; i++) {
+  const env = 0.5 + 0.5 * Math.sin((i / 24000) * Math.PI * 4)
+  synthSamples[i] = Math.sin(i * 0.2) * env * 0.6
+}
+const modelWave = extractWaveform(synthSamples, 24000)
+assert.equal(modelWave.silent, false)
+assert.ok(modelWave.durationSec >= 0.7 && modelWave.durationSec <= 0.9)
+const selfMatch = compareWaveforms(modelWave, modelWave)
+assert.ok(selfMatch.score >= 95, `Expected high self-similarity score, got ${selfMatch.score}`)
+
+// 9. Bilingual vocabulary & 60-lesson sentence search tests
+assert.equal(matchesBilingual('예약하다', '予約する', '', '予約'), true)
+assert.equal(matchesBilingual('예약하다', '予約する', '', '예약'), true)
+assert.equal(matchesBilingual('예약하다', '予約する', '', 'トイレ'), false)
+const jaHits = searchLessonSentences(lessons, '予約')
+assert.ok(jaHits.length >= 2, 'Expected Japanese sentence search hits for 予約')
+const koHits = searchLessonSentences(lessons, '화장실')
+assert.ok(koHits.length >= 1, 'Expected Korean sentence search hits for 화장실')
+
+// 10. Study streak & 7-day stamp calculation + backup round-trip tests
+assert.deepEqual(cleanStudyDays(['2026-12-18', 'bad', '2026-12-16', '2026-12-18']), [
+  '2026-12-16',
+  '2026-12-18',
+])
+let days = recordStudyDay(['2026-12-16', '2026-12-17'], '2026-12-18')
+const activeStreak = computeStreak(days, '2026-12-18')
+assert.equal(activeStreak.current, 3)
+assert.equal(activeStreak.studiedToday, true)
+assert.equal(activeStreak.recent7.length, 7)
+assert.equal(activeStreak.recent7.at(-1)?.done, true)
+
+// Yesterday's streak stays alive before today's first study
+const carryStreak = computeStreak(['2026-12-16', '2026-12-17'], '2026-12-18')
+assert.equal(carryStreak.current, 2)
+assert.equal(carryStreak.studiedToday, false)
+
+const backupWithDays = buildBackup(
+  {
+    lessons: [1],
+    bookmarks: [],
+    missed: [],
+    scenes: [],
+    studyDays: days,
+    resume: null,
+  },
+  fixedDate
+)
+assert.deepEqual(parseBackup(JSON.stringify(backupWithDays))?.studyDays, days)
+
+// 11. Zero accidental Hangul inside pure Japanese translation fields across all packs & lessons
+for (const pack of SPECIAL_PACKS) {
+  assert.ok(!/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(pack.title + pack.subtitle), `Pack ${pack.id} title Hangul typo`)
+  for (const c of pack.cards) {
+    assert.ok(!/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(c.ja), `Pack ${pack.id} ja Hangul typo: ${c.ja}`)
+  }
+}
+
 console.log(
-  'SRS scheduler, 6-item placement test, 180 pattern drills, 6 special packs (42 verified audio refs), backup, and kana policy OK'
+  'All checks passed: SRS, Placement, 180 Drills, 6 Specials (18 JP guides + 42 KO clips), Waveform, Search, Streak & Backup OK'
 )

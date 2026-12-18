@@ -161,7 +161,7 @@ export function DrillStage({ lesson, voice, done }: Props) {
                   <Volume2 size={19} />
                   お手本をもう一度聞く
                 </button>
-                <Recorder key={`drill-${lesson.no}-${index}`} voice={voice} />
+                <Recorder key={`drill-${lesson.no}-${index}`} voice={voice} modelKey={round.audioKey} />
               </div>
             </div>
           )}

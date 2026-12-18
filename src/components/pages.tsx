@@ -1,8 +1,10 @@
 import { resumeStudy, stages } from '../shared/progress/study-position'
 import { BackupPanel, type ProgressControls } from '../shared/progress/backup-panel'
+import type { StreakSummary } from '../shared/progress/streak'
 import { OfflineAudio } from '../shared/audio/offline-audio'
+import { InstallGuide } from '../shared/ui/install-guide'
 import { useState } from 'react'
-import { BookOpen, Check, ChevronRight, Compass, List, Play, Puzzle, Sparkles, Sun, X } from 'lucide-react'
+import { BookOpen, Check, ChevronRight, Compass, Flame, List, Play, Puzzle, Sparkles, Sun, X } from 'lucide-react'
 import { courses, digits, unitHeading } from '../data/catalog'
 import { lessons } from '../data/course'
 import { Picture } from '../features/puzzle/puzzle-art'
@@ -34,7 +36,31 @@ export function SrsBanner({dueCount}:{dueCount:number}){
   </a>
 }
 
-export function Dashboard({finished,dueCount,specialDone=0}:{finished:number[];dueCount:number;specialDone?:number}){
+function StreakCard({streak}:{streak:StreakSummary}){
+  return <section className="streak-bar" aria-label="連続学習スタンプ">
+    <div className="streak-left">
+      <span className={'streak-fire'+(streak.current>0?' active':'')}>
+        <Flame size={22} fill={streak.current>0?'currentColor':'none'}/>
+      </span>
+      <div>
+        <b>{streak.current>0?`連続学習 ${streak.current}日目`:'今日から学習スタート！'}</b>
+        <small>{streak.studiedToday?'今日の学習スタンプを獲得しました！':streak.current>0?'今日も1レッスン進めて記録を伸ばしましょう':'1課クリアまたは3分復習でスタンプが押されます'}</small>
+      </div>
+    </div>
+    <div className="streak-stamps" aria-label="直近7日間の学習記録">
+      {streak.recent7.map(d=>(
+        <div key={d.date} className={'stamp-day'+(d.done?' done':'')+(d.isToday?' today':'')}>
+          <small>{d.isToday?'今日':d.label}</small>
+          <span className="stamp-dot" aria-label={d.date+(d.done?' 学習済み':' 未学習')}>
+            <Check size={14} strokeWidth={3}/>
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+}
+
+export function Dashboard({finished,dueCount,specialDone=0,streak}:{finished:number[];dueCount:number;specialDone?:number;streak:StreakSummary}){
   const resume=resumeStudy(finished)
   const next=lessons.find(item=>!finished.includes(item.no))
   const current=resume?.no??next?.no??lessons[0].no
@@ -44,6 +70,7 @@ export function Dashboard({finished,dueCount,specialDone=0}:{finished:number[];d
   const action=resume?'続きから学ぶ':!next?'もう一度学ぶ':finished.length?'次のレッスンへ':'レッスンを始める'
   const showPlacement=!finished.length && !resume
   return <>
+    <StreakCard streak={streak}/>
     <SrsBanner dueCount={dueCount}/>
     <section className="welcome" aria-labelledby="home-lesson">
       <div className="scenery"/>
@@ -104,6 +131,7 @@ export function Dashboard({finished,dueCount,specialDone=0}:{finished:number[];d
         <a href="#playground"><Picture motif="butterfly"/><div><b>ハングル広場</b><small>自由に文字を組み立てる</small></div><ChevronRight size={18}/></a>
       </div>
     </section>
+    <InstallGuide/>
   </>
 }
 
@@ -141,7 +169,12 @@ export function CourseIndex({finished,backup}:Progress & {backup:ProgressControl
       <ChevronRight size={18}/>
     </a>
     <OfflineAudio/>
+    <InstallGuide compact/>
     <BackupPanel {...backup}/>
+    <details className="privacy-note">
+      <summary>プライバシーとデータ保護について</summary>
+      <p>発音練習で録音した音声は、お使いの端末のメモリ内だけで比較・再生され、外部サーバーへ送信・保存されることは一切ありません。学習記録やブックマークはこのブラウザ内に安全に保管され、上のバックアップ機能でいつでもファイルとして持ち出せます。</p>
+    </details>
   </section>
 }
 

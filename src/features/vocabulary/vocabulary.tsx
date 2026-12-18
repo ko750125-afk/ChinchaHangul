@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { ArrowRight, ChevronRight, Eye, Volume2 } from 'lucide-react'
+import { ArrowRight, ChevronRight, Eye, Search, Volume2, X } from 'lucide-react'
 import { UnitTitle } from '../../shared/ui/unit-title'
 import { courses, digits } from '../../data/catalog'
 import { picture, words } from '../../data/samples'
-import { dictionary } from '../../data/course'
+import { dictionary, lessons } from '../../data/course'
 import { courseKey } from '../../shared/audio/course-key'
+import { Hear } from '../../shared/audio/hear'
 import { Flag, Sound, type Tools } from '../../shared/ui/tools'
 import { SrsBanner } from '../../components/pages'
+import { matchesBilingual, normalizeQuery, searchLessonSentences } from './vocab-search'
 
 type MaskMode = 'none' | 'ja' | 'ko'
 const maskModes: { id: MaskMode; label: string }[] = [
@@ -19,8 +21,26 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
   const [mask,setMask]=useState<MaskMode>('none')
   const [reveals,flip]=useState<number[]>([])
   const [group,select]=useState(0)
-  const added=[...dictionary.values()].filter(w=>w.id>12 && (review?tools.flagged.includes(w.id):!group||w.levels.has(group)))
-  const list=words.filter(w=>review?tools.flagged.includes(w.id):!group||Math.ceil(w.id/2)===group||dictionary.get(w.id)?.levels.has(group))
+  const [query,setQuery]=useState('')
+  const q=normalizeQuery(query)
+  const searching=!review && q.length>0
+
+  const added=[...dictionary.values()].filter(w=>
+    w.id>12 &&
+    (review
+      ? tools.flagged.includes(w.id)
+      : searching
+        ? matchesBilingual(w.ko,w.ja,'',q)
+        : !group||w.levels.has(group))
+  )
+  const list=words.filter(w=>
+    review
+      ? tools.flagged.includes(w.id)
+      : searching
+        ? matchesBilingual(w.ko,w.ja,w.answer,q)
+        : !group||Math.ceil(w.id/2)===group||dictionary.get(w.id)?.levels.has(group)
+  )
+  const sentenceHits=searching?searchLessonSentences(lessons,q,12):[]
   const total=list.length+added.length
 
   function changeMask(next:MaskMode){
@@ -51,11 +71,54 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
         <span className="unit-id">{digits(n)}</span><span><UnitTitle no={n}/></span><b>再挑戦<ChevronRight size={15}/></b>
       </a>)}
     </div>}
-    {!review && <div className="study-tiles">
+    {!review && (
+      <div className="vocab-search-bar">
+        <Search size={18} className="search-icon" />
+        <input
+          type="search"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          placeholder="韓国語・日本語で単語や例文を検索（例：予約、辛い、トイレ、예약）"
+          aria-label="韓国語・日本語で検索"
+        />
+        {query && (
+          <button type="button" className="clear-search" onClick={() => setQuery('')} aria-label="検索をクリア">
+            <X size={16} />
+          </button>
+        )}
+      </div>
+    )}
+    {!review && !searching && <div className="study-tiles">
       {['すべて',...courses.map((_,i)=>'LEVEL '+digits(i+1))].map((label,i)=>
         <button key={label} aria-pressed={i===group} onClick={()=>select(i)}>{label}</button>)}
     </div>}
-    {!list.length && !added.length && !missed.length && (!review || dueCount===0) && <div className="empty">
+    {searching && sentenceHits.length>0 && (
+      <div className="search-sentences">
+        <h2>見つかった例文・会話（{sentenceHits.length}件）</h2>
+        <div className="sentence-hit-list">
+          {sentenceHits.map(hit=>(
+            <div key={`${hit.lessonNo}-${hit.ko}`} className="study-line sentence-hit">
+              <Hear voice={tools.voice} text={hit.ko} />
+              <div>
+                <b lang="ko">{hit.ko}</b>
+                <p>{hit.ja}</p>
+              </div>
+              <a className="hit-lesson" href={`#lesson/${hit.lessonNo}/${hit.kind==='dialogue'?'dialogue':'words'}`}>
+                第{hit.lessonNo}課<ChevronRight size={14}/>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+    {searching && !total && !sentenceHits.length && (
+      <div className="empty">
+        <h2>「{query}」に一致する単語や例文が見つかりませんでした</h2>
+        <p>ひらがな・漢字・ハングルを変えて探してみてください。</p>
+        <button type="button" className="primary" onClick={()=>setQuery('')}>すべての単語を見る</button>
+      </div>
+    )}
+    {!searching && !list.length && !added.length && !missed.length && (!review || dueCount===0) && <div className="empty">
       <img alt="" src="/art/unit-4.webp" width="136"/>
       <h2>復習するカードはありません</h2><p>ブックマークや間違えた項目がここに並びます。</p>
       <a className="primary" href="#words">単語帳を開く <ArrowRight size={20}/></a>

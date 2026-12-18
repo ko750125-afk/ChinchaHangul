@@ -1,5 +1,6 @@
 import { stages } from './study-position.ts'
 import { cleanSrsMap, type SrsMap } from './srs-engine.ts'
+import { cleanStudyDays } from './streak.ts'
 
 export type SavedKind = 'lessons' | 'bookmarks' | 'missed' | 'scenes' | 'specials'
 
@@ -14,6 +15,7 @@ export type ProgressSnapshot = {
   resume: ResumeEntry | null
   srs?: SrsMap
   specials?: number[]
+  studyDays?: string[]
 }
 
 export function cleanIds(items: unknown, kind: SavedKind): number[] {
@@ -55,6 +57,7 @@ export function buildBackup(
   const lessons = cleanIds(data.lessons, 'lessons')
   const srs = data.srs ? cleanSrsMap(data.srs) : undefined
   const specials = data.specials ? cleanIds(data.specials, 'specials') : undefined
+  const studyDays = data.studyDays ? cleanStudyDays(data.studyDays) : undefined
   return {
     version: 1,
     exportedAt: now.toISOString(),
@@ -65,6 +68,7 @@ export function buildBackup(
     resume: cleanResume(data.resume, lessons),
     ...(srs && Object.keys(srs).length > 0 ? { srs } : {}),
     ...(specials && specials.length > 0 ? { specials } : {}),
+    ...(studyDays && studyDays.length > 0 ? { studyDays } : {}),
   }
 }
 
@@ -79,6 +83,7 @@ export function parseBackup(text: string): ProgressSnapshot | null {
     const lessons = cleanIds(record.lessons, 'lessons')
     const srs = record.srs ? cleanSrsMap(record.srs) : undefined
     const specials = Array.isArray(record.specials) ? cleanIds(record.specials, 'specials') : undefined
+    const studyDays = Array.isArray(record.studyDays) ? cleanStudyDays(record.studyDays) : undefined
     return {
       version: 1,
       exportedAt: typeof record.exportedAt === 'string' ? record.exportedAt : new Date().toISOString(),
@@ -89,6 +94,7 @@ export function parseBackup(text: string): ProgressSnapshot | null {
       resume: cleanResume(record.resume, lessons),
       ...(srs && Object.keys(srs).length > 0 ? { srs } : {}),
       ...(specials && specials.length > 0 ? { specials } : {}),
+      ...(studyDays && studyDays.length > 0 ? { studyDays } : {}),
     }
   } catch {
     return null

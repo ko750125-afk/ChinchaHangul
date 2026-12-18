@@ -190,7 +190,7 @@ function PackSession({
                     <Volume2 size={19} />
                     お手本「{q.modelKo}」を聞く
                   </button>
-                  <Recorder key={`sp-quiz-${pack.id}-${qIdx}`} voice={voice} />
+                  <Recorder key={`sp-quiz-${pack.id}-${qIdx}`} voice={voice} modelKey={q.audioKey} />
                 </div>
               </div>
             )}
@@ -264,7 +264,7 @@ function PackSession({
               <p className="clinic-tip">{c.tip}</p>
               <ChangeHint text={c.ko} voice={voice} />
               <div className="clinic-foot">
-                <Recorder key={`sp-card-${pack.id}-${idx}`} voice={voice} />
+                <Recorder key={`sp-card-${pack.id}-${idx}`} voice={voice} modelKey={c.audioKey} />
                 <div className="clinic-links">
                   <button
                     type="button"

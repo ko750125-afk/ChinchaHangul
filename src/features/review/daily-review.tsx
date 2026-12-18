@@ -16,9 +16,10 @@ type Props = {
   srs: SrsController
   voice: Voice
   clearMissed: (no: number) => void
+  onStudy?: () => void
 }
 
-export function DailyReview({ srs, voice, clearMissed }: Props) {
+export function DailyReview({ srs, voice, clearMissed, onStudy }: Props) {
   const [sessionIds] = useState<number[]>(() => srs.queue)
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
@@ -90,6 +91,7 @@ export function DailyReview({ srs, voice, clearMissed }: Props) {
     voice.clear()
     srs.grade(currentNo, remembered)
     if (remembered) clearMissed(currentNo)
+    onStudy?.()
     setResults([...results, { no: currentNo, ok: remembered }])
     setRevealed(false)
     setIndex(index + 1)
@@ -169,7 +171,7 @@ export function DailyReview({ srs, voice, clearMissed }: Props) {
         </div>
 
         <div className="exchange-tools">
-          <Recorder key={`srs-${currentNo}-${index}`} voice={voice} />
+          <Recorder key={`srs-${currentNo}-${index}`} voice={voice} modelKey={courseKey(reply[0])} />
         </div>
 
         {!revealed ? (
