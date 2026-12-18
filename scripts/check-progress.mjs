@@ -15,7 +15,6 @@ import {
 import { evaluatePlacement, PLACEMENT_QUESTIONS } from '../src/features/placement/placement-quiz.ts'
 import { SPECIAL_PACKS } from '../src/features/specials/specials-data.ts'
 import { matchesBilingual, searchLessonSentences } from '../src/features/vocabulary/vocab-search.ts'
-import { resolveWordArt } from '../src/features/vocabulary/word-art-spec.ts'
 import { words as sampleWords } from '../src/data/samples.ts'
 import { scenes } from '../src/features/speaking/scenes.ts'
 import { courseKey } from '../src/shared/audio/course-key.ts'
@@ -351,8 +350,8 @@ for (const s of scenes) {
 }
 
 const uniqueCards = new Map()
-for (const w of sampleWords) uniqueCards.set(`${w.ko}|${w.ja}`, w)
-const artKinds = new Set()
+for (const w of sampleWords) uniqueCards.set(`${w.ko}|${w.ja}`, { ko: w.ko, ja: w.ja, sampleId: w.id })
+let courseArtCount = 0
 for (const lesson of lessons) {
   for (const [ko] of lesson.examples) {
     assert.ok(!ko.includes('라테'), `Found obsolete 라테 in lesson ${lesson.no} example`)
@@ -365,17 +364,16 @@ for (const lesson of lessons) {
     const cardKey = `${ko}|${ja}`
     if (!uniqueCards.has(cardKey)) {
       uniqueCards.set(cardKey, { ko, ja })
-      const spec = resolveWordArt(ko, ja)
-      assert.ok(spec.kind && spec.bg.startsWith('#'), `Invalid WordArt spec for ${ko} (${ja})`)
-      artKinds.add(spec.kind)
+      const artKey = courseKey(cardKey).slice(7)
+      const webpPath = `public/art/words/${artKey}.webp`
+      assert.ok(statSync(webpPath).size > 1500, `Missing or corrupt WebP art for ${ko} (${ja}): ${webpPath}`)
+      courseArtCount++
     }
   }
 }
-assert.equal(resolveWordArt('배', '梨').kind, 'fruit')
-assert.notEqual(resolveWordArt('배', '梨').kind, resolveWordArt('배', '船').kind)
+assert.equal(courseArtCount, 329, `Expected 329 dedicated course WebP illustrations, got ${courseArtCount}`)
 assert.equal(uniqueCards.size, 341, `Expected 341 total vocabulary cards, got ${uniqueCards.size}`)
-assert.ok(artKinds.size >= 40, `Expected >= 40 distinct SVG illustration scenes, got ${artKinds.size}`)
 
 console.log(
-  `All checks passed: SRS, Placement, 180 Drills, 6 Specials, Waveform, Search, Streak, 라떼 Audio & ${uniqueCards.size} Illustrated Cards (${artKinds.size} SVG scenes + 12 WebPs) OK`
+  `All checks passed: SRS, Placement, 180 Drills, 6 Specials, Waveform, Search, Streak, 라떼 Audio & ${uniqueCards.size} Authentic WebP Illustrated Cards (12 sample + ${courseArtCount} course WebPs) OK`
 )

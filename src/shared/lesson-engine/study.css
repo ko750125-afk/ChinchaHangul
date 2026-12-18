@@ -70,8 +70,6 @@
 .new-word .picture-button{margin-top:0;min-height:0}
 .new-word .picture-button span{font-size:20px;overflow-wrap:anywhere}
 .new-word .word-model{justify-content:center;color:var(--accent);font-size:14px;min-height:43px}
-.word-art{transition:transform .16s}
-.picture-button:hover .word-art{transform:scale(1.03)}
 .vocab-header{flex-wrap:wrap}
 .vocab-search-bar{position:relative;display:flex;align-items:center;margin-bottom:15px;background:white;border:1.5px solid var(--line);border-radius:16px;padding:0 14px;box-shadow:var(--shade)}
 .vocab-search-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #25635418}
@@ -94,9 +92,6 @@
 .reveal-ko{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 12px;border-radius:16px;background:var(--soft);text-decoration:none;font-weight:750}
 .reveal-ko:hover{background:#dcece5}
 .recall-placeholder{justify-content:center;color:var(--muted);font-size:13px;min-height:42px}
-@media(max-width:620px){
- .picture-button .word-art{width:90px;height:90px}
-}
 @media(max-width:600px){
  .mask-modes{width:100%}
  .mask-modes button{flex:1;padding:7px 6px;font-size:12px;text-align:center;justify-content:center}

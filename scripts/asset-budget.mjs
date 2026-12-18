@@ -1,10 +1,11 @@
 // Decimal bytes. Keep the first offline install small even as lessons are added.
 const movie=/\.(mp4|m4v|mov|avi|mkv|webm|gif|ogv|m3u8|ts)$/i
 const guides=/^\/guides\//
+const wordArt=/^\/art\/words\/.*\.webp$/
 const typefaces=/\/noto-sans-(jp|kr)-.*\.woff2$/i
 
 export function installAsset(path,demos){
-  if (guides.test(path) || typefaces.test(path))return false
+  if (guides.test(path) || wordArt.test(path) || typefaces.test(path))return false
   return !path.startsWith('/voice/') || demos.includes(path)
 }
 

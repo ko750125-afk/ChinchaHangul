@@ -1,0 +1,2808 @@
+[
+  {
+    "sheet_id": "gouache_01",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 1,
+        "ko": "고기",
+        "ja": "肉",
+        "key": "11m70zy",
+        "style": "G",
+        "desc": "a single juicy cut of marbled raw Korean BBQ beef steak on a small white ceramic plate"
+      },
+      {
+        "no": 2,
+        "ko": "오이",
+        "ja": "きゅうり",
+        "key": "17e60g9",
+        "style": "G",
+        "desc": "two fresh crisp green cucumbers, one whole and one with two diagonal slices beside it"
+      },
+      {
+        "no": 2,
+        "ko": "우유",
+        "ja": "牛乳",
+        "key": "jl3c7l",
+        "style": "G",
+        "desc": "a cute pastel blue and white gable-top milk carton next to a small half-full glass of milk"
+      },
+      {
+        "no": 2,
+        "ko": "으뜸",
+        "ja": "一番・最高",
+        "key": "1mwu4wy",
+        "style": "G",
+        "desc": "a shiny golden first-place trophy cup with a star emblem on the front and tiny sparkles"
+      },
+      {
+        "no": 2,
+        "ko": "이",
+        "ja": "歯",
+        "key": "gtzz9i",
+        "style": "G",
+        "desc": "one cute clean shiny white molar tooth with a tiny sparkle on top"
+      },
+      {
+        "no": 3,
+        "ko": "야구",
+        "ja": "野球",
+        "key": "pyn3ck",
+        "style": "G",
+        "desc": "a wooden baseball bat crossed with a white leather baseball with red stitching and a brown mitt"
+      },
+      {
+        "no": 4,
+        "ko": "가구",
+        "ja": "家具",
+        "key": "3a9dc4",
+        "style": "G",
+        "desc": "a miniature cozy wooden chest of drawers beside a matching warm oak armchair"
+      },
+      {
+        "no": 4,
+        "ko": "다리",
+        "ja": "橋・脚",
+        "key": "1pl5bix",
+        "style": "G",
+        "desc": "a charming small stone arch bridge over a tiny patch of blue water"
+      },
+      {
+        "no": 4,
+        "ko": "라디오",
+        "ja": "ラジオ",
+        "key": "1d9su8q",
+        "style": "G",
+        "desc": "a retro mint-green and cream tabletop radio with round dials and silver antenna"
+      },
+      {
+        "no": 4,
+        "ko": "마루",
+        "ja": "板の間",
+        "key": "1cr1nqf",
+        "style": "G",
+        "desc": "polished warm honey-brown traditional Korean wooden floorboards (maru) perspective tile"
+      },
+      {
+        "no": 5,
+        "ko": "바다",
+        "ja": "海",
+        "key": "153opl0",
+        "style": "G",
+        "desc": "gentle turquoise ocean waves with white seafoam crest and a small seashell in front"
+      },
+      {
+        "no": 5,
+        "ko": "사자",
+        "ja": "ライオン",
+        "key": "ff43u1",
+        "style": "G",
+        "desc": "a cute friendly golden lion cub sitting proudly with a fluffy amber mane"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_02",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 5,
+        "ko": "자두",
+        "ja": "すもも",
+        "key": "ohkc9e",
+        "style": "G",
+        "desc": "two ripe ruby-purple plums with a fresh green leaf and creamy highlight"
+      },
+      {
+        "no": 5,
+        "ko": "하루",
+        "ja": "一日",
+        "key": "16u20sk",
+        "style": "G",
+        "desc": "a cute tear-off desk calendar page showing a bright sun and moon cycle for one full day"
+      },
+      {
+        "no": 6,
+        "ko": "두부",
+        "ja": "豆腐",
+        "key": "1gwrp4d",
+        "style": "G",
+        "desc": "a square block of soft creamy white tofu on a small blue-rimmed ceramic dish with a green garnish"
+      },
+      {
+        "no": 6,
+        "ko": "구이",
+        "ja": "焼き物",
+        "key": "18mer3f",
+        "style": "G",
+        "desc": "a golden grilled fish with appetizing char marks on a rectangular ceramic platter"
+      },
+      {
+        "no": 6,
+        "ko": "고기구이",
+        "ja": "焼き肉",
+        "key": "xdycmr",
+        "style": "G",
+        "desc": "sizzling grilled Korean BBQ beef slices cooking on a small round tabletop grill"
+      },
+      {
+        "no": 6,
+        "ko": "바나나",
+        "ja": "バナナ",
+        "key": "f3idyn",
+        "style": "G",
+        "desc": "a cheerful bunch of three ripe golden yellow bananas"
+      },
+      {
+        "no": 7,
+        "ko": "카드",
+        "ja": "カード",
+        "key": "1b6vv6n",
+        "style": "G",
+        "desc": "a sleek pastel mint credit payment card with a small golden IC chip"
+      },
+      {
+        "no": 7,
+        "ko": "택시",
+        "ja": "タクシー",
+        "key": "ikh8rx",
+        "style": "G",
+        "desc": "a cute orange-yellow Seoul taxi cab with a small roof lantern sign, 3/4 angle"
+      },
+      {
+        "no": 7,
+        "ko": "파",
+        "ja": "ねぎ",
+        "key": "1o9lynm",
+        "style": "G",
+        "desc": "two fresh green scallions (spring onions) with white roots and crisp green stalks"
+      },
+      {
+        "no": 7,
+        "ko": "차",
+        "ja": "お茶・車",
+        "key": "l5i9q8",
+        "style": "G",
+        "desc": "a warm ceramic teacup of amber tea beside a cute miniature pastel blue car"
+      },
+      {
+        "no": 8,
+        "ko": "꼬리",
+        "ja": "しっぽ",
+        "key": "j07qqw",
+        "style": "G",
+        "desc": "a cute curved striped fluffy animal tail swishing playfully"
+      },
+      {
+        "no": 8,
+        "ko": "달",
+        "ja": "月",
+        "key": "1s0i31j",
+        "style": "G",
+        "desc": "a glowing butter-yellow crescent moon with two tiny twinkling stars"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_03",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 8,
+        "ko": "빵",
+        "ja": "パン",
+        "key": "1o9gbuc",
+        "style": "G",
+        "desc": "a plump golden-baked brioche bread loaf and a flaky croissant on a wooden board"
+      },
+      {
+        "no": 8,
+        "ko": "싸다",
+        "ja": "安い",
+        "key": "7oa9wy",
+        "style": "G",
+        "desc": "a cheerful coral-pink price tag with a downward arrow indicating a bargain low price"
+      },
+      {
+        "no": 8,
+        "ko": "짜다",
+        "ja": "しょっぱい",
+        "key": "f39eoz",
+        "style": "G",
+        "desc": "a classic glass salt shaker tipping out tiny white salt crystals onto a pinch dish"
+      },
+      {
+        "no": 9,
+        "ko": "배",
+        "ja": "梨",
+        "key": "1w258z",
+        "style": "G",
+        "desc": "one round golden-brown Korean Asian pear whole beside a crisp white sliced wedge"
+      },
+      {
+        "no": 9,
+        "ko": "새",
+        "ja": "鳥",
+        "key": "1hlsllo",
+        "style": "G",
+        "desc": "a cute plump sky-blue songbird perched on a tiny twig"
+      },
+      {
+        "no": 9,
+        "ko": "예매",
+        "ja": "前売り券の予約",
+        "key": "j2j050",
+        "style": "G",
+        "desc": "two pastel concert/movie advance tickets overlapped with a tiny calendar checkmark"
+      },
+      {
+        "no": 10,
+        "ko": "과자",
+        "ja": "お菓子",
+        "key": "8f3w78",
+        "style": "G",
+        "desc": "an assortment of cute butter cookies, a macaron, and a star biscuit"
+      },
+      {
+        "no": 10,
+        "ko": "외국",
+        "ja": "外国",
+        "key": "2cl647",
+        "style": "G",
+        "desc": "a colorful pastel tabletop globe showing continents and a tiny paper airplane orbiting it"
+      },
+      {
+        "no": 10,
+        "ko": "웨딩드레스",
+        "ja": "ウェディングドレス",
+        "key": "7w4lcw",
+        "style": "G",
+        "desc": "an elegant pure white ruffled wedding dress displayed on a wooden dressmaker mannequin"
+      },
+      {
+        "no": 10,
+        "ko": "위",
+        "ja": "上",
+        "key": "13s7pzp",
+        "style": "G",
+        "desc": "a cute red apple sitting right ON TOP OF a small wooden box with a soft upward arrow"
+      },
+      {
+        "no": 10,
+        "ko": "의자",
+        "ja": "椅子",
+        "key": "2womem",
+        "style": "G",
+        "desc": "a cozy warm light-oak wooden dining chair at a 3/4 angle"
+      },
+      {
+        "no": 11,
+        "ko": "무",
+        "ja": "大根",
+        "key": "1gxyw4l",
+        "style": "G",
+        "desc": "a plump crisp white Korean radish (mu) with pale green top and fresh leafy greens"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_04",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 11,
+        "ko": "밤",
+        "ja": "夜",
+        "key": "xkmhxv",
+        "style": "G",
+        "desc": "a peaceful deep indigo night sky cloud vignette with a glowing yellow moon and stars"
+      },
+      {
+        "no": 11,
+        "ko": "방",
+        "ja": "部屋",
+        "key": "10vbjip",
+        "style": "G",
+        "desc": "a cute miniature cutaway cozy bedroom with a tidy bed, rug, and small lamp"
+      },
+      {
+        "no": 12,
+        "ko": "산",
+        "ja": "山",
+        "key": "ym5348",
+        "style": "G",
+        "desc": "two lush green layered mountain peaks with a tiny snow cap and white cloud"
+      },
+      {
+        "no": 12,
+        "ko": "삼",
+        "ja": "三",
+        "key": "1gy3rac",
+        "style": "G",
+        "desc": "three colorful pastel wooden number blocks stacked neatly showing 3 dots / three acorns"
+      },
+      {
+        "no": 12,
+        "ko": "상",
+        "ja": "賞",
+        "key": "1j7b8wa",
+        "style": "G",
+        "desc": "a prestigious gold award medal with a red-and-blue ribbon"
+      },
+      {
+        "no": 12,
+        "ko": "살",
+        "ja": "歳",
+        "key": "1md75i2",
+        "style": "G",
+        "desc": "a cute pastel birthday cupcake topped with lit striped birthday candles"
+      },
+      {
+        "no": 13,
+        "ko": "국",
+        "ja": "スープ",
+        "key": "1834ggq",
+        "style": "G",
+        "desc": "a traditional Korean earthenware bowl of warm clear soup with tofu and green onion"
+      },
+      {
+        "no": 13,
+        "ko": "밖",
+        "ja": "外",
+        "key": "13qs0bf",
+        "style": "G",
+        "desc": "an open wooden house doorway looking out onto green grass and bright blue sky outside"
+      },
+      {
+        "no": 13,
+        "ko": "부엌",
+        "ja": "台所",
+        "key": "z3rbr",
+        "style": "G",
+        "desc": "a charming miniature kitchen stove with a copper kettle and hanging wooden utensils"
+      },
+      {
+        "no": 13,
+        "ko": "옷",
+        "ja": "服",
+        "key": "1k5zk21",
+        "style": "G",
+        "desc": "a cozy pastel mint knit cardigan sweater hanging neatly on a wooden hanger"
+      },
+      {
+        "no": 13,
+        "ko": "꽃",
+        "ja": "花",
+        "key": "g5fnxd",
+        "style": "G",
+        "desc": "a small bouquet of three cheerful coral-pink and yellow spring flowers tied with twine"
+      },
+      {
+        "no": 13,
+        "ko": "밭",
+        "ja": "畑",
+        "key": "hjev6v",
+        "style": "G",
+        "desc": "a neat little garden patch of rich brown soil rows with tiny green vegetable sprouts"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_05",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 13,
+        "ko": "밥",
+        "ja": "ご飯",
+        "key": "1yep1rx",
+        "style": "G",
+        "desc": "a fluffy mound of steamed white rice in a pastel blue ceramic bowl with wooden chopsticks"
+      },
+      {
+        "no": 13,
+        "ko": "앞",
+        "ja": "前",
+        "key": "1wbl1ry",
+        "style": "G",
+        "desc": "a cute red toy ball placed directly IN FRONT OF a pastel wooden cube"
+      },
+      {
+        "no": 14,
+        "ko": "닭",
+        "ja": "鶏",
+        "key": "1mlyyk9",
+        "style": "G",
+        "desc": "a plump friendly cream-and-amber hen chicken with a red comb"
+      },
+      {
+        "no": 14,
+        "ko": "여덟",
+        "ja": "八つ",
+        "key": "1fbjxvz",
+        "style": "G",
+        "desc": "eight colorful pastel marbles/macarons arranged neatly in two rows of four"
+      },
+      {
+        "no": 14,
+        "ko": "넓다",
+        "ja": "広い",
+        "key": "1lkj325",
+        "style": "G",
+        "desc": "a wide open green meadow stretching broadly between two tiny trees on the far edges"
+      },
+      {
+        "no": 14,
+        "ko": "값",
+        "ja": "値段",
+        "key": "1585ptk",
+        "style": "G",
+        "desc": "a cream kraft paper price tag tied with brown string and a shiny gold coin beside it"
+      },
+      {
+        "no": 15,
+        "ko": "커피",
+        "ja": "コーヒー",
+        "key": "26ck8a",
+        "style": "G",
+        "desc": "a ceramic cafe mug of rich dark roasted coffee on a saucer with a few coffee beans"
+      },
+      {
+        "no": 15,
+        "ko": "글",
+        "ja": "文章",
+        "key": "117bxf2",
+        "style": "G",
+        "desc": "a cream fountain pen resting beside a lined sheet of paper with neat decorative ink lines"
+      },
+      {
+        "no": 15,
+        "ko": "굴",
+        "ja": "洞窟",
+        "key": "1k52u9u",
+        "style": "G",
+        "desc": "a rocky stone cave entrance nestled in a mossy hillside"
+      },
+      {
+        "no": 16,
+        "ko": "탈",
+        "ja": "仮面",
+        "key": "yxvsgt",
+        "style": "G",
+        "desc": "a traditional friendly smiling Korean wooden Hahoe folk mask with warm wood grain"
+      },
+      {
+        "no": 16,
+        "ko": "불",
+        "ja": "火",
+        "key": "12hd826",
+        "style": "G",
+        "desc": "a cozy crackling campfire with warm orange and golden flames over crossed logs"
+      },
+      {
+        "no": 16,
+        "ko": "풀",
+        "ja": "草",
+        "key": "1vypueo",
+        "style": "G",
+        "desc": "a lush tuft of fresh green meadow grass blades with morning dewdrops"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_06",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 16,
+        "ko": "뿔",
+        "ja": "角",
+        "key": "vx3kdp",
+        "style": "G",
+        "desc": "a pair of curved ivory-tan deer antlers / horns"
+      },
+      {
+        "no": 17,
+        "ko": "옷이",
+        "ja": "服が",
+        "key": "1fzc0jz",
+        "style": "G",
+        "desc": "a neatly folded sky-blue shirt and coral sweater stacked together"
+      },
+      {
+        "no": 17,
+        "ko": "값이",
+        "ja": "値段が",
+        "key": "1jbwufm",
+        "style": "G",
+        "desc": "two pastel shopping tags attached to a small gift bag with coins"
+      },
+      {
+        "no": 18,
+        "ko": "국물",
+        "ja": "スープ・汁",
+        "key": "334kk2",
+        "style": "G",
+        "desc": "a wooden ladle scooping rich golden broth from a ceramic soup bowl with steam"
+      },
+      {
+        "no": 18,
+        "ko": "설날",
+        "ja": "旧正月",
+        "key": "kqb3e3",
+        "style": "G",
+        "desc": "a festive Korean Lunar New Year bowl of tteokguk rice-cake soup beside a colorful bokjumeoni lucky pouch"
+      },
+      {
+        "no": 18,
+        "ko": "연락",
+        "ja": "連絡",
+        "key": "s92mq",
+        "style": "G",
+        "desc": "a pastel smartphone displaying an incoming message envelope notification chime"
+      },
+      {
+        "no": 18,
+        "ko": "신림",
+        "ja": "新林（地名）",
+        "key": "q61yfs",
+        "style": "G",
+        "desc": "a green Seoul subway line 2 station platform arch sign motif with a mini train nose, no text"
+      },
+      {
+        "no": 18,
+        "ko": "종로",
+        "ja": "鍾路（地名）",
+        "key": "eys1s5",
+        "style": "G",
+        "desc": "a traditional Korean tiled-roof Jongno bell pavilion (Bosingak style) miniature"
+      },
+      {
+        "no": 19,
+        "ko": "학교",
+        "ja": "学校",
+        "key": "307nvd",
+        "style": "G",
+        "desc": "a charming two-story brick schoolhouse with a clock on the gable and green trees"
+      },
+      {
+        "no": 19,
+        "ko": "국밥",
+        "ja": "クッパ",
+        "key": "94xgdq",
+        "style": "G",
+        "desc": "a bubbling black clay ttukbaegi pot of hearty Korean rice soup (gukbap) on a trivet"
+      },
+      {
+        "no": 19,
+        "ko": "잡지",
+        "ja": "雑誌",
+        "key": "1ctyswl",
+        "style": "G",
+        "desc": "two glossy colorful fashion and travel illustrated magazines fanned out, no text"
+      },
+      {
+        "no": 19,
+        "ko": "옷장",
+        "ja": "クローゼット",
+        "key": "1l5pffg",
+        "style": "G",
+        "desc": "a warm wooden double-door wardrobe closet slightly ajar showing pastel clothes on hangers"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_07",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 19,
+        "ko": "축하",
+        "ja": "お祝い",
+        "key": "152n8e3",
+        "style": "G",
+        "desc": "a festive party popper bursting colorful pastel confetti ribbons and stars"
+      },
+      {
+        "no": 20,
+        "ko": "해돋이",
+        "ja": "日の出",
+        "key": "1ck70r7",
+        "style": "G",
+        "desc": "a radiant golden sun rising above calm blue ocean horizon with peach morning glow"
+      },
+      {
+        "no": 20,
+        "ko": "닫히다",
+        "ja": "閉まる",
+        "key": "1pogjdq",
+        "style": "G",
+        "desc": "sliding elevator or train doors closing together with tiny inward motion lines"
+      },
+      {
+        "no": 20,
+        "ko": "많이",
+        "ja": "たくさん",
+        "key": "hpox33",
+        "style": "G",
+        "desc": "an overflowing woven basket piled high with colorful apples, oranges, and berries"
+      },
+      {
+        "no": 22,
+        "ko": "책",
+        "ja": "本",
+        "key": "aqsa4o",
+        "style": "G",
+        "desc": "a thick hardcover storybook with a coral cover, cream pages, and a gold ribbon bookmark"
+      },
+      {
+        "no": 23,
+        "ko": "이름",
+        "ja": "名前",
+        "key": "m8ef3x",
+        "style": "G",
+        "desc": "a cute pastel clip-on name badge holder with a smiley star emblem, no letters"
+      },
+      {
+        "no": 23,
+        "ko": "고향",
+        "ja": "故郷",
+        "key": "1b03vay",
+        "style": "G",
+        "desc": "a peaceful countryside cottage nestled among rolling green hills and a winding path"
+      },
+      {
+        "no": 23,
+        "ko": "일본",
+        "ja": "日本",
+        "key": "1aiwhqe",
+        "style": "G",
+        "desc": "snow-capped Mount Fuji framed by pink sakura cherry blossoms and a red torii gate"
+      },
+      {
+        "no": 24,
+        "ko": "처음",
+        "ja": "初めて",
+        "key": "12kmfqp",
+        "style": "G",
+        "desc": "a fresh green sprout emerging from soil beside a sparkling gold star"
+      },
+      {
+        "no": 24,
+        "ko": "입구",
+        "ja": "入口",
+        "key": "biiou4",
+        "style": "G",
+        "desc": "a welcoming archway entrance door open inward with a green arrow pointing inside"
+      },
+      {
+        "no": 24,
+        "ko": "출구",
+        "ja": "出口",
+        "key": "9b5dkw",
+        "style": "G",
+        "desc": "an open exit door with a friendly green running-figure exit sign motif and outward arrow"
+      },
+      {
+        "no": 25,
+        "ko": "매표소",
+        "ja": "切符売り場",
+        "key": "1ohrld4",
+        "style": "G",
+        "desc": "a cute retro wooden ticket booth window with two colorful paper tickets on the counter"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_08",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 25,
+        "ko": "어제",
+        "ja": "昨日",
+        "key": "6h41vg",
+        "style": "G",
+        "desc": "a desk calendar with a curved backward arrow pointing to the peeled-back previous day page"
+      },
+      {
+        "no": 26,
+        "ko": "오늘",
+        "ja": "今日",
+        "key": "qineu",
+        "style": "G",
+        "desc": "a bright desk calendar with a red circle highlighting the current front page and sparkles"
+      },
+      {
+        "no": 26,
+        "ko": "월요일",
+        "ja": "月曜日",
+        "key": "1tcwf3g",
+        "style": "G",
+        "desc": "a cute weekly planner open to the very first left column highlighted with a crescent moon icon"
+      },
+      {
+        "no": 26,
+        "ko": "녹차",
+        "ja": "緑茶",
+        "key": "u99t3b",
+        "style": "G",
+        "desc": "a clear glass teapot steeped with fresh green tea leaves beside a small cup of jade green tea"
+      },
+      {
+        "no": 26,
+        "ko": "작년",
+        "ja": "去年",
+        "key": "1g8yeg3",
+        "style": "G",
+        "desc": "a bound stack of last year's photo album and rolled calendar tied with ribbon"
+      },
+      {
+        "no": 26,
+        "ko": "카페",
+        "ja": "カフェ",
+        "key": "ewk5l8",
+        "style": "G",
+        "desc": "a charming European-Korean street cafe storefront with a striped awning and outdoor bistro table"
+      },
+      {
+        "no": 27,
+        "ko": "모자",
+        "ja": "帽子",
+        "key": "8z135y",
+        "style": "G",
+        "desc": "a stylish woven straw sun hat with a navy ribbon band and a pastel baseball cap"
+      },
+      {
+        "no": 28,
+        "ko": "누구",
+        "ja": "誰",
+        "key": "1hemjex",
+        "style": "G",
+        "desc": "a pastel portrait frame containing a friendly mystery silhouette and a soft question mark"
+      },
+      {
+        "no": 28,
+        "ko": "언제",
+        "ja": "いつ",
+        "key": "1j0cd9j",
+        "style": "G",
+        "desc": "a pastel mint alarm clock and small calendar paired with a floating coral question mark"
+      },
+      {
+        "no": 28,
+        "ko": "역",
+        "ja": "駅",
+        "key": "12vi97v",
+        "style": "G",
+        "desc": "a modern train station building facade with a clock tower and train platform canopy"
+      },
+      {
+        "no": 28,
+        "ko": "공항",
+        "ja": "空港",
+        "key": "qbnluy",
+        "style": "G",
+        "desc": "an airport control tower beside a cute pastel white-and-blue passenger airplane"
+      },
+      {
+        "no": 29,
+        "ko": "지갑",
+        "ja": "財布",
+        "key": "1xdnkha",
+        "style": "G",
+        "desc": "a stitched warm brown leather bifold wallet slightly open showing pastel cards inside"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_09",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 29,
+        "ko": "시간",
+        "ja": "時間",
+        "key": "1axr0o0",
+        "style": "G",
+        "desc": "a wooden hourglass with golden sand beside a classic pocket watch"
+      },
+      {
+        "no": 29,
+        "ko": "화장실",
+        "ja": "トイレ",
+        "key": "1mpbk8e",
+        "style": "G",
+        "desc": "a clean pastel blue-and-coral restroom door plaque showing polite male and female washroom icons"
+      },
+      {
+        "no": 29,
+        "ko": "현금",
+        "ja": "現金",
+        "key": "1s98eji",
+        "style": "G",
+        "desc": "a neat stack of pastel green paper banknotes fanned with three shiny coins"
+      },
+      {
+        "no": 31,
+        "ko": "작다",
+        "ja": "小さい",
+        "key": "co4v4g",
+        "style": "G",
+        "desc": "a tiny miniature teacup placed beside a large mug to highlight the tiny small cup"
+      },
+      {
+        "no": 33,
+        "ko": "크다",
+        "ja": "大きい",
+        "key": "1f02qx1",
+        "style": "G",
+        "desc": "a giant oversized plush teddy bear sitting next to a tiny wooden block to show big size"
+      },
+      {
+        "no": 33,
+        "ko": "길다",
+        "ja": "長い",
+        "key": "e6wqxg",
+        "style": "G",
+        "desc": "a long cozy knitted striped winter scarf stretched out gracefully"
+      },
+      {
+        "no": 33,
+        "ko": "비싸다",
+        "ja": "高い（値段）",
+        "key": "xqcdif",
+        "style": "G",
+        "desc": "a sparkling diamond ring in a velvet box with a stack of many gold coins"
+      },
+      {
+        "no": 33,
+        "ko": "좋다",
+        "ja": "良い・好きだ",
+        "key": "1odxh98",
+        "style": "G",
+        "desc": "a plump glowing coral-pink heart cushion surrounded by golden star sparkles"
+      },
+      {
+        "no": 34,
+        "ko": "시작하다",
+        "ja": "始まる・始める",
+        "key": "1s4amue",
+        "style": "G",
+        "desc": "a bright coral play-button clapperboard / starting whistle with celebratory sparkles"
+      },
+      {
+        "no": 34,
+        "ko": "점심",
+        "ja": "昼食",
+        "key": "1lrg4lu",
+        "style": "G",
+        "desc": "a colorful Korean-Japanese bento lunchbox filled with rice, rolled egg, and veggies under noon sun"
+      },
+      {
+        "no": 34,
+        "ko": "날씨",
+        "ja": "天気",
+        "key": "1k4g7qb",
+        "style": "G",
+        "desc": "a cheerful golden sun peeking from behind a fluffy white cloud with a tiny rainbow"
+      },
+      {
+        "no": 34,
+        "ko": "수업",
+        "ja": "授業",
+        "key": "gk3e8d",
+        "style": "G",
+        "desc": "a wooden classroom desk and green chalkboard with geometric drawings and a pointer"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_10",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 35,
+        "ko": "창가",
+        "ja": "窓際",
+        "key": "14ezpeq",
+        "style": "G",
+        "desc": "a sunny wooden café window seat with a potted plant and warm light streaming through"
+      },
+      {
+        "no": 35,
+        "ko": "김밥",
+        "ja": "キンパ",
+        "key": "1hmjdwl",
+        "style": "G",
+        "desc": "a bamboo plate of sliced Korean kimbap seaweed rice rolls showing colorful fillings"
+      },
+      {
+        "no": 36,
+        "ko": "되다",
+        "ja": "なる",
+        "key": "1wnrm7g",
+        "style": "G",
+        "desc": "a magical transformation vignette: a tiny cocoon beside a newly emerged colorful butterfly"
+      },
+      {
+        "no": 37,
+        "ko": "과일",
+        "ja": "果物",
+        "key": "1p6mf38",
+        "style": "G",
+        "desc": "a woven bowl of assorted fresh fruits: red apple, orange, purple grapes, and strawberries"
+      },
+      {
+        "no": 37,
+        "ko": "사진",
+        "ja": "写真",
+        "key": "1p1hj0z",
+        "style": "G",
+        "desc": "two instant polaroid-style framed landscape photos overlapping beside a vintage camera"
+      },
+      {
+        "no": 37,
+        "ko": "편지",
+        "ja": "手紙",
+        "key": "1l3h8rv",
+        "style": "G",
+        "desc": "a cream paper envelope sealed with a red wax heart stamp and a fountain pen"
+      },
+      {
+        "no": 37,
+        "ko": "선물",
+        "ja": "プレゼント",
+        "key": "1azfuyb",
+        "style": "G",
+        "desc": "a pastel coral gift box tied with a satin mint bow ribbon"
+      },
+      {
+        "no": 37,
+        "ko": "보내다",
+        "ja": "送る",
+        "key": "r64pi5",
+        "style": "G",
+        "desc": "a cute red postbox with a winged airmail envelope flying outward"
+      },
+      {
+        "no": 38,
+        "ko": "회사",
+        "ja": "会社",
+        "key": "e72hmf",
+        "style": "G",
+        "desc": "a modern glass-and-stone office building tower with neat windows and trees at the entrance"
+      },
+      {
+        "no": 38,
+        "ko": "도서관",
+        "ja": "図書館",
+        "key": "wx218m",
+        "style": "G",
+        "desc": "tall wooden library bookshelves filled with colorful book spines and a reading lamp"
+      },
+      {
+        "no": 38,
+        "ko": "지하철",
+        "ja": "地下鉄",
+        "key": "170pjho",
+        "style": "G",
+        "desc": "a sleek silver-and-emerald Seoul metropolitan subway train emerging at a platform"
+      },
+      {
+        "no": 38,
+        "ko": "버스",
+        "ja": "バス",
+        "key": "uod0o",
+        "style": "G",
+        "desc": "a friendly pastel blue city transit bus with large windows at a 3/4 angle"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_11",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 38,
+        "ko": "왼쪽",
+        "ja": "左",
+        "key": "jrxs78",
+        "style": "G",
+        "desc": "a wooden signpost with a bold mint arrow pointing squarely to the LEFT"
+      },
+      {
+        "no": 38,
+        "ko": "오른쪽",
+        "ja": "右",
+        "key": "e6wawx",
+        "style": "G",
+        "desc": "a wooden signpost with a bold coral arrow pointing squarely to the RIGHT"
+      },
+      {
+        "no": 39,
+        "ko": "술",
+        "ja": "お酒",
+        "key": "16eg3b5",
+        "style": "G",
+        "desc": "an iconic green Korean soju bottle beside two small clear shot glasses"
+      },
+      {
+        "no": 39,
+        "ko": "맵다",
+        "ja": "辛い",
+        "key": "1t8o7gf",
+        "style": "G",
+        "desc": "two glossy bright red Korean chili peppers with tiny fiery orange flame sparks"
+      },
+      {
+        "no": 39,
+        "ko": "복잡하다",
+        "ja": "複雑だ・混雑している",
+        "key": "q611b4",
+        "style": "G",
+        "desc": "a bustling colorful tangled maze of miniature toy cars and intersecting roadways"
+      },
+      {
+        "no": 39,
+        "ko": "잠",
+        "ja": "眠り",
+        "key": "1njonb7",
+        "style": "G",
+        "desc": "a fluffy pastel lavender pillow with a sleeping mask and floating golden Z-like dream bubbles"
+      },
+      {
+        "no": 40,
+        "ko": "아침",
+        "ja": "朝",
+        "key": "l8qwzy",
+        "style": "G",
+        "desc": "a cheerful morning rooster weathervane silhouette beside a steaming breakfast mug and rising sun"
+      },
+      {
+        "no": 40,
+        "ko": "오후",
+        "ja": "午後",
+        "key": "kc54tr",
+        "style": "G",
+        "desc": "a warm afternoon wall clock at 2:00 with golden daylight sunbeams and a teacup"
+      },
+      {
+        "no": 40,
+        "ko": "저녁",
+        "ja": "夕方・夜",
+        "key": "dcsbub",
+        "style": "G",
+        "desc": "a warm twilight sunset sky gradient over cozy lit house windows"
+      },
+      {
+        "no": 40,
+        "ko": "어젯밤",
+        "ja": "昨夜",
+        "key": "1h1op7c",
+        "style": "G",
+        "desc": "a cozy bedside night lamp glowing beside a window showing a starry crescent moon"
+      },
+      {
+        "no": 40,
+        "ko": "공원",
+        "ja": "公園",
+        "key": "1yiicvi",
+        "style": "G",
+        "desc": "a lovely green city park vignette with a wooden bench, lamp post, and leafy trees"
+      },
+      {
+        "no": 40,
+        "ko": "냉면",
+        "ja": "冷麺",
+        "key": "1o7sizt",
+        "style": "G",
+        "desc": "a stainless steel bowl of chilled Korean naengmyeon buckwheat noodles topped with half a boiled egg and cucumber"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_12",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 41,
+        "ko": "번호",
+        "ja": "番号",
+        "key": "liiv7o",
+        "style": "G",
+        "desc": "a vintage rotary keypad / pastel ticket dispenser queue tag with three colorful buttons, no text"
+      },
+      {
+        "no": 41,
+        "ko": "십이",
+        "ja": "十二",
+        "key": "rut6xx",
+        "style": "G",
+        "desc": "a carton of exactly twelve pastel-colored eggs arranged neatly 6x2"
+      },
+      {
+        "no": 41,
+        "ko": "이십",
+        "ja": "二十",
+        "key": "ac1att",
+        "style": "G",
+        "desc": "two neat stacks of ten golden tokens (twenty tokens total) tied with ribbon"
+      },
+      {
+        "no": 41,
+        "ko": "백",
+        "ja": "百",
+        "key": "uuoem2",
+        "style": "G",
+        "desc": "a treasure chest filled with neatly bundled hundred-coin stacks and a sparkle"
+      },
+      {
+        "no": 41,
+        "ko": "천",
+        "ja": "千",
+        "key": "1l76mxe",
+        "style": "G",
+        "desc": "a crisp blue Korean 1000-won style decorative banknote motif (no real text, artistic portrait pattern)"
+      },
+      {
+        "no": 41,
+        "ko": "만",
+        "ja": "万",
+        "key": "14y1rsm",
+        "style": "G",
+        "desc": "a crisp green Korean 10000-won style decorative banknote bundle tied with a paper band (no text)"
+      },
+      {
+        "no": 42,
+        "ko": "하나",
+        "ja": "一つ",
+        "key": "ccypk7",
+        "style": "G",
+        "desc": "one single bright red shiny strawberry centered nicely"
+      },
+      {
+        "no": 42,
+        "ko": "둘",
+        "ja": "二つ",
+        "key": "4wnk15",
+        "style": "G",
+        "desc": "a pair of two ripe red cherries connected by their green stem"
+      },
+      {
+        "no": 42,
+        "ko": "셋",
+        "ja": "三つ",
+        "key": "r8v4fj",
+        "style": "G",
+        "desc": "three cute pastel macarons (pink, yellow, mint) arranged in a triangle"
+      },
+      {
+        "no": 42,
+        "ko": "넷",
+        "ja": "四つ",
+        "key": "hqkio1",
+        "style": "G",
+        "desc": "a four-leaf clover with four distinct heart-shaped green leaves"
+      },
+      {
+        "no": 42,
+        "ko": "다섯",
+        "ja": "五つ",
+        "key": "k58080",
+        "style": "G",
+        "desc": "a cute open five-pointed golden starfish / five colorful buttons in a pentagon"
+      },
+      {
+        "no": 42,
+        "ko": "여섯",
+        "ja": "六つ",
+        "key": "17kejqx",
+        "style": "G",
+        "desc": "a wooden six-pack crate holding six colorful pastel soda bottles"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_13",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 42,
+        "ko": "일곱",
+        "ja": "七つ",
+        "key": "nxm08x",
+        "style": "G",
+        "desc": "a seven-color pastel rainbow arch spanning two fluffy white clouds"
+      },
+      {
+        "no": 42,
+        "ko": "아홉",
+        "ja": "九つ",
+        "key": "vf62sv",
+        "style": "G",
+        "desc": "a 3x3 tic-tac-toe wooden tray holding nine colorful fruit tartlets"
+      },
+      {
+        "no": 42,
+        "ko": "열",
+        "ja": "十",
+        "key": "1rwdu78",
+        "style": "G",
+        "desc": "two cute open mittened hands holding up all ten fingers / ten bowling pins"
+      },
+      {
+        "no": 42,
+        "ko": "스물",
+        "ja": "二十",
+        "key": "1ttx5hg",
+        "style": "G",
+        "desc": "a bouquet of twenty colorful pastel tulips wrapped in kraft paper"
+      },
+      {
+        "no": 43,
+        "ko": "한 잔",
+        "ja": "一杯",
+        "key": "y8v3xo",
+        "style": "G",
+        "desc": "one single ceramic mug of warm latte coffee on a wooden coaster"
+      },
+      {
+        "no": 43,
+        "ko": "두 병",
+        "ja": "2本",
+        "key": "5jbena",
+        "style": "G",
+        "desc": "two clear glass bottles of sparkling water side by side"
+      },
+      {
+        "no": 43,
+        "ko": "세 개",
+        "ja": "3個",
+        "key": "1po6lpn",
+        "style": "G",
+        "desc": "three plump red apples arranged side by side"
+      },
+      {
+        "no": 43,
+        "ko": "네 장",
+        "ja": "4枚",
+        "key": "1xd84a2",
+        "style": "G",
+        "desc": "four colorful pastel postcards fanned out neatly"
+      },
+      {
+        "no": 43,
+        "ko": "한 권",
+        "ja": "1冊",
+        "key": "1wahjge",
+        "style": "G",
+        "desc": "one single bound mint-green notebook lying at a 3/4 angle"
+      },
+      {
+        "no": 43,
+        "ko": "두 번",
+        "ja": "2回",
+        "key": "1ivm8b1",
+        "style": "G",
+        "desc": "a circular double-loop repeat arrow around a ringing golden handbell (ringing twice)"
+      },
+      {
+        "no": 44,
+        "ko": "오전",
+        "ja": "午前",
+        "key": "1p17o2k",
+        "style": "G",
+        "desc": "an analog clock showing 9:00 alongside a bright morning sun and blue sky"
+      },
+      {
+        "no": 44,
+        "ko": "몇 시",
+        "ja": "何時",
+        "key": "z0rrzp",
+        "style": "G",
+        "desc": "a classic twin-bell alarm clock with spinning hands and a floating coral question mark"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_14",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 44,
+        "ko": "세 시 반",
+        "ja": "3時半",
+        "key": "pnjmxq",
+        "style": "G",
+        "desc": "a clear round wall clock distinctly showing the hands at 3:30 (half past three)"
+      },
+      {
+        "no": 44,
+        "ko": "십오 분",
+        "ja": "15分",
+        "key": "2rvsao",
+        "style": "G",
+        "desc": "a round kitchen timer clock highlighting a shaded quarter-hour (15-minute) wedge"
+      },
+      {
+        "no": 44,
+        "ko": "한 시간",
+        "ja": "1時間",
+        "key": "1mjxe0h",
+        "style": "G",
+        "desc": "a round clock face with a full 360-degree mint circular sweep arrow around the rim"
+      },
+      {
+        "no": 44,
+        "ko": "걸리다",
+        "ja": "時間がかかる",
+        "key": "e3uyit",
+        "style": "G",
+        "desc": "a sand hourglass trickling sand beside a winding road path to a destination"
+      },
+      {
+        "no": 45,
+        "ko": "며칠",
+        "ja": "何日",
+        "key": "1guna39",
+        "style": "G",
+        "desc": "a monthly grid calendar page with a magnifying glass and a floating question mark"
+      },
+      {
+        "no": 45,
+        "ko": "화요일",
+        "ja": "火曜日",
+        "key": "tmz0b9",
+        "style": "G",
+        "desc": "a weekly calendar tile decorated with a cute warm flame icon (Tuesday fire motif)"
+      },
+      {
+        "no": 45,
+        "ko": "수요일",
+        "ja": "水曜日",
+        "key": "1v5aaa4",
+        "style": "G",
+        "desc": "a weekly calendar tile decorated with a clear blue water droplet icon (Wednesday water motif)"
+      },
+      {
+        "no": 45,
+        "ko": "목요일",
+        "ja": "木曜日",
+        "key": "gmhq2r",
+        "style": "G",
+        "desc": "a weekly calendar tile decorated with a green leafy tree icon (Thursday wood motif)"
+      },
+      {
+        "no": 45,
+        "ko": "금요일",
+        "ja": "金曜日",
+        "key": "ei7aqz",
+        "style": "G",
+        "desc": "a weekly calendar tile decorated with a shiny golden star coin icon (Friday gold motif)"
+      },
+      {
+        "no": 45,
+        "ko": "토요일",
+        "ja": "土曜日",
+        "key": "5692o5",
+        "style": "G",
+        "desc": "a weekly calendar tile decorated with a potted sprout in brown earth (Saturday earth motif)"
+      },
+      {
+        "no": 45,
+        "ko": "일요일",
+        "ja": "日曜日",
+        "key": "tsf8kb",
+        "style": "G",
+        "desc": "a weekly calendar tile decorated with a cheerful bright red-orange sun icon (Sunday sun motif)"
+      },
+      {
+        "no": 45,
+        "ko": "유월",
+        "ja": "6月",
+        "key": "1uwxiwx",
+        "style": "G",
+        "desc": "an early-summer June calendar vignette adorned with blooming blue hydrangea flowers"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_15",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 45,
+        "ko": "시월",
+        "ja": "10月",
+        "key": "jetee6",
+        "style": "G",
+        "desc": "an autumn October calendar vignette adorned with orange maple leaves and acorns"
+      },
+      {
+        "no": 46,
+        "ko": "나이",
+        "ja": "年齢",
+        "key": "1g2vkop",
+        "style": "G",
+        "desc": "growth height chart ruler beside three tiered birthday cake layers"
+      },
+      {
+        "no": 46,
+        "ko": "생일",
+        "ja": "誕生日",
+        "key": "f89qcv",
+        "style": "G",
+        "desc": "a strawberry whipped-cream birthday cake topped with glowing colorful candles"
+      },
+      {
+        "no": 46,
+        "ko": "스무 살",
+        "ja": "20歳",
+        "key": "1l3zcyy",
+        "style": "G",
+        "desc": "a celebratory coming-of-age bouquet of red roses and a ribboned gift box"
+      },
+      {
+        "no": 46,
+        "ko": "서른 살",
+        "ja": "30歳",
+        "key": "9y087t",
+        "style": "G",
+        "desc": "an elegant celebratory two-tier cake with three tall golden candles"
+      },
+      {
+        "no": 47,
+        "ko": "얼마",
+        "ja": "いくら",
+        "key": "1k45kx5",
+        "style": "G",
+        "desc": "a shopping tag and coin purse paired with a floating coral question mark"
+      },
+      {
+        "no": 47,
+        "ko": "원",
+        "ja": "ウォン",
+        "key": "13hfuxp",
+        "style": "G",
+        "desc": "shiny silver and brass Korean coins stacked neatly beside a pastel wallet"
+      },
+      {
+        "no": 47,
+        "ko": "영수증",
+        "ja": "レシート",
+        "key": "17jq09k",
+        "style": "G",
+        "desc": "a curled white paper store receipt strip emerging from a small mint payment terminal, no text"
+      },
+      {
+        "no": 47,
+        "ko": "전부",
+        "ja": "全部",
+        "key": "1jabjlj",
+        "style": "G",
+        "desc": "a neat tray containing a complete set of all six colorful macarons encircled by a golden ring"
+      },
+      {
+        "no": 48,
+        "ko": "오늘부터",
+        "ja": "今日から",
+        "key": "r69542",
+        "style": "G",
+        "desc": "a calendar page marked with a green start flag and a forward arrow continuing rightward"
+      },
+      {
+        "no": 48,
+        "ko": "내일까지",
+        "ja": "明日まで",
+        "key": "zrd0kp",
+        "style": "G",
+        "desc": "a calendar page with an arrow arriving at a coral finish-line flag on the next page"
+      },
+      {
+        "no": 48,
+        "ko": "여기서",
+        "ja": "ここから",
+        "key": "rxaw27",
+        "style": "G",
+        "desc": "a green starting pin with a dotted path beginning outward from it"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_16",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 48,
+        "ko": "거기까지",
+        "ja": "そこまで",
+        "key": "e9yibg",
+        "style": "G",
+        "desc": "a dotted travel path leading all the way to a coral destination flag pin"
+      },
+      {
+        "no": 48,
+        "ko": "사흘 동안",
+        "ja": "3日間",
+        "key": "9fbboj",
+        "style": "G",
+        "desc": "three consecutive linked calendar day cards clipped together with a ribbon"
+      },
+      {
+        "no": 49,
+        "ko": "맞은편",
+        "ja": "向かい",
+        "key": "nk1zbh",
+        "style": "G",
+        "desc": "two cute little shops facing directly across a crosswalk street from each other"
+      },
+      {
+        "no": 49,
+        "ko": "사이",
+        "ja": "間",
+        "key": "ys3uwg",
+        "style": "G",
+        "desc": "a cute yellow cafe tucked right IN BETWEEN a blue bookstore and a pink bakery"
+      },
+      {
+        "no": 49,
+        "ko": "골목",
+        "ja": "路地",
+        "key": "z9qe1h",
+        "style": "G",
+        "desc": "a charming narrow brick Korean alleyway lined with flowerpots and warm lanterns"
+      },
+      {
+        "no": 49,
+        "ko": "사거리",
+        "ja": "交差点（四つ角）",
+        "key": "1j7hu30",
+        "style": "G",
+        "desc": "a bird's-eye miniature four-way street intersection with white zebra crosswalks"
+      },
+      {
+        "no": 49,
+        "ko": "쭉",
+        "ja": "まっすぐ",
+        "key": "2o58y2",
+        "style": "G",
+        "desc": "a straight stone road with a bold mint arrow pointing straight ahead"
+      },
+      {
+        "no": 50,
+        "ko": "대학",
+        "ja": "大学",
+        "key": "15to2jn",
+        "style": "G",
+        "desc": "a classic ivy-covered university campus main hall with columns and a mortarboard cap"
+      },
+      {
+        "no": 50,
+        "ko": "공부",
+        "ja": "勉強",
+        "key": "1girh0g",
+        "style": "G",
+        "desc": "an open textbook, stacked notebooks, a highlighter, and a pencil cup on a study mat"
+      },
+      {
+        "no": 50,
+        "ko": "예약",
+        "ja": "予約",
+        "key": "1rddzca",
+        "style": "G",
+        "desc": "a restaurant table tent reserved plaque with a checkmark bell on a white tablecloth, no text"
+      },
+      {
+        "no": 51,
+        "ko": "시장",
+        "ja": "市場",
+        "key": "6jnwcs",
+        "style": "G",
+        "desc": "a lively traditional Korean market stall overflowing with baskets of fruits, veggies, and lanterns"
+      },
+      {
+        "no": 51,
+        "ko": "떡볶이",
+        "ja": "トッポッキ",
+        "key": "mmqyi2",
+        "style": "G",
+        "desc": "a plate of glossy red Korean tteokbokki spicy rice cakes and fish cakes sprinkled with sesame"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_17",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 51,
+        "ko": "멀리",
+        "ja": "遠くに",
+        "key": "x4tyfb",
+        "style": "G",
+        "desc": "a tiny hot-air balloon floating far away over distant misty pastel hills"
+      },
+      {
+        "no": 51,
+        "ko": "자전거",
+        "ja": "自転車",
+        "key": "1smj0t",
+        "style": "G",
+        "desc": "a vintage mint-green city bicycle with a woven front wicker basket"
+      },
+      {
+        "no": 51,
+        "ko": "한복",
+        "ja": "韓服",
+        "key": "1u5kc6i",
+        "style": "G",
+        "desc": "a graceful traditional Korean hanbok outfit in pastel coral pink chima and sky-blue jeogori"
+      },
+      {
+        "no": 52,
+        "ko": "끝나다",
+        "ja": "終わる",
+        "key": "11v0hc0",
+        "style": "G",
+        "desc": "a checkered finish-line ribbon banner being crossed with a golden checkmark"
+      },
+      {
+        "no": 53,
+        "ko": "내일",
+        "ja": "明日",
+        "key": "fsrt12",
+        "style": "G",
+        "desc": "a desk calendar flipping forward with a coral arrow to the bright next-day page"
+      },
+      {
+        "no": 53,
+        "ko": "일찍",
+        "ja": "早く",
+        "key": "1npv5yq",
+        "style": "G",
+        "desc": "an early-bird dawn alarm clock at 6:00 with a golden sunrise and dewy leaf"
+      },
+      {
+        "no": 53,
+        "ko": "예정",
+        "ja": "予定",
+        "key": "djpwoo",
+        "style": "G",
+        "desc": "a neat pastel schedule planner clipboard with checked timeline items and a pen, no text"
+      },
+      {
+        "no": 53,
+        "ko": "눈이 오다",
+        "ja": "雪が降る",
+        "key": "4pkgtf",
+        "style": "G",
+        "desc": "fluffy white snowflakes falling gently around a cute snowman wearing a red scarf"
+      },
+      {
+        "no": 54,
+        "ko": "아직",
+        "ja": "まだ",
+        "key": "10qx14w",
+        "style": "G",
+        "desc": "a green unripe tomato beside a loading progress bar half-filled with an ellipsis"
+      },
+      {
+        "no": 54,
+        "ko": "한 번도",
+        "ja": "一度も",
+        "key": "5mcinh",
+        "style": "G",
+        "desc": "an empty pristine snow-covered path with zero footprints and a clean circle slash badge"
+      },
+      {
+        "no": 55,
+        "ko": "성함",
+        "ja": "お名前",
+        "key": "11dqrqk",
+        "style": "G",
+        "desc": "an elegant gold-trimmed wooden business card / VIP name plaque in a velvet stand, no text"
+      },
+      {
+        "no": 55,
+        "ko": "연세",
+        "ja": "お年",
+        "key": "5o0lhh",
+        "style": "G",
+        "desc": "a traditional crane-and-pine longevity birthday cake with golden decorative topper"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_18",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 55,
+        "ko": "댁",
+        "ja": "お宅",
+        "key": "qoajn5",
+        "style": "G",
+        "desc": "a dignified traditional Korean hanok house with curved tiled roof and wooden gate"
+      },
+      {
+        "no": 56,
+        "ko": "봉투",
+        "ja": "袋",
+        "key": "miaj39",
+        "style": "G",
+        "desc": "a crisp white eco shopping tote bag and folded brown paper grocery bag"
+      },
+      {
+        "no": 56,
+        "ko": "얼음",
+        "ja": "氷",
+        "key": "1d8spf8",
+        "style": "G",
+        "desc": "three translucent glistening crystal-blue ice cubes melting slightly"
+      },
+      {
+        "no": 56,
+        "ko": "천천히",
+        "ja": "ゆっくり",
+        "key": "5frxgn",
+        "style": "G",
+        "desc": "a cute friendly pastel garden snail gliding peacefully along a leaf"
+      },
+      {
+        "no": 57,
+        "ko": "잠깐",
+        "ja": "ちょっとの間",
+        "key": "phf143",
+        "style": "G",
+        "desc": "a tiny miniature sand timer and a teacup pause icon for a brief moment"
+      },
+      {
+        "no": 57,
+        "ko": "다음에",
+        "ja": "今度",
+        "key": "nwvsmt",
+        "style": "G",
+        "desc": "a friendly waving bookmark placed inside a calendar pointing to an upcoming week"
+      },
+      {
+        "no": 58,
+        "ko": "길이 막히다",
+        "ja": "道が混む",
+        "key": "17okx2y",
+        "style": "G",
+        "desc": "a line of bumper-to-bumper colorful miniature cars stopped in city traffic"
+      },
+      {
+        "no": 58,
+        "ko": "멀다",
+        "ja": "遠い",
+        "key": "1iif6ab",
+        "style": "G",
+        "desc": "a winding road stretching far into the distance toward a tiny mountain castle on the horizon"
+      },
+      {
+        "no": 58,
+        "ko": "가깝다",
+        "ja": "近い",
+        "key": "iprqx7",
+        "style": "G",
+        "desc": "two cozy cottages sitting right next door to each other connected by a short two-step path"
+      },
+      {
+        "no": 58,
+        "ko": "더",
+        "ja": "もっと",
+        "key": "1xpqnti",
+        "style": "G",
+        "desc": "a scoop being added onto a double-scoop ice cream cone with a cheerful coral plus sparkle"
+      },
+      {
+        "no": 58,
+        "ko": "덜",
+        "ja": "より少なく",
+        "key": "k7v9sl",
+        "style": "G",
+        "desc": "a small spoonful of chili being scooped OUT of a bowl to make it milder/less"
+      },
+      {
+        "no": 59,
+        "ko": "미리",
+        "ja": "あらかじめ",
+        "key": "ic0kdk",
+        "style": "G",
+        "desc": "a neatly packed suitcase and reserved ticket prepared ahead of a calendar date"
+      }
+    ]
+  },
+  {
+    "sheet_id": "gouache_19",
+    "style": "gouache",
+    "items": [
+      {
+        "no": 59,
+        "ko": "따로",
+        "ja": "別に",
+        "key": "11qjd1r",
+        "style": "G",
+        "desc": "two separate small wooden trays each holding its own individual pastry and cup apart"
+      },
+      {
+        "no": 60,
+        "ko": "빨갛다",
+        "ja": "赤い",
+        "key": "b5s00s",
+        "style": "G",
+        "desc": "a vibrant crimson-red ripe tomato, red rose, and red paint brush stroke"
+      },
+      {
+        "no": 60,
+        "ko": "살다",
+        "ja": "住む",
+        "key": "fc7nbo",
+        "style": "G",
+        "desc": "a warm inviting two-story family home with glowing windows, chimney, and garden"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_01",
+    "style": "hori",
+    "items": [
+      {
+        "no": 1,
+        "ko": "아기",
+        "ja": "赤ちゃん",
+        "key": "10zhd4u",
+        "style": "H",
+        "desc": "adorable tiny baby Hori wrapped in a pastel pink swaddle blanket holding a baby bottle"
+      },
+      {
+        "no": 2,
+        "ko": "아이",
+        "ja": "子ども",
+        "key": "33n3dq",
+        "style": "H",
+        "desc": "cheerful little Hori wearing a yellow kindergarten cap and blue overalls waving happily"
+      },
+      {
+        "no": 2,
+        "ko": "어디",
+        "ja": "どこ",
+        "key": "1k1i9e7",
+        "style": "H",
+        "desc": "curious Hori holding a folded paper map and looking around with one paw shading eyes"
+      },
+      {
+        "no": 3,
+        "ko": "여기",
+        "ja": "ここ",
+        "key": "75c8yl",
+        "style": "H",
+        "desc": "smiling Hori pointing both index fingers straight down at a coral red location spot at his feet"
+      },
+      {
+        "no": 3,
+        "ko": "요리",
+        "ja": "料理",
+        "key": "c8uk2w",
+        "style": "H",
+        "desc": "happy Hori wearing a white chef toque hat and apron stirring a pot with a wooden spoon"
+      },
+      {
+        "no": 6,
+        "ko": "소라",
+        "ja": "ソラ（人名）",
+        "key": "rmll7t",
+        "style": "H",
+        "desc": "friendly Korean girl friend character wave-greeting next to a pastel pink seashell nametag"
+      },
+      {
+        "no": 7,
+        "ko": "타다",
+        "ja": "乗る",
+        "key": "gwpy9t",
+        "style": "H",
+        "desc": "happy Hori stepping onto a pastel city bus door holding the handrail"
+      },
+      {
+        "no": 8,
+        "ko": "딸",
+        "ja": "娘",
+        "key": "1tor30b",
+        "style": "H",
+        "desc": "sweet little daughter Hori with a pink hair bow holding a small flower"
+      },
+      {
+        "no": 9,
+        "ko": "네",
+        "ja": "はい",
+        "key": "1fohkae",
+        "style": "H",
+        "desc": "smiling Hori nodding happily and making an approving circle gesture with paws"
+      },
+      {
+        "no": 9,
+        "ko": "얘",
+        "ja": "この子",
+        "key": "18g9tew",
+        "style": "H",
+        "desc": "Hori gently gesturing toward a smaller cute baby tiger cub standing right beside him"
+      },
+      {
+        "no": 9,
+        "ko": "예",
+        "ja": "はい",
+        "key": "1k92nqy",
+        "style": "H",
+        "desc": "polite Hori bowing slightly with paws neatly together and a warm respectful smile"
+      },
+      {
+        "no": 10,
+        "ko": "왜",
+        "ja": "なぜ",
+        "key": "12v926r",
+        "style": "H",
+        "desc": "puzzled cute Hori tilting his head with a big pastel coral question mark floating above"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_02",
+    "style": "hori",
+    "items": [
+      {
+        "no": 10,
+        "ko": "뭐",
+        "ja": "何",
+        "key": "ug4cpg",
+        "style": "H",
+        "desc": "curious Hori opening empty paws palms-up looking at a mystery gift box with a question mark"
+      },
+      {
+        "no": 10,
+        "ko": "회의",
+        "ja": "会議",
+        "key": "m8711p",
+        "style": "H",
+        "desc": "two Hori colleagues in neat shirts sitting at a small round table with notebooks having a meeting"
+      },
+      {
+        "no": 14,
+        "ko": "읽다",
+        "ja": "読む",
+        "key": "1wt06y5",
+        "style": "H",
+        "desc": "focused Hori holding an open storybook and reading happily"
+      },
+      {
+        "no": 14,
+        "ko": "읽고",
+        "ja": "読んで",
+        "key": "1y12bdx",
+        "style": "H",
+        "desc": "Hori closing a finished book under one arm and smiling ready for the next activity"
+      },
+      {
+        "no": 14,
+        "ko": "밟다",
+        "ja": "踏む",
+        "key": "1veyqq9",
+        "style": "H",
+        "desc": "Hori stepping one paw down onto crunching autumn leaves on the ground"
+      },
+      {
+        "no": 15,
+        "ko": "코피",
+        "ja": "鼻血",
+        "key": "1ala6bc",
+        "style": "H",
+        "desc": "surprised cute Hori holding a white tissue gently to his nose"
+      },
+      {
+        "no": 15,
+        "ko": "거기",
+        "ja": "そこ",
+        "key": "2uqep7",
+        "style": "H",
+        "desc": "Hori pointing one paw forward toward a spot a short distance away"
+      },
+      {
+        "no": 17,
+        "ko": "먹어요",
+        "ja": "食べます",
+        "key": "fklzv1",
+        "style": "H",
+        "desc": "delighted Hori holding chopsticks and eating a tasty bite from a lunchbox"
+      },
+      {
+        "no": 17,
+        "ko": "있어요",
+        "ja": "あります・います",
+        "key": "2mkrua",
+        "style": "H",
+        "desc": "happy Hori sitting inside a cozy playhouse waving out the window to show he is there"
+      },
+      {
+        "no": 17,
+        "ko": "앉아요",
+        "ja": "座ります",
+        "key": "1er83cw",
+        "style": "H",
+        "desc": "polite Hori sitting comfortably on a soft mint floor cushion"
+      },
+      {
+        "no": 17,
+        "ko": "읽어요",
+        "ja": "読みます",
+        "key": "1ppuehp",
+        "style": "H",
+        "desc": "Hori wearing round reading glasses reading an open illustrated book at a desk"
+      },
+      {
+        "no": 18,
+        "ko": "한국말",
+        "ja": "韓国語",
+        "key": "zp7nq8",
+        "style": "H",
+        "desc": "smiling Hori speaking cheerfully with a pastel speech bubble containing a heart and music note"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_03",
+    "style": "hori",
+    "items": [
+      {
+        "no": 18,
+        "ko": "입니다",
+        "ja": "〜です",
+        "key": "1tmm96g",
+        "style": "H",
+        "desc": "polite Hori in a neat blazer bowing courteously in formal introduction"
+      },
+      {
+        "no": 19,
+        "ko": "좋다",
+        "ja": "よい",
+        "key": "1elzctq",
+        "style": "H",
+        "desc": "beaming Hori giving a cheerful thumbs-up with floating pink hearts"
+      },
+      {
+        "no": 19,
+        "ko": "입학",
+        "ja": "入学",
+        "key": "z0snwy",
+        "style": "H",
+        "desc": "excited Hori wearing a fresh school uniform and yellow backpack under cherry blossoms"
+      },
+      {
+        "no": 20,
+        "ko": "같이",
+        "ja": "一緒に",
+        "key": "374kyb",
+        "style": "H",
+        "desc": "two adorable Hori friends walking side-by-side arm-in-arm smiling"
+      },
+      {
+        "no": 20,
+        "ko": "굳이",
+        "ja": "あえて",
+        "key": "1wmy3wy",
+        "style": "H",
+        "desc": "thoughtful Hori shrugging gently while choosing a simple path over a complicated detour"
+      },
+      {
+        "no": 20,
+        "ko": "좋아요",
+        "ja": "いいです",
+        "key": "115l336",
+        "style": "H",
+        "desc": "happy Hori clapping both paws together with a bright coral heart above"
+      },
+      {
+        "no": 20,
+        "ko": "싫어요",
+        "ja": "嫌です",
+        "key": "1scwve",
+        "style": "H",
+        "desc": "Hori shaking his head and crossing paws in a polite 'no thank you' gesture"
+      },
+      {
+        "no": 21,
+        "ko": "선생님",
+        "ja": "先生",
+        "key": "183np1f",
+        "style": "H",
+        "desc": "kind teacher Hori wearing glasses holding chalk in front of a small green blackboard"
+      },
+      {
+        "no": 21,
+        "ko": "정말",
+        "ja": "本当に",
+        "key": "j1i1ku",
+        "style": "H",
+        "desc": "earnest Hori placing one paw over his heart with sparkling sincere eyes"
+      },
+      {
+        "no": 21,
+        "ko": "먼저",
+        "ja": "先に",
+        "key": "12dd1cy",
+        "style": "H",
+        "desc": "polite Hori gesturing 'after you / going first' toward an open doorway"
+      },
+      {
+        "no": 21,
+        "ko": "괜찮아요",
+        "ja": "大丈夫です",
+        "key": "hvgmqj",
+        "style": "H",
+        "desc": "reassuring Hori smiling warmly and making an everything-is-okay wave"
+      },
+      {
+        "no": 22,
+        "ko": "저",
+        "ja": "私（丁寧）",
+        "key": "1nediof",
+        "style": "H",
+        "desc": "polite Hori gently pointing one paw to his own chest in humble self-introduction"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_04",
+    "style": "hori",
+    "items": [
+      {
+        "no": 22,
+        "ko": "친구",
+        "ja": "友達",
+        "key": "1spjd8c",
+        "style": "H",
+        "desc": "Hori and a cute white bunny friend high-fiving happily"
+      },
+      {
+        "no": 24,
+        "ko": "아니요",
+        "ja": "いいえ",
+        "key": "5qm3o3",
+        "style": "H",
+        "desc": "polite Hori waving one paw side-to-side gently saying 'no' with a soft smile"
+      },
+      {
+        "no": 25,
+        "ko": "의사",
+        "ja": "医師",
+        "key": "1da0cn1",
+        "style": "H",
+        "desc": "doctor Hori wearing a crisp white medical coat and stethoscope around his neck"
+      },
+      {
+        "no": 25,
+        "ko": "휴일",
+        "ja": "休日",
+        "key": "o54x5",
+        "style": "H",
+        "desc": "relaxed Hori lounging in a striped deck chair sipping juice on a sunny holiday"
+      },
+      {
+        "no": 27,
+        "ko": "이것",
+        "ja": "これ",
+        "key": "1crscmj",
+        "style": "H",
+        "desc": "Hori holding a shiny red apple right in his paws close to himself"
+      },
+      {
+        "no": 27,
+        "ko": "그것",
+        "ja": "それ",
+        "key": "tgttnl",
+        "style": "H",
+        "desc": "Hori pointing toward a red apple held by a friend standing right across from him"
+      },
+      {
+        "no": 27,
+        "ko": "저것",
+        "ja": "あれ",
+        "key": "hw2so6",
+        "style": "H",
+        "desc": "Hori pointing toward a distant red apple sitting on a small table far in the background"
+      },
+      {
+        "no": 30,
+        "ko": "가족",
+        "ja": "家族",
+        "key": "19vlxqh",
+        "style": "H",
+        "desc": "warm tiger family portrait: parent tigers and little Hori smiling closely together"
+      },
+      {
+        "no": 30,
+        "ko": "아버지",
+        "ja": "父・お父さん",
+        "key": "1vcyca",
+        "style": "H",
+        "desc": "kind father white tiger wearing glasses and a cozy cardigan smiling warmly"
+      },
+      {
+        "no": 30,
+        "ko": "어머니",
+        "ja": "母・お母さん",
+        "key": "1jur360",
+        "style": "H",
+        "desc": "gentle mother white tiger wearing a pearl necklace and peach blouse smiling warmly"
+      },
+      {
+        "no": 30,
+        "ko": "오빠",
+        "ja": "兄（女性から見て）",
+        "key": "1vhhmsz",
+        "style": "H",
+        "desc": "tall cool older brother white tiger in a varsity jacket smiling beside his little sister"
+      },
+      {
+        "no": 30,
+        "ko": "언니",
+        "ja": "姉（女性から見て）",
+        "key": "10iluo8",
+        "style": "H",
+        "desc": "caring older sister white tiger with a ribbon headband smiling beside her little sister"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_05",
+    "style": "hori",
+    "items": [
+      {
+        "no": 30,
+        "ko": "형",
+        "ja": "兄（男性から見て）",
+        "key": "qwzs6y",
+        "style": "H",
+        "desc": "friendly older brother white tiger in a hoodie patting younger brother Hori's shoulder"
+      },
+      {
+        "no": 30,
+        "ko": "누나",
+        "ja": "姉（男性から見て）",
+        "key": "uxu8g8",
+        "style": "H",
+        "desc": "kind older sister white tiger in a beret waving beside younger brother Hori"
+      },
+      {
+        "no": 30,
+        "ko": "남동생",
+        "ja": "弟",
+        "key": "5xx6ho",
+        "style": "H",
+        "desc": "playful younger little brother tiger cub holding a toy soccer ball"
+      },
+      {
+        "no": 30,
+        "ko": "여동생",
+        "ja": "妹",
+        "key": "10mkk4q",
+        "style": "H",
+        "desc": "adorable younger little sister tiger cub wearing pigtails holding a plush doll"
+      },
+      {
+        "no": 31,
+        "ko": "가다",
+        "ja": "行く",
+        "key": "1725bdm",
+        "style": "H",
+        "desc": "energetic Hori with a small backpack walking forward along a stepping path"
+      },
+      {
+        "no": 31,
+        "ko": "공부하다",
+        "ja": "勉強する",
+        "key": "15sein0",
+        "style": "H",
+        "desc": "diligent Hori sitting at a wooden desk writing in a notebook with open textbooks"
+      },
+      {
+        "no": 32,
+        "ko": "일어나다",
+        "ja": "起きる",
+        "key": "1iztx0k",
+        "style": "H",
+        "desc": "refreshed Hori stretching both arms wide in bed as morning sunlight shines in"
+      },
+      {
+        "no": 32,
+        "ko": "자다",
+        "ja": "寝る",
+        "key": "ktsw5r",
+        "style": "H",
+        "desc": "peaceful Hori sleeping cozily under a pastel star-patterned quilt on a pillow"
+      },
+      {
+        "no": 32,
+        "ko": "보다",
+        "ja": "見る",
+        "key": "172ml4x",
+        "style": "H",
+        "desc": "Hori watching a colorful butterfly through a pair of cute pastel binoculars"
+      },
+      {
+        "no": 32,
+        "ko": "듣다",
+        "ja": "聞く",
+        "key": "10zkqh",
+        "style": "H",
+        "desc": "happy Hori wearing mint over-ear headphones listening attentively with eyes closed"
+      },
+      {
+        "no": 32,
+        "ko": "만들다",
+        "ja": "作る",
+        "key": "16urq0g",
+        "style": "H",
+        "desc": "crafty Hori assembling and decorating a homemade pastel layer cake"
+      },
+      {
+        "no": 32,
+        "ko": "살다",
+        "ja": "住む・暮らす",
+        "key": "1vkog57",
+        "style": "H",
+        "desc": "happy Hori standing proudly at the front window of his cozy red-roofed house"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_06",
+    "style": "hori",
+    "items": [
+      {
+        "no": 33,
+        "ko": "맛있다",
+        "ja": "おいしい",
+        "key": "mqk83v",
+        "style": "H",
+        "desc": "delighted Hori holding one cheek in bliss with sparkles after tasting delicious food"
+      },
+      {
+        "no": 34,
+        "ko": "출발하다",
+        "ja": "出発する",
+        "key": "z48mpn",
+        "style": "H",
+        "desc": "traveler Hori pulling a rolling suitcase stepping briskly past a departure flag"
+      },
+      {
+        "no": 35,
+        "ko": "조용하다",
+        "ja": "静かだ",
+        "key": "ivntvq",
+        "style": "H",
+        "desc": "gentle Hori holding one index finger softly to his lips in a quiet library hush pose"
+      },
+      {
+        "no": 35,
+        "ko": "일하다",
+        "ja": "働く",
+        "key": "12dzmkx",
+        "style": "H",
+        "desc": "focused Hori typing on a sleek pastel laptop at an office desk with a coffee mug"
+      },
+      {
+        "no": 36,
+        "ko": "오다",
+        "ja": "来る",
+        "key": "1mjqmab",
+        "style": "H",
+        "desc": "cheerful Hori walking toward the viewer waving hello through an open garden gate"
+      },
+      {
+        "no": 36,
+        "ko": "주다",
+        "ja": "あげる・くれる",
+        "key": "e1po0z",
+        "style": "H",
+        "desc": "generous Hori offering a ribbon-wrapped gift box forward with both paws"
+      },
+      {
+        "no": 36,
+        "ko": "배우다",
+        "ja": "習う・学ぶ",
+        "key": "1d4j5ky",
+        "style": "H",
+        "desc": "student Hori raising his paw eagerly while practicing at a small easel"
+      },
+      {
+        "no": 36,
+        "ko": "마시다",
+        "ja": "飲む",
+        "key": "1igrpkj",
+        "style": "H",
+        "desc": "happy Hori holding a glass cup with both paws and drinking refreshing juice through a straw"
+      },
+      {
+        "no": 36,
+        "ko": "기다리다",
+        "ja": "待つ",
+        "key": "dzfk0u",
+        "style": "H",
+        "desc": "patient Hori sitting on a wooden park bench glancing at his wristwatch"
+      },
+      {
+        "no": 37,
+        "ko": "받다",
+        "ja": "受け取る",
+        "key": "1upj6nh",
+        "style": "H",
+        "desc": "delighted Hori receiving a wrapped parcel package into his open paws"
+      },
+      {
+        "no": 37,
+        "ko": "좋아하다",
+        "ja": "好きだ・好む",
+        "key": "125c3q8",
+        "style": "H",
+        "desc": "affectionate Hori hugging a big pink heart pillow with a blissful smile"
+      },
+      {
+        "no": 38,
+        "ko": "걸어가다",
+        "ja": "歩いて行く",
+        "key": "185cu1l",
+        "style": "H",
+        "desc": "cheerful Hori strolling leisurely in sneakers along a brick sidewalk"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_07",
+    "style": "hori",
+    "items": [
+      {
+        "no": 39,
+        "ko": "운동하다",
+        "ja": "運動する",
+        "key": "1mtl89a",
+        "style": "H",
+        "desc": "sporty Hori wearing a headband jogging and lifting small pastel dumbbells"
+      },
+      {
+        "no": 43,
+        "ko": "두 명",
+        "ja": "二人",
+        "key": "15g1y3i",
+        "style": "H",
+        "desc": "two smiling Hori characters standing side-by-side together"
+      },
+      {
+        "no": 46,
+        "ko": "연세",
+        "ja": "お年（敬語）",
+        "key": "obxyvg",
+        "style": "H",
+        "desc": "kind elderly grandfather white tiger with silver eyebrows holding a wooden cane smiling"
+      },
+      {
+        "no": 46,
+        "ko": "축하하다",
+        "ja": "祝う",
+        "key": "1mw8tsz",
+        "style": "H",
+        "desc": "joyful Hori wearing a cone party hat clapping and tossing confetti"
+      },
+      {
+        "no": 47,
+        "ko": "계산하다",
+        "ja": "会計をする",
+        "key": "7wicx",
+        "style": "H",
+        "desc": "Hori tapping a pastel card on a cafe counter checkout register"
+      },
+      {
+        "no": 50,
+        "ko": "주문",
+        "ja": "注文",
+        "key": "1qpbudy",
+        "style": "H",
+        "desc": "Hori at a restaurant table holding an open menu raising one paw to order"
+      },
+      {
+        "no": 50,
+        "ko": "약속",
+        "ja": "約束",
+        "key": "1ujzvpk",
+        "style": "H",
+        "desc": "two Hori paws locking little fingers together in a friendly pinky-promise"
+      },
+      {
+        "no": 51,
+        "ko": "입다",
+        "ja": "着る",
+        "key": "c8sby9",
+        "style": "H",
+        "desc": "Hori pulling on a cozy yellow knit sweater"
+      },
+      {
+        "no": 51,
+        "ko": "입어 보다",
+        "ja": "着てみる",
+        "key": "maj4tg",
+        "style": "H",
+        "desc": "Hori trying on a stylish jacket while looking happily into a full-length standing mirror"
+      },
+      {
+        "no": 52,
+        "ko": "나오다",
+        "ja": "出てくる",
+        "key": "1wiemjz",
+        "style": "H",
+        "desc": "cheerful Hori stepping OUT through an open cafe front door onto the sidewalk"
+      },
+      {
+        "no": 52,
+        "ko": "이를 닦다",
+        "ja": "歯を磨く",
+        "key": "z6h70r",
+        "style": "H",
+        "desc": "Hori brushing his teeth with a blue toothbrush and bubbly white toothpaste foam"
+      },
+      {
+        "no": 52,
+        "ko": "음악을 듣다",
+        "ja": "音楽を聴く",
+        "key": "1apweo6",
+        "style": "H",
+        "desc": "relaxed Hori wearing headphones swaying happily with floating pastel musical notes"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_08",
+    "style": "hori",
+    "items": [
+      {
+        "no": 52,
+        "ko": "걷다",
+        "ja": "歩く",
+        "key": "11spvse",
+        "style": "H",
+        "desc": "Hori walking briskly outdoors swinging his arms with a happy smile"
+      },
+      {
+        "no": 53,
+        "ko": "표를 사다",
+        "ja": "チケットを買う",
+        "key": "3xb9yf",
+        "style": "H",
+        "desc": "Hori buying two concert tickets at a ticket counter window"
+      },
+      {
+        "no": 54,
+        "ko": "전화를 받다",
+        "ja": "電話に出る",
+        "key": "1jvll94",
+        "style": "H",
+        "desc": "smiling Hori holding a pastel smartphone to his ear answering a phone call"
+      },
+      {
+        "no": 54,
+        "ko": "수영하다",
+        "ja": "泳ぐ",
+        "key": "q52ptp",
+        "style": "H",
+        "desc": "sporty Hori wearing swim goggles and a blue swim cap swimming in clear blue water"
+      },
+      {
+        "no": 54,
+        "ko": "운전하다",
+        "ja": "運転する",
+        "key": "1phaxyu",
+        "style": "H",
+        "desc": "happy Hori holding a car steering wheel driving a cute pastel mint convertible"
+      },
+      {
+        "no": 55,
+        "ko": "계시다",
+        "ja": "いらっしゃる",
+        "key": "3ozm3a",
+        "style": "H",
+        "desc": "elderly grandmother and grandfather white tigers sitting comfortably in a traditional living room"
+      },
+      {
+        "no": 55,
+        "ko": "드시다",
+        "ja": "召し上がる",
+        "key": "1fnbbeb",
+        "style": "H",
+        "desc": "respectful elderly white tiger enjoying a fine traditional Korean meal tray"
+      },
+      {
+        "no": 55,
+        "ko": "주무시다",
+        "ja": "お休みになる",
+        "key": "9pcm7",
+        "style": "H",
+        "desc": "elderly white tiger sleeping peacefully on an embroidered pillow under a silk quilt"
+      },
+      {
+        "no": 55,
+        "ko": "드리다",
+        "ja": "差し上げる",
+        "key": "k4fjjb",
+        "style": "H",
+        "desc": "polite Hori bowing respectfully while presenting a wrapped gift box with both hands to an elder"
+      },
+      {
+        "no": 56,
+        "ko": "사진을 찍다",
+        "ja": "写真を撮る",
+        "key": "17b7b5",
+        "style": "H",
+        "desc": "happy Hori holding up a silver retro camera and snapping a photo with a flash sparkle"
+      },
+      {
+        "no": 56,
+        "ko": "넣다",
+        "ja": "入れる",
+        "key": "fm4jhk",
+        "style": "H",
+        "desc": "Hori placing red apples neatly inside a woven picnic basket"
+      },
+      {
+        "no": 57,
+        "ko": "산책하다",
+        "ja": "散歩する",
+        "key": "26e0le",
+        "style": "H",
+        "desc": "Hori taking a peaceful stroll under park trees with a small puppy on a leash"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_09",
+    "style": "hori",
+    "items": [
+      {
+        "no": 57,
+        "ko": "쉬다",
+        "ja": "休む",
+        "key": "1l0moia",
+        "style": "H",
+        "desc": "relaxed Hori resting comfortably on a soft sofa cushion with a warm mug"
+      },
+      {
+        "no": 57,
+        "ko": "좋아요",
+        "ja": "いいですね",
+        "key": "ppml99",
+        "style": "H",
+        "desc": "two Hori friends nodding in happy agreement with a glowing thumbs-up and sparkles"
+      },
+      {
+        "no": 58,
+        "ko": "늦다",
+        "ja": "遅れる",
+        "key": "30ur75",
+        "style": "H",
+        "desc": "flustered Hori running hurriedly while looking at a ticking pocket watch"
+      },
+      {
+        "no": 59,
+        "ko": "들어가다",
+        "ja": "入る",
+        "key": "4at3yv",
+        "style": "H",
+        "desc": "Hori stepping IN through an open welcoming wooden shop doorway"
+      },
+      {
+        "no": 59,
+        "ko": "보여 주다",
+        "ja": "見せる",
+        "key": "13e25h0",
+        "style": "H",
+        "desc": "smiling Hori holding open a passport/ticket wallet forward to show it clearly"
+      },
+      {
+        "no": 59,
+        "ko": "예약하다",
+        "ja": "予約する",
+        "key": "590fj6",
+        "style": "H",
+        "desc": "Hori tapping a smartphone screen showing a confirmed restaurant table calendar checkmark"
+      },
+      {
+        "no": 59,
+        "ko": "벗다",
+        "ja": "脱ぐ",
+        "key": "jpkhbr",
+        "style": "H",
+        "desc": "Hori taking off his outdoor coat and shoes at a clean entryway"
+      },
+      {
+        "no": 60,
+        "ko": "덥다",
+        "ja": "暑い",
+        "key": "nvngqd",
+        "style": "H",
+        "desc": "hot Hori fanning himself with a handheld paper fan under a blazing summer sun"
+      },
+      {
+        "no": 60,
+        "ko": "돕다",
+        "ja": "手伝う",
+        "key": "14z59l2",
+        "style": "H",
+        "desc": "kind Hori helping a friend carry one side of a heavy cardboard moving box"
+      },
+      {
+        "no": 60,
+        "ko": "모르다",
+        "ja": "知らない",
+        "key": "kb659t",
+        "style": "H",
+        "desc": "Hori tilting his head and shrugging both shoulders with a soft question cloud"
+      },
+      {
+        "no": 60,
+        "ko": "부르다",
+        "ja": "呼ぶ",
+        "key": "1818yl7",
+        "style": "H",
+        "desc": "Hori cupping both paws around his mouth calling out cheerfully to a friend"
+      },
+      {
+        "no": 60,
+        "ko": "낫다",
+        "ja": "治る",
+        "key": "uywis0",
+        "style": "H",
+        "desc": "healthy recovered Hori smiling brightly flexing his arm with a small bandage and sparkles"
+      }
+    ]
+  },
+  {
+    "sheet_id": "hori_10",
+    "style": "hori",
+    "items": [
+      {
+        "no": 60,
+        "ko": "쓰다",
+        "ja": "書く",
+        "key": "1d63auu",
+        "style": "H",
+        "desc": "focused Hori holding a wooden pencil writing neatly on a cream sheet of paper"
+      },
+      {
+        "no": 60,
+        "ko": "바쁘다",
+        "ja": "忙しい",
+        "key": "13zvk03",
+        "style": "H",
+        "desc": "busy Hori juggling a ringing phone, clipboard, and laptop at a desk"
+      }
+    ]
+  }
+]
