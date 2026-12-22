@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Pause, Play, RotateCcw, Volume2 } from 'lucide-react'
-import type { Voice } from '../../shared/audio/use-voice'
+import { RECORDING_START_EVENT, type Voice } from '../../shared/audio/use-voice'
 import { demonstrations, motionPlan, type Demonstration } from './change-motion'
 import narrations from './narrations.json'
 import './change-guide.css'
@@ -87,6 +87,11 @@ function Player({item,voice,active,autoStart}:DemoProps){
   useEffect(()=>{
     if(!active||voice.active)player.current?.pause()
   },[active,voice.active])
+  useEffect(()=>{
+    const stopGuide=()=>{player.current?.pause();play(false)}
+    window.addEventListener(RECORDING_START_EVENT,stopGuide)
+    return ()=>window.removeEventListener(RECORDING_START_EVENT,stopGuide)
+  },[])
   if(playing && (!active||voice.active))play(false)
 
   useEffect(()=>{
@@ -147,10 +152,8 @@ function Player({item,voice,active,autoStart}:DemoProps){
     {narration && <audio ref={player} src={'/guides/'+item.key+'.mp3'} preload="none"
       onPlaying={()=>play(true)} onPause={()=>play(false)}
       onEnded={()=>{play(false);seek(limit)}} onError={()=>{play(false);fail(true)}}/>}
-    <div className="change-picture" role="button" tabIndex={0}
-      aria-label={item.ko+' の発音だけを聞く'}
+    <div className="change-picture"
       onClick={listen}
-      onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();listen()}}}
       style={{cursor:'pointer'}}>
       <div className="change-pair">
         <div><small>書き方</small><b lang="ko">{item.ko}</b></div>
@@ -166,11 +169,11 @@ function Player({item,voice,active,autoStart}:DemoProps){
       <small>{Math.floor(ms/1000)} / {Math.floor(limit/1000)} 秒</small>
     </label>}
     <div className="change-control">
-      <button onClick={toggle}>
+      <button type="button" onClick={toggle}>
         {playing?<Pause/>:ended?<RotateCcw/>:<Play/>}
         {playing?'一時停止':ended?'もう一度':ms?'再開':narration?'解説を聞く':'動きと音で確認'}
       </button>
-      <button onClick={listen} aria-label={item.ko+(heard?' の音を停止':' の音だけを聞く')} aria-pressed={heard}>
+      <button type="button" onClick={listen} aria-label={item.ko+(heard?' の音を停止':' の音だけを聞く')} aria-pressed={heard}>
         <Volume2/>{heard?'停止':'音だけ'}
       </button>
     </div>

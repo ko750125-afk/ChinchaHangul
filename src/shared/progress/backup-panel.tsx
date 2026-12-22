@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { Check, Download, Upload } from 'lucide-react'
 import { buildBackup, parseBackup, type ProgressSnapshot } from './progress-backup'
-import type { SrsMap } from './srs-engine'
+import { localDay, type SrsMap } from './srs-engine'
 import { clearStudyPosition, readRawResume, rememberStudy } from './study-position'
 
 export type ProgressControls = {
@@ -33,7 +33,7 @@ export function BackupPanel({ lessons, bookmarks, missed, scenes, specials, stud
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
-    const date = snapshot.exportedAt.slice(0, 10)
+    const date = localDay()
     link.href = url
     link.download = `chincha-hangul-backup-${date}.json`
     link.click()

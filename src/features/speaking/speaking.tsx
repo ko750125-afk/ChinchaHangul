@@ -48,7 +48,7 @@ function Script({line,voice,rate}:{line:Line;voice:Voice;rate?:number}){
   return <>
     <div className="speech">
       <b lang="ko">{line.ko}</b>
-      <button className={'sound'+(current?' on':'')} aria-label={line.ja+'を聞く'} onClick={()=>voice.play([line.key],rate)}>
+      <button type="button" className={'sound'+(current?' on':'')} aria-label={line.ja+'を聞く'} onClick={()=>voice.play([line.key],rate)}>
         {current?<AudioLines size={20}/>:<Volume2 size={20}/>}
       </button>
     </div>
@@ -102,17 +102,24 @@ export function Speaking({id,voice,spoken,specialDone=[],finish}:Props & {specia
     select(old=>{const copy=[...old];copy[turn]=other;return copy})
     voice.play([current.answers[other].key])
   }
+  const playingScene=voice.together && voice.groupTag==='scene-model'
   function model(){
-    if(voice.together) voice.clear()
-    else voice.play(done?turns.flatMap((t,i)=>[t.ask.key,t.answers[choices[i]??0].key]):[current.ask.key,answer.key])
+    if(playingScene) voice.clear()
+    else voice.play(
+      done
+        ? turns.flatMap((t,i)=>[{key:t.ask.key,rate:partnerRate},{key:t.answers[choices[i]??0].key}])
+        : [{key:current.ask.key,rate:partnerRate},{key:answer.key}],
+      undefined,
+      'scene-model'
+    )
   }
   return <section className="speaking-room color-1">
     <div className="room-heading">
       <a href="#speak"><ChevronLeft size={18}/>会話一覧</a>
       <div className="reading-options">
-        <button type="button" className={'tempo-toggle'+(nativeTempo?' on':'')} aria-pressed={nativeTempo} onClick={toggleTempo} title="相手の韓国語を現地の自然な速さ（1.2倍）で聞く">
+        {!done && <button type="button" className={'tempo-toggle'+(nativeTempo?' on':'')} aria-pressed={nativeTempo} onClick={toggleTempo} title="相手の韓国語を現地の自然な速さ（1.2倍）で聞く">
           <Gauge size={14}/>現地スピード
-        </button>
+        </button>}
         <KanaToggle/>
       </div>
     </div>
@@ -126,24 +133,24 @@ export function Speaking({id,voice,spoken,specialDone=[],finish}:Props & {specia
           return <div key={line.key} className="said-line"><Script line={line} voice={voice}/></div>
         })}
         <div className="room-actions">
-          <button onClick={model}>{voice.together?<Square size={15}/>:<CirclePlay size={19}/>}{voice.together?'停止':'通して聞く'}</button>
-          <button onClick={()=>begin(0,false)}><Repeat2 size={18}/>もう一度</button>
+          <button type="button" onClick={model}>{playingScene?<Square size={15}/>:<CirclePlay size={19}/>}{playingScene?'停止':'通して聞く'}</button>
+          <button type="button" onClick={()=>begin(0,false)}><Repeat2 size={18}/>もう一度</button>
         </div>
         <a className="primary" href={scenes[id]?'#speak/'+(id+1):'#speak'}>{scenes[id]?'次のシーンへ':'会話一覧へ'}<ArrowRight size={19}/></a>
       </div>:<>
         <div className="room-tabs">
-          {['まねして話す','自分で答える'].map((label,i)=><button key={label}
+          {['まねして話す','自分で答える'].map((label,i)=><button type="button" key={label}
             aria-pressed={role===Boolean(i)} onClick={()=>begin(0,Boolean(i))}>{label}</button>)}
         </div>
         <div className="turn-dots" aria-label="やりとり">
-          {turns.map((t,i)=><button key={t.ask.key} aria-current={turn===i?'step':undefined} aria-label={(i+1)+'番目のやりとり'} onClick={()=>begin(i,role)}>{i+1}</button>)}
+          {turns.map((t,i)=><button type="button" key={t.ask.key} aria-current={turn===i?'step':undefined} aria-label={(i+1)+'番目のやりとり'} onClick={()=>begin(i,role)}>{i+1}</button>)}
         </div>
         <div className="exchange" aria-live="polite">
           <div className="turn partner">
             <img src="/art/hori-face.webp" width="58" height="58" alt="ホリ"/>
             <div className={'balloon'+(voice.active===current.ask.key?' talking':'')}>
               <div className="you">{scene.role}{nativeTempo && <span className="tempo-badge">1.2×</span>}</div>
-              {hidden?<button className="listen-ask" onClick={()=>voice.play([current.ask.key],partnerRate)}><Volume2 size={22}/>もう一度聞く</button>:
+              {hidden?<button type="button" className="listen-ask" onClick={()=>voice.play([current.ask.key],partnerRate)}><Volume2 size={22}/>もう一度聞く</button>:
                 <Script line={current.ask} voice={voice} rate={partnerRate}/>}
             </div>
           </div>
@@ -152,17 +159,17 @@ export function Speaking({id,voice,spoken,specialDone=[],finish}:Props & {specia
               <div className="you">あなた</div>
               {hidden?<><strong>{answer.ja}</strong><small>韓国語で言ってみよう</small></>:<>
                 <Script line={answer} voice={voice}/>
-                {current.answers.length>1 && <button className="swap" onClick={toggleAnswer}><Repeat2 size={16}/>別の答え</button>}
+                {current.answers.length>1 && <button type="button" className="swap" onClick={toggleAnswer}><Repeat2 size={16}/>別の答え</button>}
               </>}
             </div>
             <img src="/art/bear.svg" width="58" height="58" alt="あなた"/>
           </div>
         </div>
         <div className="room-actions">
-          {!hidden && <button className="model" onClick={model}>{voice.together?<><Square size={15}/>停止</>:<><CirclePlay size={19}/>お手本</>}</button>}
+          {!hidden && <button type="button" className="model" onClick={model}>{playingScene?<><Square size={15}/>停止</>:<><CirclePlay size={19}/>お手本</>}</button>}
           <Recorder key={[turn,role,pick].join('-')} voice={voice} modelKey={answer.key}/>
         </div>
-        <button className="primary room-next" onClick={next}>
+        <button type="button" className="primary room-next" onClick={next}>
           {hidden?'お手本を確認':!last?'次のやりとりへ':role?'会話を終える':'自分で答えてみる'}<ArrowRight size={19}/>
         </button>
       </>}

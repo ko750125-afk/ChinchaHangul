@@ -184,10 +184,12 @@ for (const q of PLACEMENT_QUESTIONS) {
   const mp3Path = 'public/voice/' + q.audioKey + '.mp3'
   assert.ok(statSync(mp3Path).size > 1024, `Placement audio missing: ${mp3Path}`)
 }
-assert.equal(evaluatePlacement([0, 0, 0, 0, 0, 0]).startLesson, 1)
-assert.equal(evaluatePlacement([1, 0, 1, 1, 0, 0]).startLesson, 11)
-assert.equal(evaluatePlacement([1, 0, 0, 0, 1, 1]).startLesson, 21)
-assert.equal(evaluatePlacement([1, 0, 0, 0, 0, 0]).startLesson, 31)
+// flags: 1 = correct answer for that question (answer positions are shuffled, so derive from `correct`)
+const answersFor = flags => flags.map((f, i) => (f ? PLACEMENT_QUESTIONS[i].correct : (PLACEMENT_QUESTIONS[i].correct + 1) % 3))
+assert.equal(evaluatePlacement(answersFor([0, 0, 0, 0, 0, 0])).startLesson, 1)
+assert.equal(evaluatePlacement(answersFor([1, 1, 0, 0, 0, 0])).startLesson, 11)
+assert.equal(evaluatePlacement(answersFor([1, 1, 1, 1, 0, 0])).startLesson, 21)
+assert.equal(evaluatePlacement(answersFor([1, 1, 1, 1, 1, 1])).startLesson, 31)
 
 // 6. Pattern Substitution & Application Drill across all 60 lessons
 let distractorRounds = 0

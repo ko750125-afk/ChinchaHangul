@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AudioLines, Play, Pause, SkipBack, SkipForward, RotateCcw, Volume2 } from 'lucide-react'
+import { RECORDING_START_EVENT } from '../audio/use-voice'
 import type { GuideProps } from './lesson-guide'
 import './guide-player.css'
 
@@ -42,6 +43,11 @@ export function GuidePlayer({source,duration,starts,names,koreanKey,koreanLabel,
   useEffect(()=>{
     if(!active||voice.active)player.current?.pause()
   },[active,voice.active])
+  useEffect(()=>{
+    const pauseGuide=()=>player.current?.pause()
+    window.addEventListener(RECORDING_START_EVENT,pauseGuide)
+    return ()=>window.removeEventListener(RECORDING_START_EVENT,pauseGuide)
+  },[])
   useEffect(()=>{
     if(player.current)player.current.playbackRate=voice.rate
   },[voice.rate])
@@ -86,21 +92,19 @@ export function GuidePlayer({source,duration,starts,names,koreanKey,koreanLabel,
       <b>音声レッスン</b><span>{chapter+1} / {starts.length}　{names[chapter]}</span>
     </div>
     <div className={'guide-picture'+(targetKey?' clickable-board':'')+(koPlaying?' speaking-board':'')}
-      onClick={targetKey?listenKorean:undefined}
-      role={targetKey?'button':undefined}
-      tabIndex={targetKey?0:undefined}
-      aria-label={targetKey?(targetLabel??'韓国語')+' の韓国語音声を聞く':undefined}
-      onKeyDown={targetKey?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();listenKorean()}}:undefined}>
-      {targetKey && <span className={'guide-ko-badge'+(koPlaying?' on':'')}>
+      onClick={targetKey?listenKorean:undefined}>
+      {targetKey && <button type="button" className={'guide-ko-badge'+(koPlaying?' on':'')}
+        onClick={e=>{e.stopPropagation();listenKorean()}}
+        aria-label={(targetLabel??'韓国語')+' の韓国語音声を聞く'}>
         {koPlaying?<AudioLines size={14}/>:<Volume2 size={14}/>}
         <span lang="ko">{targetLabel??'韓国語'}</span>
         <small>タップで発音</small>
-      </span>}
+      </button>}
       {picture}
-      <div className="guide-caption" lang={lang}>{caption}</div>
+      <div className="guide-caption" lang={lang} aria-live="polite">{caption}</div>
     </div>
     <div className="guide-controls">
-      <button className="guide-start" onClick={toggle}>
+      <button type="button" className="guide-start" onClick={toggle}>
         {playing?<Pause size={17}/>:ended?<RotateCcw size={17}/>:<Play size={17}/>}
         {playing?'一時停止':ended?'もう一度':ms?'再開':'授業を聞く'}
       </button>
@@ -108,9 +112,9 @@ export function GuidePlayer({source,duration,starts,names,koreanKey,koreanLabel,
         aria-pressed={koPlaying} aria-label={(targetLabel??'韓国語')+(koPlaying?' の音声を停止':' の韓国語だけ聞く')}>
         {koPlaying?<AudioLines size={16}/>:<Volume2 size={16}/>}音だけ
       </button>}
-      <button aria-label="前の説明" onClick={()=>seek(starts[Math.max(0,chapter-1)])}><SkipBack size={17}/></button>
+      <button type="button" aria-label="前の説明" onClick={()=>seek(starts[Math.max(0,chapter-1)])}><SkipBack size={17}/></button>
       <input type="range" aria-label="授業の位置" min="0" max={duration} step="1" aria-valuetext={names[chapter]+' '+time(ms)} value={ms} onChange={e=>seek(Number(e.target.value))}/>
-      <button aria-label="次の説明" disabled={chapter===starts.length-1} onClick={()=>seek(starts[chapter+1])}><SkipForward size={17}/></button>
+      <button type="button" aria-label="次の説明" disabled={chapter===starts.length-1} onClick={()=>seek(starts[chapter+1])}><SkipForward size={17}/></button>
       <small>{time(ms)} / {time(duration)}</small>
     </div>
     {error && <p role="alert">音声を読み込めませんでした。接続を確認して、再生し直してください。</p>}

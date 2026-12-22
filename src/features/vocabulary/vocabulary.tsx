@@ -122,9 +122,10 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
         <button type="button" className="primary" onClick={()=>setQuery('')}>すべての単語を見る</button>
       </div>
     )}
-    {!searching && !list.length && !added.length && !missed.length && (!review || dueCount===0) && <div className="empty">
+    {!searching && !list.length && !added.length && !missed.length && <div className="empty">
       <img alt="" src="/art/unit-4.webp" width="136"/>
-      <h2>復習するカードはありません</h2><p>ブックマークや間違えた項目がここに並びます。</p>
+      <h2>{review && dueCount>0?'保存した単語カードはまだありません':'復習するカードはありません'}</h2>
+      <p>{review && dueCount>0?'上の「今日の3分復習」から完了した課を復習するか、単語帳のしおりボタンで苦手な単語を登録できます。':'ブックマークや間違えた項目がここに並びます。'}</p>
       <a className="primary" href="#words">単語帳を開く <ArrowRight size={20}/></a>
     </div>}
     <div className="word-grid">
@@ -157,17 +158,17 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
         return <article key={id} className={'word new-word'+(hideKo?' recall-ko':'')}>
           <Flag id={id} tools={tools}/>
           {hideKo?<>
-            <img className="recall-pic" src={artSrc} width="110" height="110" loading="lazy" decoding="async" alt=""/>
+            <img className="recall-pic" src={artSrc} width="110" height="110" loading="lazy" decoding="async" alt="" onError={e=>{e.currentTarget.src='/art/hori-face.webp'}}/>
             <div className="recall-prompt">{ja}</div>
             <button type="button" className="flip reveal-ko" onClick={()=>revealCourseWord(id,ko)}>
               <Eye size={15}/>韓国語を見る
             </button>
           </>:<>
-            <button className="picture-button" onClick={()=>tools.voice.play([courseKey(ko)])} aria-label={ko+'を聞く'}>
-              <img src={artSrc} width="120" height="120" loading="lazy" decoding="async" alt=""/>
+            <button type="button" className="picture-button" onClick={()=>tools.voice.play([courseKey(ko)])} aria-label={ko+'を聞く'}>
+              <img src={artSrc} width="120" height="120" loading="lazy" decoding="async" alt="" onError={e=>{e.currentTarget.src='/art/hori-face.webp'}}/>
               <span lang="ko">{ko}<Volume2 className={tools.voice.active===courseKey(ko)?'speaking':''} size={19}/></span>
             </button>
-            {hideJa ? <button className="flip" onClick={()=>flip([...reveals,id])}>訳を見る</button> : <div className="meaning">{ja}</div>}
+            {hideJa ? <button type="button" className="flip" onClick={()=>flip([...reveals,id])}>訳を見る</button> : <div className="meaning">{ja}</div>}
           </>}
           <a className="word-model" href={'#lesson/'+no+'/words'}>第{no}課<ChevronRight size={15}/></a>
         </article>

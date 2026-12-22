@@ -1,4 +1,4 @@
-import { resumeStudy, stages } from '../shared/progress/study-position'
+import { nextRecommendedLesson, resumeStudy, stages } from '../shared/progress/study-position'
 import { BackupPanel, type ProgressControls } from '../shared/progress/backup-panel'
 import type { StreakSummary } from '../shared/progress/streak'
 import { OfflineAudio } from '../shared/audio/offline-audio'
@@ -62,7 +62,8 @@ function StreakCard({streak}:{streak:StreakSummary}){
 
 export function Dashboard({finished,dueCount,specialDone=0,streak}:{finished:number[];dueCount:number;specialDone?:number;streak:StreakSummary}){
   const resume=resumeStudy(finished)
-  const next=lessons.find(item=>!finished.includes(item.no))
+  const nextNo=nextRecommendedLesson(finished,lessons.length)
+  const next=nextNo!==undefined?lessons.find(item=>item.no===nextNo):undefined
   const current=resume?.no??next?.no??lessons[0].no
   const level=Math.floor((current-1)/10)
   const step=resume?.step??0

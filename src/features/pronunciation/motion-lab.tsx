@@ -83,9 +83,9 @@ export function MotionLab({word,options,close}:Props){
     seek(poster(next))
   }
 
-  return <dialog className="motion-lab" ref={dialog} aria-label="発音の動き" onCancel={close}>
+  return <dialog className="motion-lab" ref={dialog} aria-label="発音の動き" onCancel={close} onClose={close}>
     <div className="motion-heading"><h3>発音の動き</h3>
-      <button onClick={close} aria-label="閉じる"><X size={20}/></button>
+      <button type="button" onClick={close} aria-label="閉じる"><X size={20}/></button>
     </div>
     <audio ref={player} src={'/voice/'+courseKey(selected)+'.mp3'} preload="auto" onError={()=>{fail(true);setPlaying(false)}}/>
     <div className="motion-options">{options.map(item=>

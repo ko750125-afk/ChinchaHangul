@@ -198,7 +198,7 @@
  main.wrap:has(.puzzle){padding-top:8px}
  .puzzle{--scene:24svh;--air:12px;--piece:7.1svh;--square:15svh}
  .puzzle.embedded{--scene:18svh;--air:6px;--piece:6svh;--square:12.5svh}
- .classroom:has(.embedded) .lesson-bar{margin-bottom:7px}
+ .classroom:has(.embedded) :is(.lesson-bar,.study-location){margin-bottom:7px}
  .classroom:has(.embedded) .stepper{margin-bottom:4px}
  .classroom .stage:has(.puzzle){padding:9px}
  .puzzle.embedded .tile-tray{padding-block:16px 22px}
@@ -207,10 +207,10 @@
  main.wrap:has(.puzzle){padding-top:6px}
  .puzzle-title{margin-bottom:5px}
  .puzzle{--scene:23svh;--air:8px}
- .classroom:has(.embedded) .lesson-bar{margin-bottom:4px}
+ .classroom:has(.embedded) :is(.lesson-bar,.study-location){margin-bottom:4px}
  .classroom:has(.embedded) .stepper{margin-bottom:2px}
- .classroom:has(.embedded) .lesson-bar small{display:none}
- .classroom:has(.embedded) .lesson-bar h1{font-size:18px;margin:0}
+ .classroom:has(.embedded) :is(.lesson-bar,.study-title) small{display:none}
+ .classroom:has(.embedded) :is(.lesson-bar,.study-title) h1{font-size:18px;margin:0}
  .top:has(+ main .puzzle) .bar{height:51px}
  .puzzle.embedded{--scene:19svh;--piece:clamp(40px,6svh,45px);--square:clamp(85px,13svh,96px)}
  .puzzle.embedded .tile-tray{padding-block:13px 20px}
@@ -222,7 +222,7 @@
  .puzzle.embedded .tile-pack{grid-template-columns:repeat(6,var(--piece));column-gap:15px}
 }
 @media(max-height:658px) and (max-width:785px){
- .classroom:has(.embedded) .lesson-bar{display:none}
+ .classroom:has(.embedded) :is(.lesson-bar,.study-location){display:none}
  .puzzle.embedded .game-tools{top:6px}
  .puzzle.embedded .game-tools>*{height:28px}
  .classroom .stage:has(.puzzle){padding:6px 8px 8px}

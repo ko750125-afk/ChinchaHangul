@@ -9,6 +9,23 @@ interface BeforeInstallPromptEvent extends Event {
 
 const DISMISS_KEY = 'chincha:study:v1:hide-install'
 
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null
+let appAlreadyInstalled = false
+const promptSubscribers = new Set<() => void>()
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault()
+    deferredInstallPrompt = e as BeforeInstallPromptEvent
+    promptSubscribers.forEach(fn => fn())
+  })
+  window.addEventListener('appinstalled', () => {
+    appAlreadyInstalled = true
+    deferredInstallPrompt = null
+    promptSubscribers.forEach(fn => fn())
+  })
+}
+
 function isStandaloneMode(): boolean {
   if (typeof window === 'undefined') return false
   return (
@@ -26,8 +43,8 @@ function isAppleMobile(): boolean {
 }
 
 export function InstallGuide({ compact = false }: { compact?: boolean }) {
-  const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null)
-  const [installed, setInstalled] = useState(isStandaloneMode)
+  const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(() => deferredInstallPrompt)
+  const [installed, setInstalled] = useState(() => appAlreadyInstalled || isStandaloneMode())
   const [dismissed, setDismissed] = useState(() => {
     try {
       return localStorage.getItem(DISMISS_KEY) === '1'
@@ -38,19 +55,14 @@ export function InstallGuide({ compact = false }: { compact?: boolean }) {
   const [showSteps, setShowSteps] = useState(false)
 
   useEffect(() => {
-    function onBeforeInstall(e: Event) {
-      e.preventDefault()
-      setPromptEvent(e as BeforeInstallPromptEvent)
+    function sync() {
+      setPromptEvent(deferredInstallPrompt)
+      if (appAlreadyInstalled) setInstalled(true)
     }
-    function onInstalled() {
-      setInstalled(true)
-      setPromptEvent(null)
-    }
-    window.addEventListener('beforeinstallprompt', onBeforeInstall)
-    window.addEventListener('appinstalled', onInstalled)
+    promptSubscribers.add(sync)
+    sync()
     return () => {
-      window.removeEventListener('beforeinstallprompt', onBeforeInstall)
-      window.removeEventListener('appinstalled', onInstalled)
+      promptSubscribers.delete(sync)
     }
   }, [])
 
@@ -62,8 +74,13 @@ export function InstallGuide({ compact = false }: { compact?: boolean }) {
     if (promptEvent) {
       await promptEvent.prompt()
       const choice = await promptEvent.userChoice
-      if (choice.outcome === 'accepted') setInstalled(true)
+      if (choice.outcome === 'accepted') {
+        appAlreadyInstalled = true
+        setInstalled(true)
+      }
+      deferredInstallPrompt = null
       setPromptEvent(null)
+      promptSubscribers.forEach(fn => fn())
     } else {
       setShowSteps(open => !open)
     }
@@ -89,7 +106,7 @@ export function InstallGuide({ compact = false }: { compact?: boolean }) {
           <small>
             {apple
               ? 'iPhone / iPad でもフル画面・オフライン対応でサクサク学べます'
-              : 'インストール不要でオフライン復習や記録の保持がさらに安定します'}
+              : 'アプリストア不要で、オフライン復習や記録の保持がさらに安定します'}
           </small>
         </div>
         <div className="install-btns">

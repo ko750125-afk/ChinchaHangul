@@ -99,8 +99,14 @@ export function selectDueLessons(
 ): number[] {
   const missedValid = missed.filter(no => Number.isInteger(no) && no >= 1 && no <= 60)
   const dueEntries = Object.values(srs)
-    .filter(entry => finished.includes(entry.no) && entry.due <= today && !missedValid.includes(entry.no))
-    .sort((a, b) => (a.due === b.due ? a.stage - b.stage || a.no - b.no : a.due.localeCompare(b.due)))
+    .filter(entry => entry.due <= today && !missedValid.includes(entry.no))
+    .sort((a, b) => {
+      // Prioritize completed lessons or earlier due dates
+      if (a.due !== b.due) return a.due.localeCompare(b.due)
+      const aDone = finished.includes(a.no) ? 0 : 1
+      const bDone = finished.includes(b.no) ? 0 : 1
+      return aDone - bDone || a.stage - b.stage || a.no - b.no
+    })
     .map(entry => entry.no)
 
   return [...new Set([...missedValid, ...dueEntries])].slice(0, limit)
@@ -108,14 +114,14 @@ export function selectDueLessons(
 
 export function countDueLessons(
   srs: SrsMap,
-  finished: readonly number[],
+  _finished: readonly number[],
   missed: readonly number[],
   today = localDay()
 ): number {
   const missedSet = new Set(missed.filter(no => Number.isInteger(no) && no >= 1 && no <= 60))
   let count = missedSet.size
   for (const entry of Object.values(srs)) {
-    if (finished.includes(entry.no) && entry.due <= today && !missedSet.has(entry.no)) count++
+    if (entry.due <= today && !missedSet.has(entry.no)) count++
   }
   return count
 }

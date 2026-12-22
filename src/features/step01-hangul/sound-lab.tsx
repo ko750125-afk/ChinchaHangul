@@ -85,7 +85,7 @@ export function SoundLab({no,voice,initial}:Props & {initial?:string}){
         {voice.active===key?<AudioLines size={19}/>:<Volume2 size={19}/>}
       </button>
     </div>
-    {spoken!==written?<p className="lab-note">子音の後の <b lang="ko">ㅢ</b> は <b lang="ko">ㅣ</b> と読みます。<b lang="ko">{written} → [{spoken}]</b></p>:
+    {spoken!==written?<p className="lab-note"><b lang="ko">ㅇ</b> 以外の子音の後の <b lang="ko">ㅢ</b> は <b lang="ko">ㅣ</b> と読みます。<b lang="ko">{written} → [{spoken}]</b></p>:
       c==='ㅇ'?<p className="lab-note">最初の <b lang="ko">ㅇ</b> は発音せず、母音だけを読みます。</p>:
       <p className="lab-note">{otherName}をタップするか、上の枠にドラッグ</p>}
     <div className="sound-tray" role="group" aria-label={'入れ替える'+otherName}>

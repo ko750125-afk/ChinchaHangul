@@ -68,7 +68,7 @@ export function DailyReview({ srs, voice, clearMissed, onStudy }: Props) {
             })}
           </div>
           <a className="primary advance" href="#home">
-            ホームへ戻る
+            ホームに戻る
             <ArrowRight size={19} />
           </a>
         </article>
@@ -79,8 +79,9 @@ export function DailyReview({ srs, voice, clearMissed, onStudy }: Props) {
   const currentNo = sessionIds[index]
   const lesson = lessons.find(l => l.no === currentNo) ?? lessons[0]
   const [ask, reply] = lesson.dialogue
-  const prevStage = srs.map[currentNo]?.stage ?? 0
-  const nextInterval = SRS_INTERVALS[Math.min(SRS_INTERVALS.length - 1, prevStage + 1)]
+  const existingEntry = srs.map[currentNo]
+  const nextStage = existingEntry ? Math.min(SRS_INTERVALS.length - 1, existingEntry.stage + 1) : 0
+  const nextInterval = SRS_INTERVALS[nextStage]
 
   function showAnswer() {
     setRevealed(true)
@@ -90,7 +91,8 @@ export function DailyReview({ srs, voice, clearMissed, onStudy }: Props) {
   function submitGrade(remembered: boolean) {
     voice.clear()
     srs.grade(currentNo, remembered)
-    if (remembered) clearMissed(currentNo)
+    // Once graded in SRS (either 1 day later or N days later), SRS owns the schedule so 'missed' doesn't re-trigger immediately today
+    clearMissed(currentNo)
     onStudy?.()
     setResults([...results, { no: currentNo, ok: remembered }])
     setRevealed(false)

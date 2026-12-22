@@ -22,3 +22,17 @@ export function resumeStudy(finished:number[]){
     }
   }catch{/* The course still opens without local storage. */}
 }
+
+export function nextRecommendedLesson(finished: readonly number[], totalLessons = 60): number | undefined {
+  if (finished.length >= totalLessons) return undefined
+  const doneSet = new Set(finished)
+  // Continue forward from the highest completed lesson first (e.g., after placement jump to Lesson 31 -> Lesson 32)
+  const highestDone = finished.reduce((max, n) => (n > max && n <= totalLessons ? n : max), 0)
+  for (let no = highestDone + 1; no <= totalLessons; no++) {
+    if (!doneSet.has(no)) return no
+  }
+  for (let no = 1; no <= totalLessons; no++) {
+    if (!doneSet.has(no)) return no
+  }
+  return undefined
+}

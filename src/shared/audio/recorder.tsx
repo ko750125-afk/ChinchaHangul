@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeftRight, CirclePlay, Mic, Square } from 'lucide-react'
-import type { Voice } from './use-voice'
+import { notifyRecordingStart, RECORDING_START_EVENT, type Voice } from './use-voice'
 import {
   compareWaveforms,
   decodeAudioBlob,
@@ -8,6 +8,8 @@ import {
   type WaveformProfile,
 } from './waveform'
 import './recorder.css'
+
+let nextRecorderInstanceId = 1
 
 function WaveSvg({ bars, color }: { bars: number[]; color: string }) {
   const step = 100 / bars.length
@@ -33,13 +35,14 @@ function WaveSvg({ bars, color }: { bars: number[]; color: string }) {
 
 // One short take, scoped to the current reply. No upload or persistent storage.
 export function Recorder({ voice, modelKey }: { voice: Voice; modelKey?: string }) {
+  const [instanceId] = useState(() => nextRecorderInstanceId++)
   const [status, set] = useState<'idle' | 'asking' | 'live' | 'error'>('idle')
   const [take, save] = useState('')
   const [waves, setWaves] = useState<{ model: WaveformProfile; learner: WaveformProfile } | null>(null)
   const live = useRef<MediaRecorder | null>(null)
   const session = useRef(0)
   const timer = useRef(0)
-  const { clear, active, together } = voice
+  const { clear, active, together, groupTag } = voice
   function stop() {
     window.clearTimeout(timer.current)
     const recorder = live.current
@@ -59,12 +62,21 @@ export function Recorder({ voice, modelKey }: { voice: Voice; modelKey?: string 
         set('idle')
       }
     }
+    function onOtherRecorder(e: Event) {
+      const otherId = (e as CustomEvent<number>).detail
+      if (otherId !== instanceId) {
+        discard()
+        set(prev => (prev === 'asking' || prev === 'live' ? 'idle' : prev))
+      }
+    }
     document.addEventListener('visibilitychange', hide)
+    window.addEventListener(RECORDING_START_EVENT, onOtherRecorder)
     return () => {
       document.removeEventListener('visibilitychange', hide)
+      window.removeEventListener(RECORDING_START_EVENT, onOtherRecorder)
       discard()
     }
-  }, [])
+  }, [instanceId])
   useEffect(() => () => {
     if (take) URL.revokeObjectURL(take)
   }, [take])
@@ -74,6 +86,7 @@ export function Recorder({ voice, modelKey }: { voice: Voice; modelKey?: string 
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return null
   async function start() {
     const id = ++session.current
+    notifyRecordingStart(instanceId)
     clear()
     set('asking')
     let stream: MediaStream | undefined
@@ -128,7 +141,8 @@ export function Recorder({ voice, modelKey }: { voice: Voice; modelKey?: string 
     }
   }
 
-  const comparing = Boolean(take && modelKey && together && (active === modelKey || active === take))
+  const compareTag = `compare-${instanceId}`
+  const comparing = Boolean(take && modelKey && together && groupTag === compareTag && (active === modelKey || active === take))
   const comparison = waves ? compareWaveforms(waves.model, waves.learner) : null
 
   return (
@@ -168,7 +182,7 @@ export function Recorder({ voice, modelKey }: { voice: Voice; modelKey?: string 
           <button
             type="button"
             className="take compare-both"
-            onClick={() => (comparing ? clear() : voice.play([modelKey, take]))}
+            onClick={() => (comparing ? clear() : voice.play([modelKey, take], undefined, compareTag))}
           >
             {comparing ? (
               <>

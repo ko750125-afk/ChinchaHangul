@@ -64,7 +64,7 @@ export const dialogue: Dialogue = {
   "prompt": [
     "직업이 뭐예요?",
     "お仕事は何ですか？",
-    "チゴビ ムォエヨ？"
+    "チゴビ ムォイェヨ？"
   ],
   "reply": [
     "저는 학생입니다.",

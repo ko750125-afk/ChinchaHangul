@@ -109,7 +109,7 @@
 }
 @media(max-height:740px) and (max-width:620px){
  main.wrap:has(.writing,.dialogue){padding-top:7px}
- .classroom:has(.writing,.dialogue) .lesson-bar{margin-bottom:7px}
+ .classroom:has(.writing,.dialogue) :is(.lesson-bar,.study-location){margin-bottom:4px;padding-block:6px}
  .classroom .stage:has(.writing){padding-block:10px 4px}
  .classroom .stage:has(.dialogue){padding-block:14px}
  .writing h2{font-size:18px}
@@ -123,8 +123,8 @@
 }
 @media(max-height:700px) and (max-width:620px){
  .top:has(+ main .writing,+ main .dialogue) .bar{height:52px}
- .classroom:has(.writing,.dialogue) .lesson-bar small{display:none}
- .classroom:has(.writing,.dialogue) .lesson-bar h1{font-size:19px;margin-top:0}
+ .classroom:has(.writing,.dialogue) :is(.lesson-bar,.study-title) small{display:none}
+ .classroom:has(.writing,.dialogue) :is(.lesson-bar,.study-title) h1{font-size:17px;margin-top:0}
  .writing .paper{min-width:170px;width:31svh}
  .classroom:has(.writing,.dialogue) .stepper{margin-bottom:4px}
  .dialog-actions{margin-top:4px}
@@ -132,7 +132,7 @@
 }
 @media(max-height:635px) and (max-width:620px){
  .classroom:has(.writing,.dialogue) .stepper button{min-height:32px;padding-top:7px}
- .classroom:has(.writing,.dialogue) .lesson-bar{margin-bottom:2px}
+ .classroom:has(.writing,.dialogue) :is(.lesson-bar,.study-location){margin-bottom:2px;padding-block:4px}
  .classroom .stage:has(.writing){padding-top:6px}
  .writing:has(.later){display:grid;grid-template-columns:1fr auto;align-items:center}
  .writing:has(.later)>:not(.advance,.later){grid-column:1/-1}

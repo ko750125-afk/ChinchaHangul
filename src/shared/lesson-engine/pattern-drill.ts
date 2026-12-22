@@ -37,13 +37,40 @@ export function buildPatternDrill(lesson: StudyLesson, rng: () => number = Math.
     ...lesson.words.map(([ko]) => ko.replace(/[.!?]$/, '').trim()),
   ]
 
+  const EQUIVALENT_PAIRS: readonly [string, string][] = [
+    ['어디서', '어디에서'],
+    ['여기서', '여기에서'],
+    ['거기서', '거기에서'],
+    ['저기서', '저기에서'],
+    ['뭐', '무엇'],
+    ['건', '것은'],
+    ['게', '것이'],
+    ['걸', '것을'],
+  ]
+
+  function normalizeToken(token: string): string {
+    return token.replace(/[.,!?~]/g, '').trim()
+  }
+
   return selected.map(([ko, ja]) => {
     const parts = splitSentence(ko)
-    const partSet = new Set(parts)
-    const distractorCandidates = shuffle(
-      [...new Set(allTokens.filter(t => t && !partSet.has(t)))],
-      rng
-    )
+    const bannedNorms = new Set(parts.map(normalizeToken))
+    for (const [a, b] of EQUIVALENT_PAIRS) {
+      if (bannedNorms.has(a)) bannedNorms.add(b)
+      if (bannedNorms.has(b)) bannedNorms.add(a)
+    }
+
+    const uniqueByNorm: string[] = []
+    const seenNorms = new Set(bannedNorms)
+    for (const raw of allTokens) {
+      const cleaned = raw.replace(/^[.,!?]+|[.,!?]+$/g, '').trim()
+      const norm = normalizeToken(cleaned)
+      if (!cleaned || !norm || seenNorms.has(norm)) continue
+      seenNorms.add(norm)
+      uniqueByNorm.push(cleaned)
+    }
+
+    const distractorCandidates = shuffle(uniqueByNorm, rng)
     const distractors = distractorCandidates.slice(0, Math.min(2, distractorCandidates.length))
     const bank = shuffle([...parts, ...distractors], rng)
     if (bank.slice(0, parts.length).join('\u0000') === parts.join('\u0000') && bank.length > 1) {

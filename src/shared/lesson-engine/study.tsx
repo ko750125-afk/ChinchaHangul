@@ -69,7 +69,7 @@ function Notes({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
       const text=final?.[0]??glyph
       return <div key={i} className="pattern-row">
         <div><b lang={/[ぁ-ゟ一-龯]/.test(form)?'ja':'ko'}>{form}</b><strong>{meaning}</strong>
-          {sound && <button className="model-sound" onClick={()=>tools.voice.play([sound])} aria-label={text+' の発音'}>
+          {sound && <button type="button" className="model-sound" onClick={()=>tools.voice.play([sound])} aria-label={text+' の発音'}>
             <Headphones size={16}/><span lang="ko">{text}</span></button>}
         </div>
         <p>{hint}</p>
@@ -92,7 +92,7 @@ function Examples({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
   </div>
 }
 
-function Exchange({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
+function Exchange({lesson,tools,remember}:{lesson:StudyLesson;tools:Tools;remember:(el:HTMLElement)=>void}){
   const [challenge,setChallenge]=useState(false)
   const [visible,show]=useState(false)
   const [nativeTempo,setNativeTempo]=useState(false)
@@ -100,6 +100,7 @@ function Exchange({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
   const [ask,reply]=lesson.dialogue
   const blind=challenge && !visible
   const askRate=nativeTempo?NATIVE_TEMPO_RATE:undefined
+  const playingDialogue=voice.together && voice.groupTag==='lesson-dialogue'
 
   function selectMode(nextChallenge:boolean){
     setChallenge(nextChallenge)
@@ -144,7 +145,7 @@ function Exchange({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
           <ChangeHint text={ask[0]} voice={voice}/>
         </>}
       </div>
-      <Hear voice={voice} text={ask[0]} label="話しかける声を聞く"/>
+      <Hear voice={voice} text={ask[0]} rate={askRate} label="話しかける声を聞く"/>
     </div>
     <div className="study-line reply-turn">
       <strong>B</strong>
@@ -161,13 +162,17 @@ function Exchange({lesson,tools}:{lesson:StudyLesson;tools:Tools}){
     </div>
     <div className="exchange-tools">
       <Recorder key={`${lesson.no}-${challenge}`} voice={voice} modelKey={courseKey(reply[0])}/>
-      <button type="button" className="course-hear" onClick={()=>voice.together?voice.clear():voice.play(lesson.dialogue.map(([ko])=>courseKey(ko)))}>
-        <MessageCircle size={19}/>{voice.together?'停止':'会話を続けて聞く'}
+      <button type="button" className="course-hear" onClick={()=>playingDialogue?voice.clear():voice.play([
+        {key:courseKey(ask[0]),rate:askRate},
+        {key:courseKey(reply[0])}
+      ],undefined,'lesson-dialogue')}>
+        <MessageCircle size={19}/>{playingDialogue?'停止':'会話を続けて聞く'}
       </button>
       {visible && <button type="button" className="retry-exchange" onClick={challenge?retryBlind:()=>show(false)}>
         <RotateCcw size={16}/>隠してもう一度
       </button>}
-      <a className="retry-exchange drill-link" href={'#lesson/'+lesson.no+'/drill'}>
+      <a className="retry-exchange drill-link" href={'#lesson/'+lesson.no+'/drill'}
+        onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey)remember(event.currentTarget)}}>
         <Sparkles size={16}/>応用ドリル（3問）
       </a>
     </div>
@@ -195,11 +200,11 @@ export function Study({lesson,complete,review,done,start,...tools}:Props){
   const action=lessonAction(no,start)
   const step=Math.max(0,pages.indexOf('/'+start))
   const sample=samples.find(s=>s.no===no)
-  const origin=useRef<{source:HTMLElement;top:number}|null>(null)
+  const origin=useRef<{source:HTMLElement;top:number;returnStep:number}|null>(null)
   const header=useRef<HTMLElement>(null)
   const [finished,finish]=useState(false)
   function remember(source:HTMLElement){
-    origin.current={source,top:window.scrollY}
+    origin.current={source,top:window.scrollY,returnStep:step}
   }
   function back(){
     if(origin.current)history.back()
@@ -214,8 +219,9 @@ export function Study({lesson,complete,review,done,start,...tools}:Props){
     const previous=origin.current
     origin.current=null
     const request=requestAnimationFrame(()=>{
-      if(step===0 && previous){
-        previous.source.focus({preventScroll:true})
+      if(previous && step===previous.returnStep){
+        if(previous.source.isConnected)previous.source.focus({preventScroll:true})
+        else header.current?.focus({preventScroll:true})
         window.scrollTo(0,previous.top)
       }else{
         header.current?.focus({preventScroll:true})
@@ -224,11 +230,14 @@ export function Study({lesson,complete,review,done,start,...tools}:Props){
     })
     return ()=>cancelAnimationFrame(request)
   },[action,step,no,done])
+  useEffect(()=>{
+    if(start!=='check' && finished)finish(false)
+  },[start,finished])
   const clear=finished && step===3
   return <section className={'classroom study color-'+level}>
     <header className="study-location" tabIndex={-1} ref={header}>
       <div className="study-title">
-        {action?<button onClick={back}><ChevronLeft size={18}/>本編に戻る</button>:
+        {action?<button type="button" onClick={back}><ChevronLeft size={18}/>本編に戻る</button>:
          <a href={'#courses/'+level}><List size={18}/>目次</a>}
         <div><small>LEVEL {digits(level)} ・ 第{no}課{done && ' ・ 学習済み'}</small><h1><UnitTitle no={no}/></h1></div>
         {!action && <span>{clear?'完了':(step+1)+' / 4'}</span>}
@@ -249,11 +258,11 @@ export function Study({lesson,complete,review,done,start,...tools}:Props){
        start==='write'?<article className="stage"><Writing voice={tools.voice} no={no} selection={writingSet(no)} learned={false} next={back}/></article>:
        start==='drill'?<DrillStage lesson={lesson} voice={tools.voice} done={back}/>:
        sample && <Classroom {...tools} lesson={sample} start={start} leave={back}/>}
-      {start==='sound' && <button className="primary advance" onClick={back}>ポイントに戻る<ArrowRight size={18}/></button>}
+      {start==='sound' && <button type="button" className="primary advance" onClick={back}>ポイントに戻る<ArrowRight size={18}/></button>}
     </>}
     {step>0 && <article className="stage" key={step}>
       {step===1?<Examples lesson={lesson} tools={tools}/>:
-       step===2?<Exchange lesson={lesson} tools={tools}/>:
+       step===2?<Exchange lesson={lesson} tools={tools} remember={remember}/>:
        !clear?<Checkpoint lesson={lesson} voice={tools.voice} finish={()=>{
          complete();tools.voice.clear();finish(true);window.scrollTo(0,0)
        }} review={review}/>:

@@ -22,12 +22,20 @@ async function missing(cache,paths){
   return paths.filter(path=>!saved.has(new URL(keyFor(path),self.location.origin).href))
 }
 async function download(cache,paths,update){
-  let count=0
+  const total=paths.length
+  let completed=0,aborted=false
   async function worker(){
-    while(paths.length){
-      await save(cache,paths.pop())
-      count++
-      if(update && count%25===0)update(paths.length)
+    while(!aborted && paths.length){
+      const next=paths.pop()
+      if(!next)break
+      try{
+        await save(cache,next)
+      }catch(err){
+        aborted=true
+        throw err
+      }
+      completed++
+      if(update && completed%25===0)update(total-completed)
     }
   }
   await Promise.all(Array.from({length:10},worker))
@@ -61,19 +69,21 @@ self.addEventListener('message',e=>{
     function status(left,error=false){
       return {type:'voices',count:voices.length-left,total:voices.length,mb:config.voiceMB,busy:!!saving,error}
     }
-    const clients=await self.clients.matchAll()
-    const broadcast=(left,error)=>clients.forEach(client=>client.postMessage(status(left,error)))
+    const broadcast=async(left,error)=>{
+      const clients=await self.clients.matchAll()
+      clients.forEach(client=>client.postMessage(status(left,error)))
+    }
     const paths=await missing(cache,voices)
     if(e.data==='voice-status'||saving||!paths.length){
       e.source?.postMessage(status(paths.length))
       return
     }
-    saving=download(cache,paths,broadcast)
-    broadcast(paths.length)
+    saving=download(cache,paths,left=>{void broadcast(left)})
+    await broadcast(paths.length)
     let failed=false
     try{await saving}catch{failed=true}
     saving=null
-    broadcast((await missing(cache,voices)).length,failed)
+    await broadcast((await missing(cache,voices)).length,failed)
   })())
 })
 async function respond(req,path){

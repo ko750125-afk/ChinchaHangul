@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { Album, BookOpen, Bookmark, House, MessagesSquare, X } from 'lucide-react'
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { Album, BookOpen, Bookmark, House, MessagesSquare, RotateCcw, X } from 'lucide-react'
 import '@fontsource-variable/noto-sans-jp'
 import '@fontsource-variable/noto-sans-kr'
 import { CourseIndex, Dashboard, LevelLessons } from './components/pages'
@@ -25,6 +25,53 @@ const DailyReview=lazy(()=>import('./features/review/daily-review').then(({Daily
 const PlacementTest=lazy(()=>import('./features/placement/placement').then(({PlacementTest})=>({default:PlacementTest})))
 const Playground=lazy(()=>import('./features/playground/playground').then(({Playground})=>({default:Playground})))
 const siteName = 'チンチャハングル'
+
+class ChunkBoundary extends Component<{ children: ReactNode; routeKey: string }, { failed: boolean }> {
+  state = { failed: false }
+  componentDidUpdate(prev: { routeKey: string }) {
+    if (prev.routeKey !== this.props.routeKey && this.state.failed) {
+      this.setState({ failed: false })
+    }
+  }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch() {
+    try {
+      const key = 'chincha:chunk-reload'
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, '1')
+        location.reload()
+      }
+    } catch {
+      /* ignore sessionStorage restriction */
+    }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <div className="empty" role="alert">
+        <h2>新しいバージョンが公開されました</h2>
+        <p>画面を再読み込みすると最新の状態で続きから学習できます。</p>
+        <button
+          type="button"
+          className="primary"
+          onClick={() => {
+            try {
+              sessionStorage.removeItem('chincha:chunk-reload')
+            } catch {
+              /* ignore */
+            }
+            location.reload()
+          }}
+        >
+          <RotateCcw size={18} />
+          再読み込みする
+        </button>
+      </div>
+    )
+  }
+}
 const navigation = [
   {to:'home', label:'ホーム', Icon:House},
   {to:'speak', label:'会話', Icon:MessagesSquare},
@@ -64,9 +111,9 @@ export function School(){
       replaceBookmarks(snapshot.bookmarks)
       replaceMissed(snapshot.missed)
       replaceSpoken(snapshot.scenes)
-      if (snapshot.specials) replaceSpecials(snapshot.specials)
-      if (snapshot.studyDays) streak.replace(snapshot.studyDays)
-      if (snapshot.srs) srs.replace(snapshot.srs)
+      replaceSpecials(snapshot.specials ?? [])
+      streak.replace(snapshot.studyDays ?? [])
+      srs.replace(snapshot.srs ?? {})
     }
   }
   const scene = /^speak(?:\/(\d+))?$/.exec(route)
@@ -86,6 +133,10 @@ export function School(){
     return () => window.removeEventListener('hashchange',navigate)
   },[])
   useEffect(() => {
+    if (entry && !study) {
+      location.replace('#courses')
+      return
+    }
     window.scrollTo(0,0)
     clear()
     const heading = study
@@ -118,7 +169,7 @@ export function School(){
       </nav>
       <Speed voice={voice}/>
     </div></header>
-    <KanaGuide finished={finished}><main className="wrap" key={study && ['write','talk','practice','sound','drill'].includes(entry?.[2]??'')?'lesson/'+no:route}>
+    <KanaGuide finished={finished}><main className="wrap" key={study?'lesson/'+no:route}><ChunkBoundary routeKey={route}>
       {study ? <Suspense fallback={<p>読み込み中…</p>}><Study lesson={study} {...tools} start={entry?.[2]} complete={()=>{finish(no);srs.enroll(no);streak.markToday()}} done={finished.includes(no)}
           review={on=>mark(no,on)}/></Suspense>
        : scene ? <Suspense fallback={<p>読み込み中…</p>}><Speaking id={Number(scene[1])} voice={voice} spoken={spoken}
@@ -133,7 +184,7 @@ export function School(){
        : page.to === 'courses' ? <CourseIndex finished={finished} backup={backup}/>
        : page.to === 'words' || page.to === 'review' ? <Suspense fallback={<p>読み込み中…</p>}><Vocabulary {...tools} missed={missed} dueCount={srs.dueCount} review={page.to==='review'}/></Suspense>
        : <Dashboard finished={finished} dueCount={srs.dueCount} specialDone={specialDone.length} streak={streak.summary}/>}
-    </main></KanaGuide>
+    </ChunkBoundary></main></KanaGuide>
     {voice.failed && <button type="button" role="alert" className="notice" onClick={voice.clear}>音声を再生できませんでした。<X size={17}/></button>}
   </>
 }

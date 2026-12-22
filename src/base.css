@@ -97,7 +97,7 @@ main.wrap{padding:30px 0 58px}
 .empty{display:flex;align-items:center;flex-direction:column;padding:50px 16px;text-align:center}
 .empty h2{margin:20px 0 8px;font-size:22px}
 .empty p{font-size:15px;color:var(--muted);margin-bottom:25px}
-.notice{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);gap:15px;white-space:nowrap;color:white;font-size:14px;padding:14px;border-radius:14px;background:var(--ink);z-index:9}
+.notice{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:15px;white-space:nowrap;color:white;font-size:14px;padding:14px;border-radius:14px;background:var(--ink);z-index:9}
 @media(max-width:1150px){
  .wrap{width:92%}
  .bar{gap:12px}
