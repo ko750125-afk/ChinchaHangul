@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ChevronRight, Eye, Search, Volume2, X } from 'lucide-react'
 import { UnitTitle } from '../../shared/ui/unit-title'
-import { courses, digits } from '../../data/catalog'
+import { digits } from '../../data/catalog'
 import { picture, words } from '../../data/samples'
 import { dictionary, lessons } from '../../data/course'
 import { courseKey } from '../../shared/audio/course-key'
@@ -9,11 +9,13 @@ import { Hear } from '../../shared/audio/hear'
 import { Flag, Sound, type Tools } from '../../shared/ui/tools'
 import { SrsBanner } from '../../components/pages'
 import { matchesBilingual, normalizeQuery, searchLessonSentences } from './vocab-search'
+import { getWordPos, POS_CATEGORIES, POS_LABEL, type PosCategory } from './word-pos'
 
 function wordPicture(ko: string, ja: string) {
   return '/art/words/' + courseKey(ko + '|' + ja).slice(7) + '.webp'
 }
 
+type PosFilter = 'all' | PosCategory
 type MaskMode = 'none' | 'ja' | 'ko'
 const maskModes: { id: MaskMode; label: string }[] = [
   { id: 'none', label: 'すべて' },
@@ -24,25 +26,37 @@ const maskModes: { id: MaskMode; label: string }[] = [
 export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:boolean;missed:number[];dueCount?:number}){
   const [mask,setMask]=useState<MaskMode>('none')
   const [reveals,flip]=useState<number[]>([])
-  const [group,select]=useState(0)
+  const [pos,selectPos]=useState<PosFilter>('all')
   const [query,setQuery]=useState('')
   const q=normalizeQuery(query)
   const searching=!review && q.length>0
 
-  const added=[...dictionary.values()].filter(w=>
-    w.id>12 &&
-    (review
+  const allCourse=[...dictionary.values()].filter(w=>w.id>12)
+  const posCounts: Record<PosFilter, number> = {
+    all: words.length + allCourse.length,
+    noun: 0,
+    verb: 0,
+    adj: 0,
+    num: 0,
+    adv: 0,
+    expr: 0,
+  }
+  for(const w of words) posCounts[getWordPos(w.ko)]++
+  for(const w of allCourse) posCounts[getWordPos(w.ko)]++
+
+  const added=allCourse.filter(w=>
+    review
       ? tools.flagged.includes(w.id)
       : searching
         ? matchesBilingual(w.ko,w.ja,'',q)
-        : !group||w.levels.has(group))
+        : pos==='all'||getWordPos(w.ko)===pos
   )
   const list=words.filter(w=>
     review
       ? tools.flagged.includes(w.id)
       : searching
         ? matchesBilingual(w.ko,w.ja,w.answer,q)
-        : !group||Math.ceil(w.id/2)===group||dictionary.get(w.id)?.levels.has(group)
+        : pos==='all'||getWordPos(w.ko)===pos
   )
   const sentenceHits=searching?searchLessonSentences(lessons,q,12):[]
   const total=list.length+added.length
@@ -92,9 +106,14 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
         )}
       </div>
     )}
-    {!review && !searching && <div className="study-tiles">
-      {['すべて',...courses.map((_,i)=>'LEVEL '+digits(i+1))].map((label,i)=>
-        <button key={label} aria-pressed={i===group} onClick={()=>select(i)}>{label}</button>)}
+    {!review && !searching && <div className="study-tiles pos-tiles" role="group" aria-label="品詞で絞り込む">
+      <button type="button" aria-pressed={pos==='all'} onClick={()=>selectPos('all')}>
+        すべて<span className="pos-count">{posCounts.all}</span>
+      </button>
+      {POS_CATEGORIES.map(c=>
+        <button key={c.id} type="button" aria-pressed={pos===c.id} onClick={()=>selectPos(c.id)}>
+          {c.label}<span className="pos-count">{posCounts[c.id]}</span>
+        </button>)}
     </div>}
     {searching && sentenceHits.length>0 && (
       <div className="search-sentences">
@@ -132,7 +151,9 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
       {list.map(item=>{
         const hideKo=mask==='ko' && !reveals.includes(item.id)
         const hideJa=mask==='ja' && !reveals.includes(item.id)
+        const itemPos=getWordPos(item.ko)
         return <article key={item.id} className={'word'+(hideKo?' recall-ko':'')}>
+          <span className={'pos-badge pos-'+itemPos}>{POS_LABEL[itemPos]}</span>
           <Flag id={item.id} tools={tools}/>
           {hideKo?<>
             <img className="recall-pic" src={picture(item)} width="110" height="110" alt=""/>
@@ -155,7 +176,9 @@ export function Vocabulary({review,missed,dueCount=0,...tools}:Tools & {review:b
         const hideKo=mask==='ko' && !reveals.includes(id)
         const hideJa=mask==='ja' && !reveals.includes(id)
         const artSrc=wordPicture(ko,ja)
+        const itemPos=getWordPos(ko)
         return <article key={id} className={'word new-word'+(hideKo?' recall-ko':'')}>
+          <span className={'pos-badge pos-'+itemPos}>{POS_LABEL[itemPos]}</span>
           <Flag id={id} tools={tools}/>
           {hideKo?<>
             <img className="recall-pic" src={artSrc} width="110" height="110" loading="lazy" decoding="async" alt="" onError={e=>{e.currentTarget.src='/art/hori-face.webp'}}/>

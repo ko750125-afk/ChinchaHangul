@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>初心者専用アニメドラマ｜チンチャハングル 韓国語独学・会話</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f8fafc; /* slate-50 */
+      color: #0f172a; /* slate-900 */
+      padding-bottom: 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+    button:disabled { cursor: default; opacity: 0.35; }
+    [lang="ko"] { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+    ruby { ruby-position: over; }
+
+    /* ===== AniDramaHub Header (1:1 clone) ===== */
+    .hub-header {
+      border-bottom: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    .hub-header-in {
+      max-width: 1720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+    }
+    .hub-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .hub-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .hub-badge {
+      border-radius: 6px;
+      background: #0f766e; /* teal-700 */
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .hub-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .hub-main {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 16px 24px 0;
+    }
+    .hub-card {
+      border-radius: 24px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 639px) {
+      .hub-header-in { padding: 12px 16px; }
+      .hub-title { font-size: 16px; }
+      .hub-main { padding: 14px 14px 0; }
+      .hub-card { padding: 16px; }
+    }
+
+    /* ===== Episode Menu Nav (1:1 clone) ===== */
+    .ep-nav {
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      background: rgba(248, 250, 252, 0.8);
+    }
+    .part-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      scrollbar-width: none;
+    }
+    .part-bar::-webkit-scrollbar { display: none; }
+    .part-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #ffffff;
+      color: #475569;
+      box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.85);
+      transition: background 0.15s;
+    }
+    .part-btn:hover { background: #f1f5f9; }
+    .part-btn[aria-pressed="true"] {
+      background: #0f172a; /* slate-900 */
+      color: #fcd34d; /* amber-300 */
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+    .ep-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 8px 10px;
+    }
+    .ep-branch { font-size: 12px; color: #cbd5e1; }
+    .ep-btn {
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #475569;
+      transition: background 0.15s;
+    }
+    .ep-btn:hover { background: #e2e8f0; }
+    .ep-btn[aria-pressed="true"] {
+      background: #0f766e; /* teal-700 */
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .session-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid #e2e8f0;
+      padding: 6px 10px;
+    }
+    @media (max-width: 639px) { .session-bar { justify-content: center; } }
+    .free-range { font-size: 12px; font-weight: 600; color: #475569; }
+    .btn-play-all {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; background: #115e59; /* teal-800 */
+      padding: 8px 13px; font-size: 12px; font-weight: 700; color: #ffffff;
+    }
+    .btn-play-all:hover { background: #134e4a; }
+    .btn-timer-open {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; border: 1px solid #0f766e; background: #ffffff;
+      padding: 7px 13px; font-size: 12px; font-weight: 700; color: #115e59;
+    }
+    .btn-timer-open:hover { background: #f0fdfa; }
+    .session-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border-radius: 999px; background: rgba(4, 47, 46, 0.92);
+      padding: 4px 4px 4px 12px; font-size: 12px; font-weight: 700; color: #ffffff;
+    }
+    .session-pill .rem { color: #fde68a; font-variant-numeric: tabular-nums; }
+    .session-pill button {
+      border-radius: 999px; background: rgba(255,255,255,0.2);
+      padding: 5px 11px; color: #fff; font-size: 12px; font-weight: 700;
+    }
+
+    /* ===== Caption Option Toggles (1:1 clone) ===== */
+    .study-anchor { scroll-margin-top: 6px; }
+    .study-view { padding-top: 8px; margin-inline: auto; --script-width: 380px; }
+    @media (min-width: 1280px) { .study-view { --script-width: 420px; } }
+    @media (min-width: 1024px) {
+      .study-view { max-width: calc(max(480px, (100dvh - 304px) * 16 / 9) + var(--script-width) + 16px); }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .study-view { max-width: max(480px, calc((100dvh - 420px) * 16 / 9)); }
+    }
+
+    .caption-toggles {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px;
+    }
+    .cap-btn {
+      height: 36px; border-radius: 12px; border: 1px solid #e2e8f0;
+      background: #ffffff; color: #94a3b8;
+      padding: 0 12px; font-size: 12px; font-weight: 800; transition: 0.15s;
+    }
+    .cap-btn:hover { color: #475569; }
+    .cap-btn[aria-pressed="true"] {
+      border-color: #0d9488; background: #f0fdfa; color: #115e59;
+    }
+
+    /* ===== Main 2-Column Study Grid (1:1 clone) ===== */
+    .study-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 10px;
+    }
+    @media (min-width: 1024px) {
+      .study-grid { gap: 16px; grid-template-columns: minmax(0, 1fr) var(--script-width); }
+    }
+
+    .video-card, .script-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff;
+    }
+
+    .screen { position: relative; background: #0f172a; --caption-scale: 1; }
+    .screen:fullscreen, .screen[data-expanded="true"] {
+      display: grid; place-items: center; background: #101318;
+    }
+    .screen[data-expanded="true"] { position: fixed; inset: 0; z-index: 9999; }
+    .screen:fullscreen > .stage, .screen[data-expanded="true"] > .stage {
+      width: min(100%, 177.7778dvh);
+    }
+
+    .stage {
+      position: relative; aspect-ratio: 16 / 9; width: 100%;
+      overflow: hidden; background: #0f172a; user-select: none; cursor: pointer;
+    }
+    .stage video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .stage-click { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stage-grad {
+      pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.72), transparent);
+    }
+
+    /* Overlay Subtitles (1:1 clone with SUBTITLE_SHADOW) */
+    .caption-overlay {
+      pointer-events: none; position: absolute; left: 4%; right: 4%; bottom: 7%; text-align: center;
+    }
+    .caption-hit {
+      pointer-events: auto; max-width: 100%; border-radius: 8px; padding: 2px 8px;
+      text-align: center; color: #ffffff;
+      text-shadow: -2px -2px 0 rgba(15,23,42,0.92), 2px -2px 0 rgba(15,23,42,0.92),
+                   -2px 2px 0 rgba(15,23,42,0.92), 2px 2px 0 rgba(15,23,42,0.92),
+                   0 3px 8px rgba(0,0,0,0.6);
+    }
+    .caption-hit:hover { background: rgba(0, 0, 0, 0.16); }
+    .ov-main {
+      display: block; font-weight: 900; line-height: 1.75;
+      font-size: calc(clamp(18px, 2.4vw, 28px) * var(--caption-scale, 1));
+    }
+    .ov-main rt {
+      font-size: 0.45em; line-height: 1; font-weight: 700; color: #99f6e4;
+      text-shadow: -1px -1px 0 rgba(15,23,42,0.95), 1px -1px 0 rgba(15,23,42,0.95),
+                   -1px 1px 0 rgba(15,23,42,0.95), 1px 1px 0 rgba(15,23,42,0.95);
+    }
+    .ov-reading {
+      display: block; margin-top: 2px; font-weight: 700; line-height: 1.35; color: #fde68a;
+      font-size: calc(clamp(13px, 1.5vw, 18px) * var(--caption-scale, 1));
+    }
+    .ov-sub {
+      display: block; margin-top: 2px; font-weight: 800; line-height: 1.35;
+      font-size: calc(clamp(14px, 1.6vw, 21px) * var(--caption-scale, 1));
+    }
+
+    /* Animated Hand CaptionHint (1:1 clone) */
+    .caption-hint {
+      position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      width: max-content; font-size: clamp(13px, 1.25vw, 18px); font-weight: 800;
+      text-shadow: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.36));
+    }
+    .caption-hint > span {
+      background: #fff6d8; border: 2px solid #174b43; color: #133e38;
+      padding: 0.36em 1em; border-radius: 2em;
+    }
+    .caption-hint svg {
+      height: clamp(42px, 5.5vw, 76px);
+      animation: tapCaption 1.1s ease-in-out infinite;
+      transform-origin: center top;
+    }
+    @keyframes tapCaption {
+      0%, 100% { transform: translateY(-4px) rotate(-5deg); }
+      55% { transform: translateY(5px) rotate(0deg); }
+    }
+
+    .fullscreen-btn {
+      position: absolute; right: 0.7rem; top: 0.7rem;
+      display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+      color: #ffffff; background: rgba(16, 24, 32, 0.72); border-radius: 0.65rem;
+    }
+
+    /* Transport Bar (1:1 clone) */
+    .transport {
+      display: flex; flex: 1; flex-direction: column; justify-content: space-between;
+      border-top: 1px solid #f1f5f9; padding: 14px 20px;
+    }
+    .seek-line {
+      display: flex; align-items: center; gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums;
+    }
+    .seek-time { width: 36px; }
+    .seek-time.r { text-align: right; }
+    .seek-range { flex: 1; height: 6px; cursor: pointer; accent-color: #0f766e; }
+
+    .mid-line {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;
+    }
+    .tip-notice { margin-right: auto; font-size: 12px; font-weight: 500; color: #115e59; }
+    .speed-group { display: flex; align-items: center; gap: 4px; }
+    .speed-label { margin-right: 4px; font-size: 12px; font-weight: 700; color: #64748b; }
+    .speed-btn {
+      border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+      background: #f1f5f9; color: #475569; transition: 0.15s;
+    }
+    .speed-btn:hover { background: #e2e8f0; }
+    .speed-btn[aria-pressed="true"] { background: #0f766e; color: #ffffff; }
+
+    .ctrl-line { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .line-counter {
+      width: 58px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums;
+    }
+    .ctrl-center { display: flex; align-items: center; gap: 12px; }
+    .ctrl-end { width: 58px; display: flex; justify-content: flex-end; }
+    .round-btn {
+      display: flex; width: 40px; height: 40px; align-items: center; justify-content: center;
+      border-radius: 999px; background: #f1f5f9; color: #334155; transition: 0.15s;
+    }
+    .round-btn:hover:not(:disabled) { background: #e2e8f0; }
+    .round-btn.play { width: 44px; height: 44px; background: #0f766e; color: #ffffff; }
+    .round-btn.play:hover { background: #115e59; }
+    .round-btn.play[aria-pressed="true"] { box-shadow: 0 0 0 3px #99f6e4; }
+    .round-btn.repeat[aria-pressed="true"] {
+      background: #0f766e; color: #fcd34d; box-shadow: 0 0 0 3px #fde68a;
+    }
+
+    /* ===== Right Transcript Card with 3-Row Snap Focus Box (1:1 clone) ===== */
+    .script-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; border-bottom: 1px solid #f1f5f9; padding: 12px 16px;
+    }
+    .script-head h3 { margin: 0; font-size: 14px; font-weight: 900; color: #0f172a; }
+    .btn-full-script {
+      margin-left: auto; margin-right: 10px; border-radius: 8px;
+      border: 1px solid #e2e8f0; padding: 6px 12px; font-size: 12px; font-weight: 700; color: #115e59;
+    }
+    .btn-full-script:hover { background: #f0fdfa; }
+    .script-total {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums;
+    }
+
+    .frame {
+      --line-height: 92px;
+      --line-gap: 6px;
+      position: relative;
+      margin: 8px;
+    }
+    .focus {
+      position: absolute;
+      inset: 0 3px auto 0;
+      height: var(--line-height);
+      border: 1px solid #bcd9c1;
+      border-radius: 9px;
+      background: #edf5ed;
+      pointer-events: none;
+    }
+    .list {
+      position: relative;
+      height: calc(3 * var(--line-height) + 2 * var(--line-gap));
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scroll-snap-type: y proximity;
+      scrollbar-width: thin;
+    }
+    .rows {
+      display: grid;
+      grid-auto-rows: 1fr;
+      gap: var(--line-gap);
+      padding-bottom: calc(2 * (var(--line-height) + var(--line-gap)));
+    }
+    .line {
+      min-height: 92px;
+      border-radius: 9px;
+      scroll-snap-align: start;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 12px;
+      text-align: left;
+    }
+    .line:hover { background: rgba(19, 78, 74, 0.05); }
+    .line-no {
+      width: 20px; flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums;
+    }
+    .line[aria-pressed="true"] .line-no { color: #0f766e; }
+    .line-body { min-width: 0; flex: 1; }
+    .line-spk { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 800; color: #0f766e; }
+    .line-ko { display: block; font-size: 15.5px; line-height: 1.5; font-weight: 700; color: #0f172a; }
+    .line-ko rt { font-size: 0.6em; line-height: 1; font-weight: 700; color: #0f766e; }
+    .line-reading { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: #0f766e; }
+    .line-ja { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #64748b; }
+
+    /* Desktop Arrow Key Pad (1:1 clone) */
+    .keyboard {
+      display: flex; flex: 1; flex-direction: column; justify-content: flex-end;
+      border-top: 1px solid #e2e8f0; padding: 14px; text-align: center;
+    }
+    .keyboard p { margin: 10px 0 0; font-size: 12.8px; color: #475569; }
+    .keys {
+      display: grid; grid-template-columns: repeat(3, 2.75rem);
+      place-items: center; justify-content: center; gap: 0.4rem 0.75rem;
+    }
+    .keys button:first-child { grid-column: 2; }
+    .keys button:nth-child(2) { grid-column: 1; }
+    @media (max-width: 1023px), (pointer: coarse), (hover: none) {
+      .keyboard { display: none !important; }
+    }
+
+    /* ===== Dialogs (Timer, Line Explanation, Full Transcript, Pricing) ===== */
+    dialog {
+      border: 0; padding: 0; border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+    dialog::backdrop { background: rgba(2, 6, 23, 0.58); }
+
+    .timer-dlg { width: min(92vw, 360px); padding: 24px; background: #fff; color: #1e293b; }
+    .timer-dlg h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; }
+    .timer-dlg p { margin: 14px 0 16px; font-size: 14px; line-height: 1.65; color: #334155; }
+    .timer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; font-weight: 700; }
+    .timer-once { grid-column: span 2; border-radius: 12px; background: #115e59; padding: 12px; color: #fff; }
+    .timer-min { border-radius: 12px; background: #f0fdfa; padding: 12px; color: #134e4a; }
+    .timer-min:hover { background: #ccfbf1; }
+    .timer-cancel { grid-column: span 2; padding-top: 12px; color: #475569; }
+
+    /* AniDramaLineDialog (1:1 clone) */
+    .note-dlg { width: min(calc(100% - 2rem), 512px); max-height: 90dvh; background: #fffdf8; color: #1e293b; overflow-y: auto; }
+    .note-head {
+      position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(19, 78, 74, 0.1); background: #fffdf8; padding: 4px 8px 4px 20px;
+    }
+    .note-head h2 { margin: 0; font-size: 14px; font-weight: 700; color: #115e59; }
+    .note-close { border-radius: 999px; padding: 10px; }
+    .note-close:hover { background: #f0fdfa; }
+    .note-hero { background: #eaf4ee; padding: 20px 24px; }
+    .note-ko { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.8; color: #042f2e; }
+    .note-ko rt { font-size: 0.55em; color: #0f766e; }
+    .note-reading { margin: 4px 0 0; font-size: 14px; color: #115e59; font-weight: 600; }
+    .note-ja { margin: 8px 0 0; font-weight: 600; font-size: 15px; }
+    .note-body { padding: 20px 24px; }
+    .note-body h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #115e59; }
+    .note-body p { margin: 0 0 18px; font-size: 15px; line-height: 1.75; }
+    .note-words { margin: 0; border-top: 1px solid #e7e5e4; border-bottom: 1px solid #e7e5e4; }
+    .note-word-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px;
+      padding: 10px 0; border-top: 1px solid #e7e5e4;
+    }
+    .note-word-row:first-child { border-top: 0; }
+    .note-word-row dt { font-weight: 700; }
+    .note-word-row dd { margin: 0; font-size: 15px; color: #475569; }
+
+    /* Full Transcript Dialog */
+    .full-dlg { width: min(94vw, 760px); max-height: 90dvh; background: #fff; color: #1e293b; overflow: hidden; }
+    .full-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0; background: #f8fafc; padding: 12px 16px;
+    }
+    .full-head span { font-size: 11px; font-weight: 800; color: #0f766e; display: block; }
+    .full-head h4 { margin: 2px 0 0; font-size: 14px; font-weight: 900; color: #0f172a; }
+    .full-head-acts { display: flex; align-items: center; gap: 8px; }
+    .btn-print {
+      border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+      padding: 6px 11px; font-size: 12px; font-weight: 700; color: #115e59;
+    }
+    .full-list { max-height: calc(90dvh - 64px); overflow-y: auto; padding: 8px 18px; }
+    .full-item { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+    .full-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: #0f766e; }
+    .full-meta b { font-family: ui-monospace, monospace; color: #94a3b8; }
+
+    /* Pricing Modal */
+    .price-dlg { width: min(92vw, 400px); padding: 26px; text-align: center; background: #fff; }
+    .price-dlg h3 { margin: 10px 0 8px; font-size: 19px; font-weight: 900; }
+    .price-dlg p { margin: 0 0 18px; font-size: 14px; line-height: 1.65; color: #475569; }
+    .price-cta { width: 100%; border-radius: 12px; background: #0f766e; padding: 13px; font-size: 14px; font-weight: 800; color: #fff; }
+    .price-close { margin-top: 10px; font-size: 13px; font-weight: 700; color: #64748b; padding: 6px; }
+  </style>
+</head>
+<body>
+  <!-- AniDramaHub Header -->
+  <header class="hub-header">
+    <div class="hub-header-in">
+      <a class="hub-logo" href="/" title="学習ホームへ移動">
+        <img src="/art/hori-ga-192.png" alt="" />
+        <span>チンチャハングル</span>
+      </a>
+      <span class="hub-badge">スペシャル-02</span>
+      <h1 class="hub-title">ユイのソウル生活</h1>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section class="hub-card">
+      <div class="study-anchor" id="study-anchor">
+        <!-- Episode Navigation -->
+        <nav aria-label="アニメドラマ エピソード選択" class="ep-nav">
+          <div role="group" aria-label="パート" class="part-bar" id="part-bar"></div>
+          <div role="group" aria-label="回次" class="ep-bar" id="ep-bar"></div>
+          <div class="session-bar" id="session-bar"></div>
+        </nav>
+
+        <!-- Continuous Play Timer Dialog -->
+        <dialog id="timer-dialog" class="timer-dlg" aria-label="連続再生タイマー">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+            連続再生タイマー
+          </h3>
+          <p id="timer-desc">第1話の最初から再生します。時間を選ぶと第2話が終わったあと第1話から繰り返します。一時停止中はタイマーも止まります。</p>
+          <div class="timer-grid">
+            <button type="button" class="timer-once" id="timer-once">最後の話まで1回</button>
+            <button type="button" class="timer-min" data-min="30">30分</button>
+            <button type="button" class="timer-min" data-min="60">1時間</button>
+            <button type="button" class="timer-cancel" id="timer-cancel">キャンセル</button>
+          </div>
+        </dialog>
+
+        <div class="study-view">
+          <!-- 4 Caption Toggles (1:1 clone) -->
+          <div role="group" aria-label="字幕オプション" class="caption-toggles">
+            <button type="button" class="cap-btn" data-cap="ko" aria-pressed="true">韓国語</button>
+            <button type="button" class="cap-btn" data-cap="furigana" aria-pressed="true">発音変化</button>
+            <button type="button" class="cap-btn" data-cap="ja" aria-pressed="true">日本語</button>
+            <button type="button" class="cap-btn" data-cap="reading" aria-pressed="false">カタカナ発音</button>
+          </div>
+
+          <!-- 2-Column Main Study Grid -->
+          <div class="study-grid">
+            <!-- Left: 16:9 Video + Transport -->
+            <div class="video-card">
+              <div class="screen" id="screen">
+                <div class="stage" id="stage">
+                  <video id="video" preload="metadata" playsinline></video>
+                  <button type="button" class="stage-click" id="stage-click" aria-label="映像を再生・一時停止"></button>
+                  <div class="stage-grad"></div>
+
+                  <div class="caption-overlay" id="caption-overlay">
+                    <button type="button" class="caption-hit" id="caption-hit" title="このセリフの解説と単語を見る">
+                      <span class="caption-hint" id="caption-hint" style="display:none" role="status">
+                        <span>字幕をタップしてみてください</span>
+                        <svg viewBox="0 0 76 88" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                          <g stroke="#163e38" stroke-width="3">
+                            <path fill="#ffcf79" d="M20 13h35v9l13 19q5 10-3 13-4 2-9-5l-4-5v28q0 12-12 7-3-2-3-7V52q-7 5-12-2-8 3-11-5-9 0-9-10V25q0-6 15-12Z"/>
+                            <path d="M37 52V38m-12 12V36M14 45V34"/>
+                            <path d="M44 71V48" stroke="#fff0bf" stroke-width="4"/>
+                            <rect x="16" y="3" width="43" height="15" rx="5" fill="#23ae97"/>
+                            <circle cx="50" cy="10" r="2.5" fill="white" stroke="none"/>
+                          </g>
+                          <path d="m24 69 5 3m34-3-5 3M29 84l4-4m27 4-4-4" stroke="#ffe48c" stroke-width="4"/>
+                        </svg>
+                      </span>
+                      <span lang="ko" class="ov-main" id="ov-ko"></span>
+                      <span class="ov-reading" id="ov-reading"></span>
+                      <span class="ov-sub" id="ov-ja"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="fullscreen-btn" id="fullscreen-btn" aria-label="全画面表示" title="全画面表示">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                </button>
+              </div>
+
+              <!-- Slim Transport Bar -->
+              <div class="transport">
+                <div class="seek-line">
+                  <span class="seek-time r" id="cur-time">0:00</span>
+                  <input type="range" min="0" max="100" step="0.05" value="0" class="seek-range" id="seek-range" aria-label="再生位置" />
+                  <span class="seek-time" id="tot-time">0:00</span>
+                </div>
+
+                <div class="mid-line">
+                  <span class="tip-notice">映像の字幕をタップすると解説と単語が見られます。</span>
+                  <div role="group" aria-label="再生速度" class="speed-group">
+                    <span class="speed-label">速度</span>
+                    <button type="button" class="speed-btn" data-rate="1" aria-pressed="true">1x</button>
+                    <button type="button" class="speed-btn" data-rate="1.2" aria-pressed="false">1.2x</button>
+                    <button type="button" class="speed-btn" data-rate="1.5" aria-pressed="false">1.5x</button>
+                  </div>
+                </div>
+
+                <div role="group" aria-label="映像操作" class="ctrl-line">
+                  <span class="line-counter" id="line-counter">1 / 22</span>
+                  <div class="ctrl-center">
+                    <button type="button" class="round-btn" id="btn-prev" aria-label="前のセリフ">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+                    </button>
+                    <button type="button" class="round-btn play" id="btn-play" aria-pressed="false" aria-label="再生">
+                      <svg id="ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                      <svg id="ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                    </button>
+                    <button type="button" class="round-btn" id="btn-next" aria-label="次のセリフ">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+                    </button>
+                  </div>
+                  <div class="ctrl-end">
+                    <button type="button" class="round-btn repeat" id="btn-repeat" aria-pressed="false" aria-label="1行リピート" title="1行リピート">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Transcript Card -->
+            <section class="script-card">
+              <div class="script-head">
+                <h3>台本</h3>
+                <button type="button" class="btn-full-script" id="btn-full-script">全体台本を見る</button>
+                <span class="script-total" id="script-total">22</span>
+              </div>
+
+              <div class="frame" id="script-frame">
+                <div class="focus" aria-hidden="true"></div>
+                <div class="list" id="script-list" aria-label="全体台本">
+                  <div class="rows" id="script-rows"></div>
+                </div>
+              </div>
+
+              <div class="keyboard">
+                <div role="group" aria-label="矢印キー操作" class="keys">
+                  <button type="button" class="round-btn repeat" id="kb-repeat" aria-pressed="false" aria-label="1行リピート">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                  </button>
+                  <button type="button" class="round-btn" id="kb-prev" aria-label="前のセリフ">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+                  </button>
+                  <button type="button" class="round-btn play" id="kb-play" aria-pressed="false" aria-label="再生">
+                    <svg class="kb-ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                    <svg class="kb-ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                  </button>
+                  <button type="button" class="round-btn" id="kb-next" aria-label="次のセリフ">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+                  </button>
+                </div>
+                <p>キーボードの矢印キーで操作できます</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Line Explanation Dialog (AniDramaLineDialog 1:1 clone) -->
+  <dialog id="note-dialog" class="note-dlg" aria-labelledby="note-title">
+    <article>
+      <header class="note-head">
+        <h2 id="note-title">第01話 · 1番のセリフ解説</h2>
+        <button type="button" class="note-close" id="note-close" aria-label="解説を閉じる">✕</button>
+      </header>
+      <div class="note-hero">
+        <p lang="ko" class="note-ko" id="note-ko"></p>
+        <p class="note-reading" id="note-reading"></p>
+        <p class="note-ja" id="note-ja"></p>
+      </div>
+      <div class="note-body">
+        <h3>こんな時に使います</h3>
+        <p id="note-detail"></p>
+        <h3>単語と表現</h3>
+        <dl class="note-words" id="note-words"></dl>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- Full Transcript Dialog (TranscriptPopup 1:1 clone) -->
+  <dialog id="full-dialog" class="full-dlg" aria-label="全体台本">
+    <div class="full-head">
+      <div>
+        <span id="full-ep">EP. 01</span>
+        <h4 id="full-title">初出勤の準備 · 全体台本</h4>
+      </div>
+      <div class="full-head-acts">
+        <button type="button" class="btn-print" onclick="window.print()">印刷 / PDF保存</button>
+        <button type="button" class="note-close" id="full-close" aria-label="閉じる">✕</button>
+      </div>
+    </div>
+    <div class="full-list" id="full-list"></div>
+  </dialog>
+
+  <!-- Pricing Modal -->
+  <dialog id="price-dialog" class="price-dlg" aria-label="プレミアム案内">
+    <span class="hub-badge">スペシャル-02</span>
+    <h3>第03話以降はプレミアム限定です</h3>
+    <p>第01話・第02話は無料で体験できます。<br>全60話の韓国日常アニメドラマとセリフ解説で、自然な韓国語会話を身につけましょう。</p>
+    <button type="button" class="price-cta" id="price-cta">プレミアムプランを見る</button>
+    <div><button type="button" class="price-close" id="price-close">閉じる</button></div>
+  </dialog>
+
+  <script>
+    const PART_TITLES = [
+      "初出勤と昼休み",
+      "会社と帰り道",
+      "家と買い物",
+      "約束と健康",
+      "友達と週末",
+      "暮らしのトラブルと復習"
+    ];
+
+    const EPISODE_CATALOG = [
+      { number: 1, title: "初出勤の準備", free: true },
+      { number: 2, title: "地下鉄での出勤", free: true },
+      { number: 3, title: "会社に到着", free: false },
+      { number: 4, title: "はじめての業務", free: false },
+      { number: 5, title: "ちょっと一息", free: false },
+      { number: 6, title: "お昼休みですね", free: false },
+      { number: 7, title: "どこで食べましょうか？", free: false },
+      { number: 8, title: "食堂に入る", free: false },
+      { number: 9, title: "メニュー選び", free: false },
+      { number: 10, title: "おいしいランチ", free: false }
+    ];
+
+    let partIndex = 0;
+    let selectedNumber = 1;
+    let episode = null;
+    let notes = [];
+    let lineIndex = 0;
+    let isPlaying = false;
+    let isRepeating = false;
+    let repeatIndex = 0;
+    let playbackRate = 1;
+    let captions = { ko: true, furigana: true, ja: true, reading: false };
+    let session = null; // '全体再生' | '連続再生' | null
+    let remainingSec = null;
+    let timerId = null;
+    let resumeAfterDialog = false;
+    let hintShownOnce = false;
+
+    const video = document.getElementById("video");
+    const screenEl = document.getElementById("screen");
+    const stageEl = document.getElementById("stage");
+    const partBar = document.getElementById("part-bar");
+    const epBar = document.getElementById("ep-bar");
+    const sessionBar = document.getElementById("session-bar");
+    const ovKo = document.getElementById("ov-ko");
+    const ovReading = document.getElementById("ov-reading");
+    const ovJa = document.getElementById("ov-ja");
+    const captionOverlay = document.getElementById("caption-overlay");
+    const captionHint = document.getElementById("caption-hint");
+    const curTimeEl = document.getElementById("cur-time");
+    const totTimeEl = document.getElementById("tot-time");
+    const seekRange = document.getElementById("seek-range");
+    const lineCounter = document.getElementById("line-counter");
+    const scriptFrame = document.getElementById("script-frame");
+    const scriptList = document.getElementById("script-list");
+    const scriptRows = document.getElementById("script-rows");
+    const scriptTotal = document.getElementById("script-total");
+
+    function formatSeconds(sec) {
+      const s = Number.isFinite(sec) && sec > 0 ? sec : 0;
+      return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderRubyHtml(text, withRuby, readings) {
+      if (!withRuby || !readings) return escapeHtml(text);
+      const keys = Object.keys(readings).filter(Boolean).sort((a, b) => b.length - a.length);
+      if (!keys.length) return escapeHtml(text);
+      const escKeys = keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const re = new RegExp(escKeys.join("|"), "g");
+      let out = "";
+      let last = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) out += escapeHtml(text.slice(last, m.index));
+        const tok = m[0];
+        out += `<ruby>${escapeHtml(tok)}<rt>[${escapeHtml(readings[tok])}]</rt></ruby>`;
+        last = m.index + tok.length;
+      }
+      if (last < text.length) out += escapeHtml(text.slice(last));
+      return out;
+    }
+
+    function findLineAtTime(ep, t) {
+      if (!ep || !ep.lines.length) return 0;
+      const ms = Math.round(t * 1000);
+      const i = ep.lines.findIndex(l => ms >= Math.round(l.start * 1000) && ms < Math.round(l.end * 1000));
+      if (i >= 0) return i;
+      return t >= ep.lines[ep.lines.length - 1].end ? ep.lines.length - 1 : 0;
+    }
+
+    function renderNav() {
+      partBar.innerHTML = PART_TITLES.map((title, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        const sel = idx === partIndex;
+        return `<button type="button" class="part-btn" aria-pressed="${sel}" data-part="${idx}">${sel ? `PART ${letter} · ${title}` : letter}</button>`;
+      }).join("");
+      partBar.querySelectorAll("[data-part]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = Number(btn.dataset.part);
+          if (next !== partIndex) {
+            stopSession();
+            partIndex = next;
+            renderNav();
+          }
+        });
+      });
+
+      if (partIndex > 0) {
+        epBar.innerHTML = `<span class="free-range" style="padding:2px 4px">アップデート予定</span>`;
+      } else {
+        epBar.innerHTML = `<span class="ep-branch" aria-hidden="true">└</span>` + EPISODE_CATALOG.map(ep => {
+          const sel = ep.number === selectedNumber;
+          const num = String(ep.number).padStart(2, "0");
+          return `<button type="button" class="ep-btn" aria-pressed="${sel}" data-ep="${ep.number}">${sel ? `${num}話 · ${ep.title}` : num}${ep.free ? "" : " 🔒"}</button>`;
+        }).join("");
+        epBar.querySelectorAll("[data-ep]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const num = Number(btn.dataset.ep);
+            const meta = EPISODE_CATALOG.find(e => e.number === num);
+            if (!meta.free) {
+              document.getElementById("price-dialog").showModal();
+              return;
+            }
+            if (num !== selectedNumber) {
+              stopSession();
+              loadEpisode(num, false);
+            }
+          });
+        });
+      }
+
+      if (session) {
+        sessionBar.innerHTML = `
+          <div class="session-pill">
+            <span>${session} · 第${selectedNumber}話</span>
+            <span class="rem">${remainingSec === null ? "2話まで" : formatSeconds(remainingSec)}</span>
+            <button type="button" id="btn-stop-session">終了</button>
+          </div>`;
+        document.getElementById("btn-stop-session").addEventListener("click", () => stopSession());
+      } else {
+        sessionBar.innerHTML = `
+          <span class="free-range">無料 1~2話</span>
+          <button type="button" class="btn-play-all" id="btn-session-all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/><polygon points="16 12 21 15 16 18 16 12"/></svg>
+            ${String.fromCharCode(65 + partIndex)} 全体再生
+          </button>
+          <button type="button" class="btn-timer-open" id="btn-session-timer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+            連続再生
+          </button>`;
+        document.getElementById("btn-session-all").addEventListener("click", () => startSession(undefined));
+        document.getElementById("btn-session-timer").addEventListener("click", () => {
+          resumeAfterDialog = !video.paused;
+          video.pause();
+          document.getElementById("timer-dialog").showModal();
+        });
+      }
+    }
+
+    function syncRowHeight() {
+      const first = scriptRows.firstElementChild;
+      if (!first) return;
+      const h = Math.max(88, Math.ceil(first.getBoundingClientRect().height));
+      scriptFrame.style.setProperty("--line-height", h + "px");
+      scrollToActiveLine(false);
+    }
+
+    function scrollToActiveLine(smooth = true) {
+      const row = scriptRows.children[lineIndex];
+      if (!row) return;
+      const top = scriptList.scrollTop + row.getBoundingClientRect().top - scriptList.getBoundingClientRect().top;
+      scriptList.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
+    }
+
+    function renderOverlay() {
+      if (!episode || !episode.lines[lineIndex]) return;
+      const ln = episode.lines[lineIndex];
+      const anyVisible = captions.ko || captions.reading || captions.ja;
+      captionOverlay.style.display = anyVisible ? "block" : "none";
+      ovKo.style.display = captions.ko ? "block" : "none";
+      ovKo.innerHTML = captions.ko ? renderRubyHtml(ln.ko, captions.furigana, episode.readings) : "";
+      ovReading.style.display = captions.reading && ln.reading ? "block" : "none";
+      ovReading.textContent = ln.reading || "";
+      ovJa.style.display = captions.ja ? "block" : "none";
+      ovJa.textContent = ln.ja || "";
+      lineCounter.textContent = `${lineIndex + 1} / ${episode.lines.length}`;
+      document.getElementById("btn-prev").disabled = lineIndex === 0;
+      document.getElementById("btn-next").disabled = lineIndex >= episode.lines.length - 1;
+      document.getElementById("kb-prev").disabled = lineIndex === 0;
+      document.getElementById("kb-next").disabled = lineIndex >= episode.lines.length - 1;
+    }
+
+    function renderTranscript() {
+      if (!episode) return;
+      scriptTotal.textContent = String(episode.lines.length);
+      scriptRows.innerHTML = episode.lines.map((ln, i) => {
+        const spk = episode.speakerLabels[ln.speaker] || ln.speaker;
+        return `
+          <button type="button" class="line" aria-pressed="${i === lineIndex}" data-idx="${i}">
+            <span class="line-no">${String(i + 1).padStart(2, "0")}</span>
+            <span class="line-body">
+              <span class="line-spk">${escapeHtml(spk)}</span>
+              ${captions.ko ? `<span lang="ko" class="line-ko">${renderRubyHtml(ln.ko, captions.furigana, episode.readings)}</span>` : ""}
+              ${captions.reading && ln.reading ? `<span class="line-reading">${escapeHtml(ln.reading)}</span>` : ""}
+              ${captions.ja ? `<span class="line-ja">${escapeHtml(ln.ja)}</span>` : ""}
+            </span>
+          </button>`;
+      }).join("");
+      scriptRows.querySelectorAll("[data-idx]").forEach(btn => {
+        btn.addEventListener("click", () => selectLine(Number(btn.dataset.idx)));
+      });
+      requestAnimationFrame(syncRowHeight);
+    }
+
+    function updateActiveRowAttr() {
+      [...scriptRows.children].forEach((el, i) => {
+        el.setAttribute("aria-pressed", String(i === lineIndex));
+      });
+    }
+
+    async function loadEpisode(num, autoPlay = false) {
+      selectedNumber = num;
+      partIndex = 0;
+      isRepeating = false;
+      updateRepeatUI();
+      lineIndex = 0;
+      renderNav();
+
+      const pad = String(num).padStart(2, "0");
+      const [epRes, noteRes] = await Promise.all([
+        fetch(`/ani-drama/ep${pad}/transcript.json`, { cache: "no-store" }),
+        fetch(`/ani-drama/ep${pad}/line-notes.json`, { cache: "no-store" })
+      ]);
+      episode = await epRes.json();
+      notes = await noteRes.json();
+
+      video.src = episode.videoPath;
+      video.poster = episode.posterPath;
+      video.playbackRate = playbackRate;
+      totTimeEl.textContent = formatSeconds(episode.duration);
+      curTimeEl.textContent = "0:00";
+      seekRange.value = "0";
+      scriptList.scrollTop = 0;
+
+      renderTranscript();
+      renderOverlay();
+
+      if (autoPlay) {
+        video.play().catch(() => {});
+      }
+    }
+
+    function selectLine(targetIdx) {
+      if (!episode) return;
+      const clamped = Math.max(0, Math.min(episode.lines.length - 1, targetIdx));
+      lineIndex = clamped;
+      if (isRepeating) repeatIndex = clamped;
+      const t = episode.lines[clamped].start;
+      video.currentTime = t;
+      curTimeEl.textContent = formatSeconds(t);
+      seekRange.value = String((t / (video.duration || episode.duration)) * 100);
+      updateActiveRowAttr();
+      renderOverlay();
+      scrollToActiveLine(true);
+    }
+
+    function togglePlay() {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    }
+
+    function toggleRepeat() {
+      if (!episode) return;
+      isRepeating = !isRepeating;
+      repeatIndex = lineIndex;
+      updateRepeatUI();
+    }
+
+    function updateRepeatUI() {
+      document.getElementById("btn-repeat").setAttribute("aria-pressed", String(isRepeating));
+      document.getElementById("kb-repeat").setAttribute("aria-pressed", String(isRepeating));
+    }
+
+    function updatePlayUI(playing) {
+      isPlaying = playing;
+      document.getElementById("btn-play").setAttribute("aria-pressed", String(playing));
+      document.getElementById("kb-play").setAttribute("aria-pressed", String(playing));
+      document.getElementById("ico-play").style.display = playing ? "none" : "block";
+      document.getElementById("ico-pause").style.display = playing ? "block" : "none";
+      document.querySelector(".kb-ico-play").style.display = playing ? "none" : "block";
+      document.querySelector(".kb-ico-pause").style.display = playing ? "block" : "none";
+    }
+
+    /* RAF Playback Sync Loop (1:1 clone of AniDramaPlayer) */
+    let rafId = 0;
+    function stopRaf() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+    function tickLoop() {
+      if (!episode) return;
+      const t = video.currentTime || 0;
+      const dur = (Number.isFinite(video.duration) && video.duration > 0) ? video.duration : episode.duration;
+      if (isRepeating && !video.paused) {
+        const rl = episode.lines[repeatIndex];
+        if (rl && !video.seeking && t >= Math.min(rl.end, dur) - 0.06) {
+          video.currentTime = rl.start;
+        }
+      } else if (!isRepeating) {
+        const nextIdx = findLineAtTime(episode, t);
+        if (nextIdx !== lineIndex) {
+          lineIndex = nextIdx;
+          updateActiveRowAttr();
+          renderOverlay();
+          scrollToActiveLine(true);
+        }
+      }
+      curTimeEl.textContent = formatSeconds(t);
+      totTimeEl.textContent = formatSeconds(dur);
+      if (dur > 0) seekRange.value = String(Math.min(100, (t / dur) * 100));
+      if (!video.paused) rafId = requestAnimationFrame(tickLoop);
+    }
+
+    video.addEventListener("loadedmetadata", () => {
+      video.playbackRate = playbackRate;
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        totTimeEl.textContent = formatSeconds(video.duration);
+      }
+    });
+    video.addEventListener("play", () => {
+      updatePlayUI(true);
+      if (!hintShownOnce) {
+        hintShownOnce = true;
+        captionHint.style.display = "flex";
+        setTimeout(() => { captionHint.style.display = "none"; }, 5500);
+      }
+      stopRaf();
+      rafId = requestAnimationFrame(tickLoop);
+    });
+    video.addEventListener("pause", () => {
+      stopRaf();
+      updatePlayUI(false);
+    });
+    video.addEventListener("ended", () => {
+      if (isRepeating && episode) {
+        const rl = episode.lines[repeatIndex];
+        if (rl) { video.currentTime = rl.start; video.play().catch(() => {}); }
+        return;
+      }
+      stopRaf();
+      updatePlayUI(false);
+      if (session) {
+        if (selectedNumber === 1) {
+          loadEpisode(2, true);
+        } else if (remainingSec !== null) {
+          loadEpisode(1, true);
+        } else {
+          stopSession();
+        }
+      }
+    });
+
+    /* Sessions & Timer */
+    function stopSession() {
+      session = null;
+      remainingSec = null;
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      renderNav();
+    }
+
+    function startSession(minutes) {
+      document.getElementById("timer-dialog").close();
+      resumeAfterDialog = false;
+      isRepeating = false;
+      updateRepeatUI();
+      session = minutes === undefined ? "全体再生" : "連続再生";
+      remainingSec = minutes ? minutes * 60 : null;
+      if (timerId) clearInterval(timerId);
+      if (remainingSec !== null) {
+        timerId = setInterval(() => {
+          if (!video.paused) {
+            remainingSec -= 1;
+            if (remainingSec <= 0) {
+              video.pause();
+              stopSession();
+            } else {
+              renderNav();
+            }
+          }
+        }, 1000);
+      }
+      renderNav();
+      const startEp = minutes === undefined ? 1 : selectedNumber;
+      if (startEp === selectedNumber) {
+        selectLine(0);
+        video.play().catch(() => {});
+      } else {
+        loadEpisode(startEp, true);
+      }
+    }
+
+    /* Controls & Dialog Events */
+    document.getElementById("stage-click").addEventListener("click", togglePlay);
+    document.getElementById("btn-play").addEventListener("click", togglePlay);
+    document.getElementById("kb-play").addEventListener("click", togglePlay);
+    document.getElementById("btn-prev").addEventListener("click", () => selectLine(lineIndex - 1));
+    document.getElementById("kb-prev").addEventListener("click", () => selectLine(lineIndex - 1));
+    document.getElementById("btn-next").addEventListener("click", () => selectLine(lineIndex + 1));
+    document.getElementById("kb-next").addEventListener("click", () => selectLine(lineIndex + 1));
+    document.getElementById("btn-repeat").addEventListener("click", toggleRepeat);
+    document.getElementById("kb-repeat").addEventListener("click", toggleRepeat);
+
+    seekRange.addEventListener("input", e => {
+      if (!episode) return;
+      const dur = (Number.isFinite(video.duration) && video.duration > 0) ? video.duration : episode.duration;
+      const nextT = (Number(e.target.value) / 100) * dur;
+      lineIndex = findLineAtTime(episode, nextT);
+      if (isRepeating) repeatIndex = lineIndex;
+      video.currentTime = nextT;
+      curTimeEl.textContent = formatSeconds(nextT);
+      updateActiveRowAttr();
+      renderOverlay();
+      scrollToActiveLine(true);
+    });
+
+    document.querySelectorAll("[data-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playbackRate = Number(btn.dataset.rate);
+        video.playbackRate = playbackRate;
+        document.querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    document.querySelectorAll("[data-cap]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.cap;
+        captions[k] = !captions[k];
+        btn.setAttribute("aria-pressed", String(captions[k]));
+        renderTranscript();
+        renderOverlay();
+      });
+    });
+
+    /* Caption Click -> AniDramaLineDialog */
+    const noteDlg = document.getElementById("note-dialog");
+    document.getElementById("caption-hit").addEventListener("click", e => {
+      e.stopPropagation();
+      if (!episode) return;
+      captionHint.style.display = "none";
+      resumeAfterDialog = !video.paused;
+      video.pause();
+      const ln = episode.lines[lineIndex];
+      const nt = notes[lineIndex] || { detail: "", words: [] };
+      const pad = String(episode.number).padStart(2, "0");
+      document.getElementById("note-title").textContent = `第${pad}話 · ${lineIndex + 1}番のセリフ解説`;
+      document.getElementById("note-ko").innerHTML = renderRubyHtml(ln.ko, true, episode.readings);
+      document.getElementById("note-reading").textContent = ln.reading || "";
+      document.getElementById("note-ja").textContent = ln.ja || "";
+      document.getElementById("note-detail").textContent = nt.detail || "";
+      document.getElementById("note-words").innerHTML = (nt.words || []).map(([w, m]) => `
+        <div class="note-word-row">
+          <dt lang="ko">${escapeHtml(w)}</dt>
+          <dd>${escapeHtml(m)}</dd>
+        </div>`).join("");
+      noteDlg.showModal();
+    });
+    document.getElementById("note-close").addEventListener("click", () => noteDlg.close());
+    noteDlg.addEventListener("click", e => { if (e.target === noteDlg) noteDlg.close(); });
+    noteDlg.addEventListener("close", () => {
+      if (resumeAfterDialog) { resumeAfterDialog = false; video.play().catch(() => {}); }
+    });
+
+    /* Full Transcript Dialog */
+    const fullDlg = document.getElementById("full-dialog");
+    document.getElementById("btn-full-script").addEventListener("click", () => {
+      if (!episode) return;
+      const pad = String(episode.number).padStart(2, "0");
+      document.getElementById("full-ep").textContent = `EP. ${pad}`;
+      document.getElementById("full-title").textContent = `${episode.title} · 全体台本`;
+      document.getElementById("full-list").innerHTML = episode.lines.map((ln, i) => `
+        <div class="full-item">
+          <div class="full-meta"><b>${String(i + 1).padStart(2, "0")}</b><span>${escapeHtml(episode.speakerLabels[ln.speaker] || ln.speaker)}</span></div>
+          ${captions.ko ? `<p lang="ko" style="margin:3px 0 0;font-size:15px;font-weight:700">${renderRubyHtml(ln.ko, captions.furigana, episode.readings)}</p>` : ""}
+          ${captions.reading && ln.reading ? `<p style="margin:2px 0 0;font-size:12px;font-weight:600;color:#0f766e">${escapeHtml(ln.reading)}</p>` : ""}
+          ${captions.ja ? `<p style="margin:2px 0 0;font-size:13px;color:#475569">${escapeHtml(ln.ja)}</p>` : ""}
+        </div>`).join("");
+      fullDlg.showModal();
+    });
+    document.getElementById("full-close").addEventListener("click", () => fullDlg.close());
+    fullDlg.addEventListener("click", e => { if (e.target === fullDlg) fullDlg.close(); });
+
+    /* Timer & Pricing Dialogs */
+    const timerDlg = document.getElementById("timer-dialog");
+    document.getElementById("timer-once").addEventListener("click", () => startSession(0));
+    document.querySelectorAll("[data-min]").forEach(b => {
+      b.addEventListener("click", () => startSession(Number(b.dataset.min)));
+    });
+    document.getElementById("timer-cancel").addEventListener("click", () => {
+      timerDlg.close();
+      if (resumeAfterDialog) { resumeAfterDialog = false; video.play().catch(() => {}); }
+    });
+
+    const priceDlg = document.getElementById("price-dialog");
+    document.getElementById("price-cta").addEventListener("click", () => priceDlg.close());
+    document.getElementById("price-close").addEventListener("click", () => priceDlg.close());
+    priceDlg.addEventListener("click", e => { if (e.target === priceDlg) priceDlg.close(); });
+
+    /* Fullscreen Toggle */
+    document.getElementById("fullscreen-btn").addEventListener("click", async () => {
+      if (screenEl.getAttribute("data-expanded") === "true") {
+        screenEl.removeAttribute("data-expanded");
+      } else if (document.fullscreenElement === screenEl) {
+        await document.exitFullscreen();
+      } else if (window.matchMedia("(pointer: coarse), (max-width: 767px)").matches) {
+        screenEl.setAttribute("data-expanded", "true");
+      } else {
+        try { await screenEl.requestFullscreen(); } catch { screenEl.setAttribute("data-expanded", "true"); }
+      }
+    });
+
+    /* Arrow Key Shortcuts (1:1 clone) */
+    window.addEventListener("keydown", e => {
+      if (document.querySelector("dialog[open]")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); selectLine(lineIndex - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); selectLine(lineIndex + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (!e.repeat) toggleRepeat(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); if (!e.repeat) togglePlay(); }
+    });
+
+    window.addEventListener("resize", syncRowHeight);
+    loadEpisode(1, false);
+  </script>
+</body>
+</html>

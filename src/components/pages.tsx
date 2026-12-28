@@ -1,10 +1,9 @@
 import { nextRecommendedLesson, resumeStudy, stages } from '../shared/progress/study-position'
 import { BackupPanel, type ProgressControls } from '../shared/progress/backup-panel'
-import type { StreakSummary } from '../shared/progress/streak'
 import { OfflineAudio } from '../shared/audio/offline-audio'
 import { InstallGuide } from '../shared/ui/install-guide'
 import { useState } from 'react'
-import { BookOpen, Check, ChevronRight, Compass, Flame, List, Play, Puzzle, Sparkles, Sun, X } from 'lucide-react'
+import { BookOpen, CalendarCheck, Check, ChevronRight, List, Play, Puzzle, Sparkles, Sun, X } from 'lucide-react'
 import { courses, digits, unitHeading } from '../data/catalog'
 import { lessons } from '../data/course'
 import { Picture } from '../features/puzzle/puzzle-art'
@@ -13,7 +12,6 @@ import { levelGuides } from '../shared/lesson-engine/guide-catalog'
 import { LessonGuide } from '../shared/lesson-engine/lesson-guide'
 import { UnitTitle } from '../shared/ui/unit-title'
 import '../features/review/daily-review.css'
-import '../features/placement/placement.css'
 import './dashboard.css'
 import './levels.css'
 
@@ -36,31 +34,31 @@ export function SrsBanner({dueCount}:{dueCount:number}){
   </a>
 }
 
-function StreakCard({streak}:{streak:StreakSummary}){
-  return <section className="streak-bar" aria-label="連続学習スタンプ">
-    <div className="streak-left">
-      <span className={'streak-fire'+(streak.current>0?' active':'')}>
-        <Flame size={22} fill={streak.current>0?'currentColor':'none'}/>
-      </span>
-      <div>
-        <b>{streak.current>0?`連続学習 ${streak.current}日目`:'今日から学習スタート！'}</b>
-        <small>{streak.studiedToday?'今日の学習スタンプを獲得しました！':streak.current>0?'今日も1レッスン進めて記録を伸ばしましょう':'1課クリアまたは3分復習でスタンプが押されます'}</small>
+function ChallengeBanner({done,total}:{done:number;total:number}){
+  const pct=total>0?Math.min(100,Math.round((done/total)*100)):0
+  const remaining=Math.max(0,total-done)
+  return <section className="challenge-banner" aria-label="60日完成プログラム">
+    <div className="challenge-top">
+      <div className="challenge-lead">
+        <span className="challenge-badge"><CalendarCheck size={22} strokeWidth={2.3}/></span>
+        <div>
+          <span className="challenge-pill">60 DAYS・SOLO TRIP</span>
+          <b>60日で「ひとりで韓国旅行」できる！</b>
+          <small>全{total}課 × 1日10分。文字ゼロからカフェ・買い物・移動まで、旅の会話が身につきます</small>
+        </div>
+      </div>
+      <div className="challenge-stat" aria-label={`完了 ${done} / ${total} 課`}>
+        <strong>{done}<small> / {total} 課</small></strong>
+        <span>{remaining>0?`あと ${remaining} 日で達成`:'ひとりで韓国旅行へ！'}</span>
       </div>
     </div>
-    <div className="streak-stamps" aria-label="直近7日間の学習記録">
-      {streak.recent7.map(d=>(
-        <div key={d.date} className={'stamp-day'+(d.done?' done':'')+(d.isToday?' today':'')}>
-          <small>{d.isToday?'今日':d.label}</small>
-          <span className="stamp-dot" aria-label={d.date+(d.done?' 学習済み':' 未学習')}>
-            <Check size={14} strokeWidth={3}/>
-          </span>
-        </div>
-      ))}
+    <div className="challenge-track" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} aria-label="60日プログラムの進捗">
+      <span style={{width:pct+'%'}}/>
     </div>
   </section>
 }
 
-export function Dashboard({finished,dueCount,specialDone=0,streak}:{finished:number[];dueCount:number;specialDone?:number;streak:StreakSummary}){
+export function Dashboard({finished,dueCount,specialDone=0}:{finished:number[];dueCount:number;specialDone?:number}){
   const resume=resumeStudy(finished)
   const nextNo=nextRecommendedLesson(finished,lessons.length)
   const next=nextNo!==undefined?lessons.find(item=>item.no===nextNo):undefined
@@ -69,9 +67,8 @@ export function Dashboard({finished,dueCount,specialDone=0,streak}:{finished:num
   const step=resume?.step??0
   const {title,detail,lang}=unitHeading(current)
   const action=resume?'続きから学ぶ':!next?'もう一度学ぶ':finished.length?'次のレッスンへ':'レッスンを始める'
-  const showPlacement=!finished.length && !resume
   return <>
-    <StreakCard streak={streak}/>
+    <ChallengeBanner done={finished.length} total={lessons.length}/>
     <SrsBanner dueCount={dueCount}/>
     <section className="welcome" aria-labelledby="home-lesson">
       <div className="scenery"/>
@@ -83,14 +80,9 @@ export function Dashboard({finished,dueCount,specialDone=0,streak}:{finished:num
         <div className="meta">
           {next?<><span>ステップ {step+1} / {stages.length}</span><em/>{stages[step]}</>:<>全{lessons.length}課をクリアしました！</>}
         </div>
-        <div className="welcome-actions">
-          <a className="primary start" href={resume?.url??'#lesson/'+current}>
-            <Play size={18} strokeWidth={2.8} fill="currentColor"/>{action}
-          </a>
-          {showPlacement && <a className="placement-cta" href="#placement">
-            <Compass size={18}/>1分レベル診断
-          </a>}
-        </div>
+        <a className="primary start" href={resume?.url??'#lesson/'+current}>
+          <Play size={18} strokeWidth={2.8} fill="currentColor"/>{action}
+        </a>
       </div>
     </section>
     <section className="courses" aria-labelledby="home-progress">
@@ -145,7 +137,6 @@ export function CourseIndex({finished,backup}:Progress & {backup:ProgressControl
   return <section className="index narrow">
     <div className="section-title">
       <h1><List className="accent"/>コースの目次</h1>
-      <a className="placement-link" href="#placement"><Compass size={16}/>1分レベル診断</a>
     </div>
     {courses.map((course,i)=>{
       const level=i+1

@@ -12,15 +12,14 @@ import {
   selectDueLessons,
   syncSrsWithLessons,
 } from '../src/shared/progress/srs-engine.ts'
-import { evaluatePlacement, PLACEMENT_QUESTIONS } from '../src/features/placement/placement-quiz.ts'
 import { SPECIAL_PACKS } from '../src/features/specials/specials-data.ts'
 import { matchesBilingual, searchLessonSentences } from '../src/features/vocabulary/vocab-search.ts'
+import { getWordPos, isKnownWordPos, POS_CATEGORIES } from '../src/features/vocabulary/word-pos.ts'
 import { words as sampleWords } from '../src/data/samples.ts'
 import { scenes } from '../src/features/speaking/scenes.ts'
 import { courseKey } from '../src/shared/audio/course-key.ts'
 import { NATIVE_TEMPO_RATE } from '../src/shared/audio/use-voice.ts'
 import { compareWaveforms, extractWaveform, WAVEFORM_BINS } from '../src/shared/audio/waveform.ts'
-import { cleanStudyDays, computeStreak, recordStudyDay } from '../src/shared/progress/streak.ts'
 import {
   hasGraduatedKana,
   KANA_GRADUATION_LESSON,
@@ -178,20 +177,7 @@ const backupWithSrs = buildBackup(
 const parsedWithSrs = parseBackup(JSON.stringify(backupWithSrs))
 assert.deepEqual(parsedWithSrs?.srs, synced)
 
-// 5. 1-minute Placement Quiz audio integrity & recommendation tests
-assert.equal(PLACEMENT_QUESTIONS.length, 6)
-for (const q of PLACEMENT_QUESTIONS) {
-  const mp3Path = 'public/voice/' + q.audioKey + '.mp3'
-  assert.ok(statSync(mp3Path).size > 1024, `Placement audio missing: ${mp3Path}`)
-}
-// flags: 1 = correct answer for that question (answer positions are shuffled, so derive from `correct`)
-const answersFor = flags => flags.map((f, i) => (f ? PLACEMENT_QUESTIONS[i].correct : (PLACEMENT_QUESTIONS[i].correct + 1) % 3))
-assert.equal(evaluatePlacement(answersFor([0, 0, 0, 0, 0, 0])).startLesson, 1)
-assert.equal(evaluatePlacement(answersFor([1, 1, 0, 0, 0, 0])).startLesson, 11)
-assert.equal(evaluatePlacement(answersFor([1, 1, 1, 1, 0, 0])).startLesson, 21)
-assert.equal(evaluatePlacement(answersFor([1, 1, 1, 1, 1, 1])).startLesson, 31)
-
-// 6. Pattern Substitution & Application Drill across all 60 lessons
+// 5. Pattern Substitution & Application Drill across all 60 lessons
 let distractorRounds = 0
 for (const lesson of lessons) {
   const rounds = buildPatternDrill(lesson, seededRng)
@@ -282,37 +268,7 @@ assert.ok(jaHits.length >= 2, 'Expected Japanese sentence search hits for 予約
 const koHits = searchLessonSentences(lessons, '화장실')
 assert.ok(koHits.length >= 1, 'Expected Korean sentence search hits for 화장실')
 
-// 10. Study streak & 7-day stamp calculation + backup round-trip tests
-assert.deepEqual(cleanStudyDays(['2026-12-18', 'bad', '2026-12-16', '2026-12-18']), [
-  '2026-12-16',
-  '2026-12-18',
-])
-let days = recordStudyDay(['2026-12-16', '2026-12-17'], '2026-12-18')
-const activeStreak = computeStreak(days, '2026-12-18')
-assert.equal(activeStreak.current, 3)
-assert.equal(activeStreak.studiedToday, true)
-assert.equal(activeStreak.recent7.length, 7)
-assert.equal(activeStreak.recent7.at(-1)?.done, true)
-
-// Yesterday's streak stays alive before today's first study
-const carryStreak = computeStreak(['2026-12-16', '2026-12-17'], '2026-12-18')
-assert.equal(carryStreak.current, 2)
-assert.equal(carryStreak.studiedToday, false)
-
-const backupWithDays = buildBackup(
-  {
-    lessons: [1],
-    bookmarks: [],
-    missed: [],
-    scenes: [],
-    studyDays: days,
-    resume: null,
-  },
-  fixedDate
-)
-assert.deepEqual(parseBackup(JSON.stringify(backupWithDays))?.studyDays, days)
-
-// 11. Zero accidental Hangul inside pure Japanese translation fields across all packs & lessons
+// 10. Zero accidental Hangul inside pure Japanese translation fields across all packs & lessons
 for (const pack of SPECIAL_PACKS) {
   assert.ok(!/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(pack.title + pack.subtitle), `Pack ${pack.id} title Hangul typo`)
   for (const c of pack.cards) {
@@ -376,6 +332,15 @@ for (const lesson of lessons) {
 assert.equal(courseArtCount, 329, `Expected 329 dedicated course WebP illustrations, got ${courseArtCount}`)
 assert.equal(uniqueCards.size, 341, `Expected 341 total vocabulary cards, got ${uniqueCards.size}`)
 
+// 13. Complete part-of-speech classification coverage across all 341 vocabulary cards
+const posTotals = new Map(POS_CATEGORIES.map(c => [c.id, 0]))
+for (const { ko, ja } of uniqueCards.values()) {
+  assert.ok(isKnownWordPos(ko), `Missing POS mapping for word: ${ko} (${ja})`)
+  const p = getWordPos(ko)
+  posTotals.set(p, (posTotals.get(p) ?? 0) + 1)
+}
+const posSummary = [...posTotals.entries()].map(([k, v]) => `${k}:${v}`).join(' ')
+
 console.log(
-  `All checks passed: SRS, Placement, 180 Drills, 6 Specials, Waveform, Search, Streak, 라떼 Audio & ${uniqueCards.size} Authentic WebP Illustrated Cards (12 sample + ${courseArtCount} course WebPs) OK`
+  `All checks passed: SRS, 180 Drills, 6 Specials, Waveform, Search, 라떼 Audio, ${uniqueCards.size} POS-mapped Cards (${posSummary}) & WebP Art (12 sample + ${courseArtCount} course) OK`
 )

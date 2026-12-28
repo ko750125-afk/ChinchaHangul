@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --rule: #dbe4f0;
+  --accent: #1e3a8a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #eef3fa;
+  font: 15px/1.7 "Noto Sans JP Variable", "Noto Sans KR Variable", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+main { width: min(100%, 960px); margin: auto; padding: 22px clamp(12px, 4vw, 42px) 48px; }
+.tools, nav, button { display: flex; align-items: center; }
+.tools { justify-content: space-between; gap: 8px; margin: 0 0 18px; }
+.brand { color: #334155; font-size: .85rem; font-weight: 800; letter-spacing: .04em; }
+.brand span { margin: 0 .35em; color: #94a3b8; }
+nav { gap: 8px; }
+button {
+  gap: 7px;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid #cbd7ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 700 .82rem system-ui, sans-serif;
+  cursor: pointer;
+}
+button.print { color: white; background: #1e3a8a; border-color: #1e3a8a; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+article {
+  padding: clamp(22px, 5vw, 52px);
+  background: #ffffff;
+  border: 1px solid #cbd7ea;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(30, 58, 138, 0.08);
+}
+header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 24px;
+  border-bottom: 2px solid #dbe4f0;
+}
+.episode, .line-number { font-variant-numeric: tabular-nums; }
+.episode {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  color: var(--accent);
+}
+h1 {
+  margin: .24em 0 .24em;
+  font-size: clamp(1.45rem, 3.4vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.count { color: var(--muted); font-size: .8rem; font-weight: 700; }
+.still { width: clamp(88px, 22vw, 176px); aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; border: 1px solid #dbe4f0; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 18px; }
+.who { width: 15%; }
+.bilingual col:nth-child(2) { width: 48%; }
+th, td { text-align: start; padding: .95em .8em; overflow-wrap: anywhere; vertical-align: middle; }
+thead th {
+  color: #475569;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  border-bottom: 2px solid #cbd7ea;
+}
+tbody th, td { border-bottom: 1px solid #e8eef7; }
+tbody th { font-weight: 700; vertical-align: top; padding-top: 1.35em; }
+.bilingual tr > :last-child { border-left: 1px solid #e8eef7; padding-left: 1.2em; }
+.line-number { color: #64748b; font-size: .78em; font-weight: 800; margin-right: .45em; }
+.speaker { display: inline-block; font-size: .84em; font-weight: 800; color: #1e3a8a; }
+p { margin: 0; }
+[lang="ko"] {
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-weight: 900;
+  line-height: 1.85;
+  color: #0f172a;
+}
+ruby { ruby-position: over; }
+rt { font-size: .5em; font-weight: 800; color: #2563eb; }
+.reading { color: #245e57; font-weight: 700; font-size: .85em; margin-top: .15em; }
+.meaning { color: #334155; font-size: .95em; font-weight: 700; }
+.empty { padding-block: 2rem; text-align: center; color: var(--muted); }
+@media screen and (max-width: 500px) {
+  main { padding-inline: 8px; }
+  article { padding-inline: 14px; }
+  .who { width: 18%; }
+  th, td { padding: .8em .35em; }
+  .bilingual tr > :last-child { padding-left: .55em; }
+  .line-number { display: block; }
+}
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  body { background: white; color: black; font-size: 10pt; }
+  .tools, .still { display: none; }
+  main, article { width: 100%; max-width: none; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  header { padding-bottom: 3mm; }
+  h1 { font-size: 18pt; }
+  .count, .episode { font-size: 9pt; }
+  table { margin-top: 3mm; }
+  .who { width: 15%; }
+  [lang="ko"] { font-size: 13pt; line-height: 1.55; }
+  thead { display: table-header-group; }
+  thead th { font-size: 8pt; }
+  tr { break-inside: avoid; }
+  th, td { padding: 1.6mm 2mm; }
+  tbody th { padding-top: 2mm; }
+}

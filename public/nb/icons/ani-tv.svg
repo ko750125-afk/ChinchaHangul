@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="shell" x2=".3" y2="1">
+      <stop stop-color="#fff1a8"/><stop offset=".22" stop-color="#ffbf48"/><stop offset=".8" stop-color="#f08b26"/><stop offset="1" stop-color="#c45a17"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".55" y2="1">
+      <stop stop-color="#114455"/><stop offset=".45" stop-color="#278d9d"/><stop offset="1" stop-color="#7bdbca"/>
+    </linearGradient>
+    <radialGradient id="knob" cx=".32" cy=".24" r=".75">
+      <stop stop-color="#fffde3"/><stop offset=".7" stop-color="#f9dc99"/><stop offset="1" stop-color="#bd7135"/>
+    </radialGradient>
+    <radialGradient id="shadow"><stop stop-color="#693b1d" stop-opacity=".35"/><stop offset="1" stop-color="#693b1d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="50" cy="89" rx="46" ry="7" fill="url(#shadow)"/>
+  <g stroke="#442a20" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 10 47 30 70 6" fill="none" stroke-width="4"/>
+    <g fill="#795037" stroke-width="2.5">
+      <circle cx="28" cy="10" r="3.5"/><circle cx="70" cy="6" r="3.5"/>
+      <path d="M19 77v11q4 3 9 0l6-11M68 77l5 11q4 3 9 0V77"/>
+      <path d="M34 30Q46 13 59 30"/>
+    </g>
+    <rect x="6" y="26" width="89" height="56" rx="12" fill="#ad521e" stroke-width="3"/>
+    <rect x="6" y="26" width="85" height="53" rx="11" fill="url(#shell)" stroke-width="2.5"/>
+    <path d="M12 34Q13 29 22 29H76" fill="none" stroke="#fff4bc" stroke-width="2.5"/>
+    <rect x="12" y="32" width="57" height="41" rx="10" fill="#56372d" stroke-width="2"/>
+    <rect x="16" y="35" width="49" height="34" rx="8" fill="url(#glass)" stroke="#282b2c" stroke-width="2"/>
+    <path d="M19 54V44Q19 38 26 38H48Z" fill="white" opacity=".35" stroke="none"/>
+    <path d="M35 43V62L51 52Z" fill="#fffced" stroke="none"/>
+    <g fill="url(#knob)" stroke-width="2">
+      <circle cx="79" cy="40" r="6"/><circle cx="79" cy="55" r="6"/>
+    </g>
+    <path d="m77 42 4-4m-4 15 4 4m-6 10h8m-8 4h8" stroke-width="2.3"/>
+  </g>
+</svg>

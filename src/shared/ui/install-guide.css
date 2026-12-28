@@ -15,26 +15,10 @@
 .install-steps li{display:flex;align-items:center;gap:9px;line-height:1.5}
 .install-steps li svg{color:var(--accent);flex:none}
 
-.streak-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 20px;margin-bottom:16px;border-radius:19px;background:white;border:1px solid var(--line);box-shadow:var(--shade)}
-.streak-left{display:flex;align-items:center;gap:12px}
-.streak-fire{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#f4f2ea;color:#8c8a7e;flex:none}
-.streak-fire.active{background:#fff0dc;color:#d66916}
-.streak-left b{display:block;font:900 17px/1.35 var(--round);color:var(--ink)}
-.streak-left small{display:block;font-size:12.5px;margin-top:2px}
-.streak-stamps{display:flex;align-items:center;gap:7px}
-.stamp-day{display:flex;flex-direction:column;align-items:center;gap:4px}
-.stamp-day small{font-size:11px;font-weight:700;color:var(--muted)}
-.stamp-day.today small{color:var(--accent);font-weight:800}
-.stamp-dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f2f1ea;border:1.5px dashed #d3d0c4;color:transparent}
-.stamp-day.today .stamp-dot{border-color:#93b6a6}
-.stamp-day.done .stamp-dot{background:var(--accent);border:1.5px solid var(--accent);color:white}
-
 .privacy-note{border-top:1px solid #e7e3d8;padding:14px 4px 4px;font-size:13px;color:var(--muted)}
 .privacy-note summary{cursor:pointer;font-weight:750;color:#4a5d54;line-height:2}
 .privacy-note p{margin-top:6px;line-height:1.7}
 
 @media(max-width:600px){
-  .streak-bar{padding:12px 14px;gap:12px}
-  .streak-stamps{width:100%;justify-content:space-between}
   .install-card:not(.compact-install){padding:12px 13px}
 }

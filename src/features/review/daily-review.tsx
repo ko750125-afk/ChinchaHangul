@@ -16,10 +16,9 @@ type Props = {
   srs: SrsController
   voice: Voice
   clearMissed: (no: number) => void
-  onStudy?: () => void
 }
 
-export function DailyReview({ srs, voice, clearMissed, onStudy }: Props) {
+export function DailyReview({ srs, voice, clearMissed }: Props) {
   const [sessionIds] = useState<number[]>(() => srs.queue)
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
@@ -93,7 +92,6 @@ export function DailyReview({ srs, voice, clearMissed, onStudy }: Props) {
     srs.grade(currentNo, remembered)
     // Once graded in SRS (either 1 day later or N days later), SRS owns the schedule so 'missed' doesn't re-trigger immediately today
     clearMissed(currentNo)
-    onStudy?.()
     setResults([...results, { no: currentNo, ok: remembered }])
     setRevealed(false)
     setIndex(index + 1)

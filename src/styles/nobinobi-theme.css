@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  --color-teal-950: #042f2e;
+
+  --font-sans: "Noto Sans JP Variable", "Noto Sans KR Variable", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: "Noto Sans JP Variable", "Noto Sans KR Variable", sans-serif;
+}
+
+:root {
+  --font-sans: "Noto Sans JP Variable", "Noto Sans KR Variable", "Hiragino Sans", "Yu Gothic UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --nb-bg: #f4f7fc;
+  --nb-surface: #ffffff;
+  --nb-surface-muted: #eef3fa;
+  --nb-surface-glass: rgba(255, 255, 255, 0.88);
+  --nb-text: #0f172a;
+  --nb-muted: #475569;
+  --nb-muted-soft: #64748b;
+  --nb-border: #dbe4f0;
+  --nb-primary: #1e3a8a;
+  --nb-primary-strong: #172e6e;
+  --nb-primary-text: #1e3a8a;
+  --nb-primary-soft: #eff6ff;
+  --nb-learning: #2563eb;
+  --nb-learning-soft: #eff6ff;
+  --nb-progress: #10b981;
+  --nb-progress-soft: #ecfdf5;
+  --nb-highlight: #fde047;
+  --nb-cultural: #d9684c;
+  --nb-cultural-soft: #fff1ed;
+  --nb-warning: #d99b2b;
+  --nb-danger: #dc2626;
+  --nb-shadow: 0 10px 30px rgba(30, 58, 138, 0.07);
+  --nb-safe-top: env(safe-area-inset-top, 0px);
+  --nb-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--nb-bg);
+  color: var(--nb-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[lang="ko"] {
+  font-family: "Noto Sans KR Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+
+::selection {
+  background: var(--nb-learning-soft);
+  color: var(--nb-text);
+}
+
+:where(button, a, input, textarea, select, [role="button"]):focus-visible {
+  outline: 2px solid var(--nb-learning);
+  outline-offset: 3px;
+}
+
+button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+ruby {
+  ruby-align: center;
+  ruby-position: over;
+}
+
+rt {
+  font-size: 0.58em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  user-select: none;
+}
+
+.nb-woodcut-btn {
+  --woodcut-ink: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1px solid var(--woodcut-ink);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--woodcut-ink);
+  box-shadow: 2px 3px 0 var(--woodcut-ink);
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.nb-woodcut-btn-primary {
+  min-height: 50px;
+  background: #eff6ff;
+  font-size: 14px;
+}
+
+.nb-woodcut-btn-secondary {
+  font-size: 12.5px;
+  background: #ffffff;
+}
+
+@media (hover: hover) {
+  .nb-woodcut-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 4px 0 var(--woodcut-ink);
+  }
+}
+
+.nb-woodcut-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 1px 0 var(--woodcut-ink);
+}
+
+.nb-woodcut-btn:disabled {
+  justify-content: center;
+  border-color: var(--nb-border);
+  background: var(--nb-surface-muted);
+  color: var(--nb-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.nb-intaglio-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 85%);
+  color: #1e3a8a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+@keyframes quiz-earthquake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-10px, -3px) rotate(-1deg); }
+  30% { transform: translate(10px, 3px) rotate(1deg); }
+  45% { transform: translate(-8px, 2px) rotate(-0.6deg); }
+  60% { transform: translate(8px, -2px) rotate(0.6deg); }
+  80% { transform: translate(-4px, 1px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-quiz-shake {
+  animation: quiz-earthquake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
