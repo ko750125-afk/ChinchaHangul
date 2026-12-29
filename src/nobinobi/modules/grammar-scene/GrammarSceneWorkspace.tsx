@@ -1,3 +1,5 @@
+import { SpeechControls } from './SpeechControls'
+import { useSpeechPractice } from './useSpeechPractice'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Bookmark,
@@ -91,7 +93,10 @@ export function GrammarSceneWorkspace({
     setLectureTime(0)
   }, [])
 
+  const practice = useSpeechPractice()
+  const { cancel } = practice
   const stopAll = useCallback(() => {
+    cancel()
     tokenRef.current += 1
     stopGlobalAudio()
     if (lectureAudioRef.current && !lectureAudioRef.current.paused) {
@@ -101,7 +106,7 @@ export function GrammarSceneWorkspace({
     setPlayingId(null)
     setLoopSentenceId(null)
     setIsContinuousPlaying(false)
-  }, [])
+  }, [cancel])
 
   const toggleLecturePlay = () => {
     const el = lectureAudioRef.current
@@ -231,7 +236,7 @@ export function GrammarSceneWorkspace({
 
           <button
             type="button"
-            onClick={() => setIsCatalogOpen(true)}
+            onClick={() => { stopAll(); setIsCatalogOpen(true) }}
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#c8d6ea] bg-white hover:border-[#245e57] px-3 py-1.5 text-xs font-extrabold text-[#0f172a] cursor-pointer"
           >
             <List className="w-4 h-4 text-[#245e57]" />
@@ -264,7 +269,7 @@ export function GrammarSceneWorkspace({
             </button>
             <button
               type="button"
-              onClick={() => setIsCatalogOpen(true)}
+              onClick={() => { stopAll(); setIsCatalogOpen(true) }}
               className="font-mono text-xs font-bold text-[#0f172a] px-1.5 hover:text-[#245e57] cursor-pointer"
               title="全24課一覧を開く"
             >
@@ -367,6 +372,7 @@ export function GrammarSceneWorkspace({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault()
+                    stopAll()
                     setIsThreeCutOpen(true)
                   }
                 }}
@@ -463,6 +469,8 @@ export function GrammarSceneWorkspace({
                 <p className="text-lg sm:text-xl lg:text-2xl font-black text-[#0f172a] leading-snug">
                   {sentence.japanesePrompt}
                 </p>
+
+                <SpeechControls src={sentence.audioSrc} practice={practice} stopAll={stopAll} />
 
                 {isRevealed && (
                   <div
@@ -644,6 +652,7 @@ export function GrammarSceneWorkspace({
                       </span>
                     </div>
 
+                    <div className="p-3"><SpeechControls src={s.audioSrc} practice={practice} stopAll={stopAll} /></div>
                     {threeCutTextMode !== 'none' && (
                       <div className="p-3.5 space-y-1">
                         {threeCutTextMode === 'ja' && (
