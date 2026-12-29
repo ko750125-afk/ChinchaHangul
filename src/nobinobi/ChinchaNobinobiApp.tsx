@@ -1,3 +1,4 @@
+import { StudioBackupPanel } from './components/StudioBackupPanel'
 import { useCallback, useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -704,6 +705,7 @@ export function ChinchaNobinobiApp() {
                   })}
                 </div>
               </div>
+              <StudioBackupPanel progress={progress} />
             </section>
           </main>
         ) : (

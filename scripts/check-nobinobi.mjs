@@ -62,3 +62,46 @@ for (const lesson of BEGINNER_12_LESSONS) {
   }
 }
 console.log('Grammar scenes, chapter previews, drama expansions, object targets and beginner quizzes OK')
+
+// Load the same course modules as the client, including Vite's extensionless imports.
+const { createServer } = await import('vite')
+const server = await createServer({
+  configFile: false, appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null },
+  optimizeDeps: { noDiscovery: true },
+})
+try {
+  const { parseStudioBackup, restoreStudioBackup } = await server.ssrLoadModule('/src/nobinobi/lib/studio-backup.ts')
+  const { DEFAULT_STUDIO_PROGRESS } = await server.ssrLoadModule('/src/nobinobi/lib/studio-progress.ts')
+  const progress = structuredClone(DEFAULT_STUDIO_PROGRESS)
+  progress.courses['grammar-scene'].done = 2
+  const data = {
+    format: 'chincha-studio', version: 1, createdAt: new Date().toISOString(),
+    progress, lessons: [], glyphs: [], basic: [], preview: [], grammar: [1, 24],
+  }
+  const parse = patch => parseStudioBackup(JSON.stringify({...data, ...patch}))
+  assert.deepEqual(parse({}), data)
+  for (const patch of [{version: 2}, {grammar: [0]}, {grammar: [1, 1]}, {progress: null}, {preview: ['unknown']}, {unexpected: true}]) {
+    assert.throws(() => parse(patch))
+  }
+  const previous = new Map([['unrelated', 'keep'], ['chincha_grammar_done_v1', '[5]']])
+  const store = new Map(previous)
+  let simulateFull = true
+  const storage = {
+    getItem: key => store.get(key) ?? null,
+    removeItem: key => store.delete(key),
+    setItem(key, value) {
+      if (simulateFull && key === 'chincha_voca_basic_v2') throw new Error('quota')
+      store.set(key, value)
+    },
+  }
+  assert.throws(() => restoreStudioBackup(data, storage))
+  assert.deepEqual(store, previous)
+  simulateFull = false
+  restoreStudioBackup(data, storage)
+  assert.equal(store.get('chincha_grammar_done_v1'), '[1,24]')
+  assert.equal(store.get('unrelated'), 'keep')
+  assert.equal(store.size, 7)
+  console.log('Studio backup validation, replacement and rollback OK')
+} finally {
+  await server.close()
+}
