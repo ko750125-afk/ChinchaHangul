@@ -101,6 +101,31 @@ try {
   assert.equal(store.get('chincha_grammar_done_v1'), '[1,24]')
   assert.equal(store.get('unrelated'), 'keep')
   assert.equal(store.size, 7)
+  const { questions, reviewChoices, updateReviews, REVIEW_KEY } = await server.ssrLoadModule('/src/nobinobi/lib/review.ts')
+  assert.equal(questions.size, 764)
+  for (const [id, question] of questions) {
+    const choices = reviewChoices(question)
+    assert.ok(choices.length >= 2 && choices.length <= 4, id)
+    assert.equal(choices.length, new Set(choices).size, id)
+    assert.ok(choices.includes(question.answer), id)
+    media(question.audio)
+  }
+  const id = 'q01-1'
+  const reviews = updateReviews(updateReviews([], id, 'miss'), id, 'miss')
+  assert.deepEqual(reviews, [{id, misses: 2}])
+  assert.deepEqual(updateReviews(reviews, id, 'remove'), [])
+  const current = parse({version: 2, reviews})
+  for (const invalid of [[...reviews, ...reviews], [{id, misses: -1}], [{id: 'unknown', misses: 1}]]) {
+    assert.throws(() => parse({version: 2, reviews: invalid}))
+  }
+  simulateFull = true
+  assert.throws(() => restoreStudioBackup(current, storage))
+  assert.equal(store.has(REVIEW_KEY), false)
+  simulateFull = false
+  restoreStudioBackup(current, storage)
+  restoreStudioBackup(data, storage)
+  assert.deepEqual(JSON.parse(store.get(REVIEW_KEY)), reviews)
+  console.log('764 review questions, audio, retry counts and backup migration OK')
   console.log('Studio backup validation, replacement and rollback OK')
 } finally {
   await server.close()

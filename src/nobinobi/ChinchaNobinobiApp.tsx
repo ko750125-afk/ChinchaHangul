@@ -1,3 +1,4 @@
+import { ReviewPanel } from './components/ReviewPanel'
 import { StudioBackupPanel } from './components/StudioBackupPanel'
 import { useCallback, useEffect, useState } from 'react'
 import {
@@ -494,6 +495,8 @@ export function ChinchaNobinobiApp() {
                 </div>
               </div>
             </section>
+
+            <ReviewPanel />
 
             {/* 2. 비주얼 학습 진척도 대시보드 (이미지 2의 산뜻한 #eef3fa + 순백 카드 톤) */}
             <section

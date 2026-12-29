@@ -14,6 +14,8 @@ import {
   Volume2,
 } from 'lucide-react'
 import { playKoreanClip, playUiTone, stopGlobalAudio } from '../../lib/audio-player'
+import { saveReview } from '../../lib/review'
+import { ReviewBookmark } from '../../components/ReviewPanel'
 import { updateCourseProgressCount } from '../../lib/studio-progress'
 import {
   BASIC_VOCA_18_SCENES,
@@ -230,6 +232,7 @@ export function RealVocaWorkspace({
         }, 1050)
       } else {
         playUiTone('wrong')
+        saveReview(quizTarget.id, 'miss')
         setQuizScore(0)
         setQuizFeedback('wrong')
         setWrongShakeId(item.id)
@@ -678,6 +681,7 @@ export function RealVocaWorkspace({
                       </div>
                     </div>
 
+                    <ReviewBookmark id={selectedItem.id} />
                     <button
                       type="button"
                       onClick={() => playWord(selectedItem)}
@@ -1013,6 +1017,7 @@ export function RealVocaWorkspace({
                           }, 950)
                         } else {
                           playUiTone('wrong')
+                          saveReview(currentPreviewQuizWord.id, 'miss')
                           setPreviewQuizResult('wrong')
                         }
                       }}
@@ -1075,6 +1080,7 @@ export function RealVocaWorkspace({
                     </div>
                   </div>
 
+                  <ReviewBookmark id={activePreviewWord.id} />
                   <button
                     type="button"
                     onClick={() => playPreviewWordAudio(activePreviewWord)}

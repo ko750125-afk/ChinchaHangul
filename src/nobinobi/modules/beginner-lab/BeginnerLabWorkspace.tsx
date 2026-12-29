@@ -1,3 +1,4 @@
+import { saveReview } from '../../lib/review'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -1023,6 +1024,7 @@ export function BeginnerLabWorkspace({
                           playUiTone('correct')
                           setQuizScore((s) => s + 1)
                         } else {
+                          saveReview(currentQuiz.id, 'miss')
                           playUiTone('wrong')
                         }
                         playKoreanClip(currentQuiz.audioSrc, {

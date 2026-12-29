@@ -5,7 +5,10 @@ import { BASIC_VOCA_18_SCENES } from '../modules/real-voca/basic-voca-scenes'
 import { STEP_LINKED_PREVIEW_SETS } from '../modules/real-voca/step-linked-voca-data'
 import { TRAVEL_ROLEPLAY_EPISODES } from '../modules/travel-roleplay/travel-episodes'
 
+import { REVIEW_KEY, validReviews, type ReviewEntry } from './review'
+
 const keys = {
+  reviews: REVIEW_KEY,
   progress: 'chincha_studio_progress_v1',
   lessons: 'chincha_beginner_completed_lessons_v1',
   glyphs: 'chincha_beginner_mastered_glyphs_v1',
@@ -16,7 +19,8 @@ const keys = {
 const fields = Object.keys(keys) as (keyof typeof keys)[]
 export interface StudioBackup {
   format: 'chincha-studio'
-  version: 1
+  version: 1 | 2
+  reviews?: ReviewEntry[]
   createdAt: string
   progress: StudioProgressState
   lessons: string[]
@@ -45,8 +49,9 @@ function date(value: string) {
 
 export function parseStudioBackup(text: string): StudioBackup {
   const data = JSON.parse(text) as StudioBackup
-  shape(data, ['format', 'version', 'createdAt', ...fields])
-  check(data.format === 'chincha-studio' && data.version === 1)
+  check(data.format === 'chincha-studio' && (data.version === 1 || data.version === 2))
+  shape(data, ['format', 'version', 'createdAt', ...backupFields(data)])
+  if (data.version === 2) check(validReviews(data.reviews))
   date(data.createdAt)
   const p = data.progress
   const defaults = DEFAULT_STUDIO_PROGRESS
@@ -84,7 +89,7 @@ export function parseStudioBackup(text: string): StudioBackup {
 }
 
 export function readStudioBackup() {
-  const data: Record<string, unknown> = {format: 'chincha-studio', version: 1, createdAt: new Date().toISOString()}
+  const data: Record<string, unknown> = {format: 'chincha-studio', version: 2, createdAt: new Date().toISOString()}
   for (const field of fields) {
     const raw = localStorage.getItem(keys[field])
     if (field === 'progress') {
@@ -96,18 +101,24 @@ export function readStudioBackup() {
   return parseStudioBackup(JSON.stringify(data))
 }
 
+// Older files predate the review list. Leave the device's list intact.
+function backupFields(data: StudioBackup) {
+  return data.version === 1 ? fields.filter(field => field !== 'reviews') : fields
+}
+
 export function restoreStudioBackup(data: StudioBackup, storage: Storage) {
-  const before = fields.map(field => storage.getItem(keys[field]))
+  const selected = backupFields(data)
+  const before = selected.map(field => storage.getItem(keys[field]))
   let count = 0
   try {
-    for (const field of fields) {
+    for (const field of selected) {
       storage.setItem(keys[field], JSON.stringify(data[field]))
       count++
     }
   } catch {
     // Reverse only successful writes, leaving unrelated preferences untouched.
     while (count > 0) {
-      const key = keys[fields[--count]]
+      const key = keys[selected[--count]]
       const value = before[count]
       if (value === null) storage.removeItem(key)
       else storage.setItem(key, value)

@@ -60,7 +60,7 @@ export function StudioBackupPanel({ progress }: { progress: StudioProgressState 
   return (
     <section className="rounded-2xl border border-[#d8e4ef] bg-white p-4 sm:p-6 space-y-3 text-[#163658]">
       <h2 className="font-extrabold text-lg">学習記録のバックアップ</h2>
-      <p className="text-sm leading-relaxed">進み具合・学習済みの文字や単語・前回の続きが保存されます。機種変更の前にファイルを保存し、新しい端末で読み込んでください。録音は含まれません。</p>
+      <p className="text-sm leading-relaxed">進み具合・学習済みの文字や単語・復習リスト・前回の続きが保存されます。機種変更の前にファイルを保存し、新しい端末で読み込んでください。録音は含まれません。</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={download} className={button + ' bg-[#245e57] text-white'}><Download size={16}/>バックアップを保存</button>
         <input type="file" hidden accept=".json,application/json" ref={input} onChange={e => {
@@ -79,7 +79,8 @@ export function StudioBackupPanel({ progress }: { progress: StudioProgressState 
             <tr key={moduleId}><th className="text-left py-1">{railLabel}</th>
               <td>{progress.courses[moduleId].done}</td><td>{pending.progress.courses[moduleId].done}</td></tr>)}</tbody>
         </table>
-        <p className="font-bold text-rose-800">この端末の記録をすべて置き換えます。今の記録を残すには、先にバックアップを保存してください。復元後にページを再読み込みします。</p>
+        <p>{pending.reviews ? '復習リストも置き換えます（復元後 ' + pending.reviews.length + '件）。' : '旧形式のため、現在の復習リストはそのまま残ります。'}</p>
+        <p className="font-bold text-rose-800">この端末の学習記録を置き換えます。今の記録を残すには、先にバックアップを保存してください。復元後にページを再読み込みします。</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={button + ' bg-white'} onClick={() => {setPending(null); setError('')}}>キャンセル</button>
           <button type="button" className={button + ' bg-[#1e3a8a] text-white'} onClick={() => restore(pending)}>置き換えて復元</button>
