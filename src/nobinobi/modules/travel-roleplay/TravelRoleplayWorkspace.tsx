@@ -604,7 +604,7 @@ export function TravelRoleplayWorkspace({
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#d3fa99] hover:bg-[#c2f57a] px-4 py-2 text-xs font-black text-[#102a25] cursor-pointer"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
-                        <span>旅行客役で実戦ロールプレイ</span>
+                        <span>旅行客役で練習</span>
                       </button>
                       <button
                         type="button"
@@ -656,7 +656,7 @@ export function TravelRoleplayWorkspace({
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#c8d6ea]">
               <div>
                 <h3 className="text-base font-black text-[#0f172a]">
-                  ターン別ピンポン反復＆発音録音（全{currentTurns.length}ターン）
+                  セリフごとに聞く・録音する（全{currentTurns.length}ターン）
                 </h3>
                 <p className="text-xs text-[#64748b]">
                   短い初級フレーズを声に出して定着させ、COURSE 04 のコア文型へつなげます
@@ -711,7 +711,7 @@ export function TravelRoleplayWorkspace({
                         </span>
                         {isMyRole && (
                           <span className="rounded-full bg-[#e1eff7] px-2 py-0.5 text-[10px] font-extrabold text-[#1b5780]">
-                            発話ロール
+                            あなたのセリフ
                           </span>
                         )}
                         {turn.bridge && (

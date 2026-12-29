@@ -46,6 +46,10 @@ function parseModuleFromHash(): ModuleId | null {
   return null
 }
 
+function progressPercent(done: number, total: number) {
+  return Math.min(100, Math.round(done * 1000 / Math.max(1, total)) / 10)
+}
+
 export function ChinchaNobinobiApp() {
   const progress = useStudioProgress()
 
@@ -290,22 +294,16 @@ export function ChinchaNobinobiApp() {
 
   const resumeCourseMeta = getCourseMeta(progress.lastModuleId)
   const resumeStats = progress.courses[progress.lastModuleId]
-  const resumePct = Math.min(
-    100,
-    Math.round((resumeStats.done / Math.max(1, resumeStats.total)) * 100)
-  )
+  const resumePct = progressPercent(resumeStats.done, resumeStats.total)
 
   const vocaCourse = getCourseMeta('real-voca')
   const vocaStats = progress.courses['real-voca']
-  const vocaPct = Math.min(
-    100,
-    Math.round((vocaStats.done / Math.max(1, vocaStats.total)) * 100)
-  )
+  const vocaPct = progressPercent(vocaStats.done, vocaStats.total)
 
   const mainCourses = STUDIO_COURSES.filter((c) => c.moduleId !== 'real-voca')
   const totalUnitsAll = Object.values(progress.courses).reduce((acc, c) => acc + c.total, 0)
   const doneUnitsAll = Object.values(progress.courses).reduce((acc, c) => acc + c.done, 0)
-  const overallPct = Math.min(100, Math.round((doneUnitsAll / Math.max(1, totalUnitsAll)) * 100))
+  const overallPct = progressPercent(doneUnitsAll, totalUnitsAll)
   const startedCoursesCount = Object.values(progress.courses).filter((c) => c.done > 0).length
 
   const ringRadius = 44
@@ -392,7 +390,7 @@ export function ChinchaNobinobiApp() {
                 className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#375385] bg-[#eff6ff] hover:bg-[#dbeafe] px-3.5 py-1 text-xs font-black text-[#1e3a8a] transition cursor-pointer"
               >
                 <BookOpenCheck className="w-3.5 h-3.5" />
-                <span>予習ボカ</span>
+                <span>単語の予習</span>
               </button>
             )}
           </div>
@@ -415,7 +413,7 @@ export function ChinchaNobinobiApp() {
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff6ff] border border-[#bfdbfe] px-3 py-1 text-xs font-black text-[#1e3a8a]">
                         <Flame className="w-3.5 h-3.5 text-[#d9684c] fill-[#d9684c]" />
                         <span>
-                          {progress.hasStarted ? '前回の続きから再開' : '最初の学習をスタート'}
+                          {progress.hasStarted ? '前回のレッスン' : 'はじめての方はこちら'}
                         </span>
                       </span>
                       <span className="rounded-full bg-[#fde047] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#0f172a]">
@@ -456,7 +454,7 @@ export function ChinchaNobinobiApp() {
                     >
                       <Play className="w-4 h-4 fill-current text-[#fde047]" />
                       <span>
-                        {progress.hasStarted ? '続きから学習を始める' : '最初のレッスンを始める'}
+                        {progress.hasStarted ? '学習を再開する' : '最初のレッスンを始める'}
                       </span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -468,13 +466,15 @@ export function ChinchaNobinobiApp() {
                         className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-[#375385] bg-[#eff6ff] hover:bg-[#dbeafe] px-4 py-3 text-xs sm:text-sm font-black text-[#1e3a8a] transition cursor-pointer"
                       >
                         <BookOpenCheck className="w-4 h-4 text-[#2563eb]" />
-                        <span>予習ボカを先に見る</span>
+                        <span>単語を予習する</span>
                       </button>
                     )}
                   </div>
                 </div>
 
-                <div
+                <button
+                  type="button"
+                  aria-label={resumeCourseMeta.navTitle + 'を開く'}
                   onClick={resumeLastSession}
                   className="relative min-h-[200px] md:min-h-full bg-[#eef3fa] overflow-hidden cursor-pointer group border-t md:border-t-0 md:border-l border-[#dbe4f0]"
                 >
@@ -483,16 +483,16 @@ export function ChinchaNobinobiApp() {
                     alt={resumeCourseMeta.navTitle}
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                     <span className="rounded-full bg-[#1e3a8a]/90 backdrop-blur-xs border border-white/25 px-3 py-1 text-[11px] font-black">
                       {resumeCourseMeta.countBadge}
                     </span>
                     <span className="w-10 h-10 rounded-full bg-white text-[#1e3a8a] flex items-center justify-center shadow-lg group-hover:scale-108 transition-transform">
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     </span>
-                  </div>
-                </div>
+                  </span>
+                </button>
               </div>
             </section>
 
@@ -542,10 +542,10 @@ export function ChinchaNobinobiApp() {
                       MY PROGRESS
                     </div>
                     <h3 className="text-lg sm:text-xl font-black text-[#0f172a] tracking-tight">
-                      現在の学習進捗ステータス
+                      学習の進み具合
                     </h3>
                     <p className="text-xs sm:text-[13px] font-semibold text-[#64748b]">
-                      各カードをクリックすると該当コースへすぐ移動できます
+                      下のカードからコースを選べます。
                     </p>
                   </div>
                 </div>
@@ -556,7 +556,7 @@ export function ChinchaNobinobiApp() {
                       {vocaStats.done}
                       <span className="text-xs font-bold text-[#64748b]">/{vocaStats.total}</span>
                     </span>
-                    <span className="block text-[10px] font-bold text-[#475569]">習得ボカ</span>
+                    <span className="block text-[10px] font-bold text-[#475569]">学習済み単語</span>
                   </div>
                   <div className="rounded-2xl bg-[#f8fafd] border border-[#dbe4f0] px-3.5 py-2.5 text-center">
                     <span className="block font-mono text-base sm:text-lg font-black text-[#245e57]">
@@ -570,7 +570,7 @@ export function ChinchaNobinobiApp() {
                       {startedCoursesCount}
                       <span className="text-xs font-bold text-[#64748b]">/6</span>
                     </span>
-                    <span className="block text-[10px] font-bold text-[#475569]">進行コース</span>
+                    <span className="block text-[10px] font-bold text-[#475569]">進捗のあるコース</span>
                   </div>
                 </div>
               </div>
@@ -579,10 +579,10 @@ export function ChinchaNobinobiApp() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between px-1">
                   <span className="font-mono text-[11px] font-extrabold tracking-[0.07em] text-[#1e3a8a] uppercase">
-                    TOP TRACK · 常時並行・自然場面図鑑 ＆ 予習ボカ
+                    単語学習
                   </span>
                   <span className="text-[11px] font-bold text-[#475569]">
-                    自然場面18テーマ（180語）＋ 各コース予習（524語）
+                    基本180語 ＋ 予習524語
                   </span>
                 </div>
 
@@ -646,8 +646,8 @@ export function ChinchaNobinobiApp() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                   {mainCourses.map((course) => {
                     const st = progress.courses[course.moduleId]
-                    const pct = Math.min(100, Math.round((st.done / Math.max(1, st.total)) * 100))
-                    const isCurrent = progress.lastModuleId === course.moduleId
+                    const pct = progressPercent(st.done, st.total)
+                    const isCurrent = progress.hasStarted && progress.lastModuleId === course.moduleId
                     const isDone = pct >= 100
 
                     return (

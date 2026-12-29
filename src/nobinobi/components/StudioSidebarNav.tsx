@@ -526,7 +526,7 @@ export function StudioSidebarNav({
                 >
                   <span className="inline-flex items-center gap-1.5 truncate">
                     <BookOpenCheck className="w-3.5 h-3.5 shrink-0 text-[#2563eb]" />
-                    <span className="truncate">学習前の予習ボカへ</span>
+                    <span className="truncate">単語を予習する</span>
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                 </button>

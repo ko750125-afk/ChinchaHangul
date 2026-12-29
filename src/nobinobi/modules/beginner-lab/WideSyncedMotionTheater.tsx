@@ -160,7 +160,7 @@ const SCENE_KIND_LABELS: Record<SceneKind, string> = {
   compare: 'ペア比較モーション',
   count: '実物カウント',
   price: '韓国ウォン価格',
-  dialogue: '会話ピンポン',
+  dialogue: '会話練習',
   card: '重要ワード図解',
 }
 
@@ -1488,7 +1488,7 @@ function InnerTrackPlayer({
               className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#fde047] hover:bg-[#facc15] px-7 py-3.5 text-sm sm:text-base font-black text-[#0f172a] shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition hover:scale-105 cursor-pointer"
             >
               <Play className="w-5 h-5 fill-current" />
-              <span>モーション音声講義をスタート（{formatMs(totalDurationMs)}）</span>
+              <span>解説を再生（{formatMs(totalDurationMs)}）</span>
             </button>
           </div>
         )}
@@ -1759,7 +1759,7 @@ export function WideSyncedMotionTheater({ lessonId, tracks }: WideSyncedMotionTh
           <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-[#1e3a8a]">
             <Headphones className="w-4 h-4 text-[#d9684c]" />
             <span>
-              この課のモーション音声講義（全{tracks.length}パート · STEPごとに自動で止まってじっくり確認できます）
+              音声解説（全{tracks.length}パート）
             </span>
           </span>
           <button

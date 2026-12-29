@@ -328,7 +328,7 @@ export function RealVocaWorkspace({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-xs sm:text-sm font-black break-words">
-                  ① BASIC ボカ（自然場面タッチ図鑑・全18テーマ）
+                  ① イラストで学ぶ基本単語（18テーマ）
                 </span>
                 <span className="rounded-full bg-[#fde047] px-2 py-0.5 text-[10px] font-black text-[#0f172a] shrink-0">
                   180語収録
@@ -362,7 +362,7 @@ export function RealVocaWorkspace({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-xs sm:text-sm font-black break-words">
-                  ② STEP連動 予習ボカ（全4コース連動・全524語）
+                  ② コース別の単語予習（4コース・524語）
                 </span>
                 <span className="rounded-full bg-[#fde047] px-2 py-0.5 text-[10px] font-black text-[#0f172a] shrink-0">
                   524語収録
@@ -437,10 +437,10 @@ export function RealVocaWorkspace({
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm sm:text-base font-black">
-                    韓国実生活・自然場面図鑑 全18テーマ（全180語・すべて公開中）
+                    韓国の日常生活で使う単語（18テーマ・180語）
                   </h3>
                   <p className="text-xs text-blue-100/90 mt-0.5">
-                    日本固有の場面を除外し、韓国のマート・カフェ・焼肉・粉食・コンビニ・地下鉄・薬局まで完全網羅
+                    スーパーやカフェ、地下鉄など、興味のある場面を選んでください。
                   </p>
                 </div>
                 <button
@@ -602,7 +602,7 @@ export function RealVocaWorkspace({
                 <div className="rounded-3xl border-2 border-[#d9684c] bg-white p-6 shadow-md space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="rounded-full bg-[#fff1ed] px-3 py-1 text-xs font-black text-[#b84e34]">
-                      🎯 リスニング＆自然場面タッチクイズ
+                      🎯 音声を聞いて絵を選ぶクイズ
                     </span>
                     <span className="text-sm font-black text-[#1e3a8a]">
                       連続正解：{quizScore} 問
@@ -743,7 +743,7 @@ export function RealVocaWorkspace({
               {/* 번호 없는 깔끔한 10단어 카드 리스트 */}
               <div className="rounded-3xl border border-[#c8d6ea] bg-white p-4 sm:p-5 space-y-3">
                 <h4 className="text-xs font-black text-[#334155] uppercase tracking-wider">
-                  この場面の単語リスト（クリックで即再生）
+                  この場面の単語（選ぶと音声が流れます）
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   {currentTopic.items.map((item) => {
@@ -796,7 +796,7 @@ export function RealVocaWorkspace({
             <div className="rounded-2xl border border-[#c8d6ea] bg-white px-3.5 py-3 shadow-2xs">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-xs font-black text-[#1e3a8a]">
-                  エピソード別 予習ボカ選択（全{setsForCurrentStep.length}編 · 計
+                  予習する単語を選択（全{setsForCurrentStep.length}編 · 計
                   {setsForCurrentStep.reduce((acc, s) => acc + s.words.length, 0)}語）
                 </span>
               </div>

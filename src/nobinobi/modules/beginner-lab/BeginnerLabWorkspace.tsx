@@ -297,7 +297,7 @@ export function BeginnerLabWorkspace({
                 </span>
               )}
               <span className="text-xs font-bold text-[#64748b]">
-                全体修了 {completedLessons.length} / 12 課
+                修了した課 {completedLessons.length} / 12 課
               </span>
             </div>
 
@@ -364,14 +364,14 @@ export function BeginnerLabWorkspace({
             <BookOpen className="w-5 h-5 shrink-0" />
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-black truncate">
-                ① ワイド・モーション音声講義
+                ① アニメと音声で学ぶ
               </div>
               <div
                 className={`text-[11px] font-semibold truncate ${
                   stageMode === 'lecture' ? 'text-blue-100' : 'text-[#64748b]'
                 }`}
               >
-                全{lesson.motionTracks.length}パート音声連動モーション＋発音カード
+                全{lesson.motionTracks.length}パート・発音カード付き
               </div>
             </div>
           </button>
@@ -392,7 +392,7 @@ export function BeginnerLabWorkspace({
             <PenTool className="w-5 h-5 shrink-0" />
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-black truncate">
-                ② 原稿用紙・筆順書き取り
+                ② 書き順を見てなぞる
               </div>
               <div
                 className={`text-[11px] font-semibold truncate ${
@@ -425,14 +425,14 @@ export function BeginnerLabWorkspace({
             <HelpCircle className="w-5 h-5 shrink-0" />
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-black truncate">
-                ③ 実戦サウンド＆組み立てチェック
+                ③ 確認クイズ
               </div>
               <div
                 className={`text-[11px] font-semibold truncate ${
                   stageMode === 'quiz' ? 'text-orange-100' : 'text-[#64748b]'
                 }`}
               >
-                全{lesson.quizzes.length}問クリアでこの課を修了！
+                全{lesson.quizzes.length}問に答えると、この課は修了です
               </div>
             </div>
           </button>
@@ -928,11 +928,14 @@ export function BeginnerLabWorkspace({
                   🎉 {lesson.code} 修了おめでとうございます！
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-[#0f172a] pt-1">
-                  「{lesson.titleJa}」コンプリート！
+                  {lesson.titleJa}
                 </h3>
                 <p className="text-sm font-bold text-[#475569]">
-                  正解スコア：{quizScore} / {lesson.quizzes.length} 問
+                  正解数：{quizScore} / {lesson.quizzes.length} 問
                 </p>
+                {quizScore < lesson.quizzes.length && (
+                  <p className="text-sm text-[#1e3a8a]">間違えた問題はホームの「まとめて復習」で練習できます。</p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -972,7 +975,7 @@ export function BeginnerLabWorkspace({
                       className="inline-flex items-center gap-2 rounded-xl bg-[#245e57] hover:bg-[#1b4943] px-6 py-3 text-xs sm:text-sm font-black text-white shadow-sm cursor-pointer"
                     >
                       <Play className="w-4 h-4 fill-current text-[#fde047]" />
-                      <span>入門全12課卒業！COURSE 02 アニメドラマへ進む</span>
+                      <span>次のコース「アニメドラマ」へ進む</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   )
@@ -1049,9 +1052,9 @@ export function BeginnerLabWorkspace({
 
               {pickedChoice !== null && (
                 <div className="rounded-2xl border border-[#bfdbfe] bg-[#eff6ff] p-4 space-y-3">
-                  <div className="flex items-start gap-2">
-                    <span className="text-sm font-black text-[#1e3a8a] shrink-0">
-                      {pickedChoice === currentQuiz.correctChoice ? '⭕ 正解！' : '💡 ポイント：'}
+                  <div role="status" className="space-y-1">
+                    <span className="text-sm font-black text-[#1e3a8a]">
+                      {pickedChoice === currentQuiz.correctChoice ? '正解！' : '正解は「' + currentQuiz.correctChoice + '」です。'}
                     </span>
                     <p className="text-xs sm:text-sm font-bold text-[#1e3a8a] leading-relaxed">
                       {currentQuiz.explanationJa}
