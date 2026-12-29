@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
+Generate preview files only. The app uses Typecast Jinwoo and Jinhee.
 Synthesize all COURSE 03 Travel Roleplay audio using free edge-tts:
 - 10 episodes x 8 turns x 2 voices (female ko-KR-SunHiNeural + male ko-KR-InJoonNeural) = 160 MP3s
-  -> public/audio/roleplay-ko/{audioPrefix}-t0{order}-{female|male}.mp3
+  -> output/travel-samples/roleplay-ko/{audioPrefix}-t0{order}-{female|male}.mp3
 - 10 episodes x 6 preview voca words (female ko-KR-SunHiNeural) = 60 MP3s
-  -> public/audio/step-voca-ko/trv-{epId}-{vId}.mp3
+  -> output/travel-samples/step-voca-ko/trv-{epId}-{vId}.mp3
 """
 
 from __future__ import annotations
@@ -17,8 +18,8 @@ import edge_tts
 from travel_roleplay_spec import EPISODES
 
 ROOT = Path(__file__).resolve().parent.parent
-ROLEPLAY_DIR = ROOT / "public" / "audio" / "roleplay-ko"
-VOCA_DIR = ROOT / "public" / "audio" / "step-voca-ko"
+ROLEPLAY_DIR = ROOT / "output" / "travel-samples" / "roleplay-ko"
+VOCA_DIR = ROOT / "output" / "travel-samples" / "step-voca-ko"
 
 VOICE_FEMALE = "ko-KR-SunHiNeural"
 VOICE_MALE = "ko-KR-InJoonNeural"

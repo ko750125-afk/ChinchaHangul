@@ -259,7 +259,8 @@ def main():
     for (idx, _, _), clip in zip(FRUITS_DATA, rv_phrase_clips):
         save_mp3(ROOT / "public" / "audio" / "real-voca-ko" / f"fruits-{idx}-phrase.mp3", clip)
 
-    # 3. Roleplay 8 turns (both female & male takes for dual/single voice mode!)
+    # Keep sample takes separate from the Typecast recordings used in the app.
+    (ROOT / "output" / "travel-samples" / "roleplay-ko").mkdir(parents=True, exist_ok=True)
     rp_female_wav = synth_batch(
         [t for _, _, t in ROLEPLAY_TURNS],
         "Leda",
@@ -268,7 +269,7 @@ def main():
     )
     rp_female_clips = split_wav_clips(rp_female_wav, len(ROLEPLAY_TURNS))
     for (idx, _, _), clip in zip(ROLEPLAY_TURNS, rp_female_clips):
-        save_mp3(ROOT / "public" / "audio" / "roleplay-ko" / f"seongsu-ep01-t{idx}-female.mp3", clip)
+        save_mp3(ROOT / "output" / "travel-samples" / "roleplay-ko" / f"seongsu-ep01-t{idx}-female.mp3", clip)
 
     rp_male_wav = synth_batch(
         [t for _, _, t in ROLEPLAY_TURNS],
@@ -278,7 +279,7 @@ def main():
     )
     rp_male_clips = split_wav_clips(rp_male_wav, len(ROLEPLAY_TURNS))
     for (idx, _, _), clip in zip(ROLEPLAY_TURNS, rp_male_clips):
-        save_mp3(ROOT / "public" / "audio" / "roleplay-ko" / f"seongsu-ep01-t{idx}-male.mp3", clip)
+        save_mp3(ROOT / "output" / "travel-samples" / "roleplay-ko" / f"seongsu-ep01-t{idx}-male.mp3", clip)
 
     print("ALL KOREAN AUDIO SAMPLES GENERATED SUCCESSFULLY!")
 
