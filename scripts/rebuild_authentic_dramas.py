@@ -779,6 +779,7 @@ def build_kdrama_12_cuts():
 # ==============================================================================
 # 4. EXACT FRAME-LOCKED VIDEO & SOUNDSCAPE RENDERER
 # ==============================================================================
+from reviewed_dialogue import use_reviewed_line
 from build_dynamic_drama_cuts import (
     make_air,
     put,
@@ -802,6 +803,7 @@ def render_both_v3():
 
     for no, sc, spk, ko, ja, reading, vocab, tip in HANA_EP01_LINES:
         wp = HANA_VOICE_DIR / f"voice-{no:02d}.wav"
+        use_reviewed_line(f"ep-hana-{no:02d}", ko, wp)
         with wave.open(str(wp), "rb") as wf:
             cnt = wf.getnframes()
             raw = np.frombuffer(wf.readframes(cnt), dtype="<i2")
@@ -895,6 +897,7 @@ def render_both_v3():
 
     for no, sc, spk, ko, ja, reading, key_expr, vocab, tip in KDRAMA_EP01_LINES:
         wp = KDRAMA_VOICE_DIR / f"voice-{no:02d}.wav"
+        use_reviewed_line(f"ep-kdrama-{no:02d}", ko, wp)
         with wave.open(str(wp), "rb") as wf:
             cnt = wf.getnframes()
             raw = np.frombuffer(wf.readframes(cnt), dtype="<i2")

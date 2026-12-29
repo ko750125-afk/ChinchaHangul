@@ -64,8 +64,8 @@ export const KDRAMA_EP02_12_VOCA_SETS: StepLinkedSet[] = [
         meaningJa: "まずこれから",
         posAndRule: "EP 02 リアル口語 · 差し入れを渡す時の自然な一言「자, 이거부터 마셔（ほら、まずこれ飲んで）」。",
         audioSrc: "/audio/step-voca-ko/kd-ep02-v05.mp3",
-        episodeLineKo: "자, 이거부터 마셔. 따뜻한 라떼 사 왔어.",
-        episodeLineJa: "ほら、まずこれ飲んで。温かいラテ買ってきたよ。",
+        episodeLineKo: "자, 이거부터 마셔. 따뜻한 카페라떼 사 왔어.",
+        episodeLineJa: "ほら、まずこれ飲んで。温かいカフェラテを買ってきたよ。",
         episodeAudioSrc: "/audio/step-voca-ko/kd-ep02-l03.mp3",
       },
       {
@@ -75,8 +75,8 @@ export const KDRAMA_EP02_12_VOCA_SETS: StepLinkedSet[] = [
         meaningJa: "買ってきたよ",
         posAndRule: "EP 02 リアル口語 · 差し入れを渡す時の自然な一言「자, 이거부터 마셔（ほら、まずこれ飲んで）」。",
         audioSrc: "/audio/step-voca-ko/kd-ep02-v06.mp3",
-        episodeLineKo: "자, 이거부터 마셔. 따뜻한 라떼 사 왔어.",
-        episodeLineJa: "ほら、まずこれ飲んで。温かいラテ買ってきたよ。",
+        episodeLineKo: "자, 이거부터 마셔. 따뜻한 카페라떼 사 왔어.",
+        episodeLineJa: "ほら、まずこれ飲んで。温かいカフェラテを買ってきたよ。",
         episodeAudioSrc: "/audio/step-voca-ko/kd-ep02-l03.mp3",
       },
       {
@@ -1388,8 +1388,8 @@ export const KDRAMA_EP02_12_VOCA_SETS: StepLinkedSet[] = [
         meaningJa: "〜したり・〜か",
         posAndRule: "EP 09 リアル口語 · 冷静にフォローする「〜이시겠지（〜なんでしょ）」。",
         audioSrc: "/audio/step-voca-ko/kd-ep09-v07.mp3",
-        episodeLineKo: "에이, 바빠서 못 보셨거나 회의 중이시겠지.",
-        episodeLineJa: "いやいや、忙しくて見れてないか会議中なんでしょ。",
+        episodeLineKo: "에이, 바빠서 답을 못 하셨거나 회의 중이시겠지.",
+        episodeLineJa: "いやいや、忙しくて返信できなかったか、会議中なんでしょ。",
         episodeAudioSrc: "/audio/step-voca-ko/kd-ep09-l04.mp3",
       },
       {
@@ -1399,8 +1399,8 @@ export const KDRAMA_EP02_12_VOCA_SETS: StepLinkedSet[] = [
         meaningJa: "会議中",
         posAndRule: "EP 09 リアル口語 · 冷静にフォローする「〜이시겠지（〜なんでしょ）」。",
         audioSrc: "/audio/step-voca-ko/kd-ep09-v08.mp3",
-        episodeLineKo: "에이, 바빠서 못 보셨거나 회의 중이시겠지.",
-        episodeLineJa: "いやいや、忙しくて見れてないか会議中なんでしょ。",
+        episodeLineKo: "에이, 바빠서 답을 못 하셨거나 회의 중이시겠지.",
+        episodeLineJa: "いやいや、忙しくて返信できなかったか、会議中なんでしょ。",
         episodeAudioSrc: "/audio/step-voca-ko/kd-ep09-l04.mp3",
       },
       {
@@ -1597,7 +1597,7 @@ export const KDRAMA_EP02_12_VOCA_SETS: StepLinkedSet[] = [
         posAndRule: "EP 10 リアル口語 · 嬉しい報告「시험 합격했어!（試験に合格したよ！）」。",
         audioSrc: "/audio/step-voca-ko/kd-ep10-v09.mp3",
         episodeLineKo: "사실… 나 아까 원하던 자격증 시험 합격했어!",
-        episodeLineJa: "実は…私さっき受けたかった資格試験に合格したんだ！",
+        episodeLineJa: "実はね…さっき、ずっと取りたかった資格の試験に合格したんだ！",
         episodeAudioSrc: "/audio/step-voca-ko/kd-ep10-l07.mp3",
       },
       {
@@ -1608,7 +1608,7 @@ export const KDRAMA_EP02_12_VOCA_SETS: StepLinkedSet[] = [
         posAndRule: "EP 10 リアル口語 · 嬉しい報告「시험 합격했어!（試験に合格したよ！）」。",
         audioSrc: "/audio/step-voca-ko/kd-ep10-v10.mp3",
         episodeLineKo: "사실… 나 아까 원하던 자격증 시험 합격했어!",
-        episodeLineJa: "実は…私さっき受けたかった資格試験に合格したんだ！",
+        episodeLineJa: "実はね…さっき、ずっと取りたかった資格の試験に合格したんだ！",
         episodeAudioSrc: "/audio/step-voca-ko/kd-ep10-l07.mp3",
       },
       {

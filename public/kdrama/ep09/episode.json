@@ -6,7 +6,7 @@
   "title": "メッセージを送った後のモヤモヤ相談（全12カット連続）",
   "locationBadge": "35mm実写K-ドラマ映像（韓国人が毎日使う自然口語100%）",
   "duration": 59.56,
-  "videoPath": "/kdrama/ep09/video.mp4?v=1798473083",
+  "videoPath": "/kdrama/ep09/video.mp4?v=650c8d4342cf",
   "posterPath": "/kdrama/ep09/poster.jpg",
   "speakerLabels": {
     "jimin": "ジミン",
@@ -116,9 +116,9 @@
       "start": 13.72,
       "end": 17.68,
       "speaker": "sujin",
-      "ko": "에이, 바빠서 못 보셨거나 회의 중이시겠지.",
-      "ja": "いやいや、忙しくて見れてないか会議中なんでしょ。",
-      "reading": "エイ、パッパソ モッ ポショッコナ フェイ チュンイシゲッチ。",
+      "ko": "에이, 바빠서 답을 못 하셨거나 회의 중이시겠지.",
+      "ja": "いやいや、忙しくて返信できなかったか、会議中なんでしょ。",
+      "reading": "エイ、パッパソ タブル モタショッコナ フェイ チュンイシゲッチ。",
       "keyExpr": "회의 중이시겠지",
       "vocab": [
         {

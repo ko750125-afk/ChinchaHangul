@@ -31,6 +31,7 @@ ROOT = Path(r"D:\000_New Projects\ChinchaHangul")
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_today_all_voices import KEY
+from reviewed_dialogue import use_reviewed_line
 from build_dynamic_drama_cuts import (
     make_air,
     put,
@@ -207,7 +208,9 @@ def build_episode(spec: dict):
     # 1) Synthesize all 12 dialogue WAVs
     for row in spec["lines"]:
         no, _sc, spk, ko, *_ = row
-        synth_wav(ko, spk, voice_dir / f"voice-{no:02d}.wav")
+        wav = voice_dir / f"voice-{no:02d}.wav"
+        if not use_reviewed_line(f"kd-ep{ep_no:02d}-l{no:02d}", ko, wav):
+            synth_wav(ko, spk, wav)
     print(f"[OK AUDIO] EP {ep_no:02d}: 12 WAVs ready")
 
     # 2) Generate anchor cut (posterCut, usually a two-shot with both actors!) first
