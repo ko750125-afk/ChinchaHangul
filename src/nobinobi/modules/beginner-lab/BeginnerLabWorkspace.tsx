@@ -306,7 +306,7 @@ export function BeginnerLabWorkspace({
             <p className="text-xs sm:text-sm font-semibold text-[#475569]">{lesson.goalJa}</p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 self-start lg:self-center">
+          <div className="flex items-center gap-2 flex-wrap w-full min-w-0 lg:w-auto lg:shrink-0 lg:self-center">
             {prevLesson && (
               <button
                 type="button"
@@ -323,7 +323,7 @@ export function BeginnerLabWorkspace({
               aria-label="入門12課を選択"
               value={lesson.id}
               onChange={(e) => switchLesson(e.target.value as BeginnerLessonId)}
-              className="lg:hidden rounded-xl border border-[#cbd7ea] bg-white px-3 py-2 text-xs font-extrabold text-[#0f172a]"
+              className="lg:hidden order-first w-full min-w-0 rounded-xl border border-[#cbd7ea] bg-white px-3 py-2 text-xs font-extrabold text-[#0f172a]"
             >
               {BEGINNER_12_LESSONS.map((l) => (
                 <option key={l.id} value={l.id}>

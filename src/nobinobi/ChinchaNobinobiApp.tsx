@@ -19,7 +19,7 @@ import {
   type ModuleId,
 } from './course-catalog'
 import { playUiTone, stopGlobalAudio } from './lib/audio-player'
-import { recordLastStudied, useStudioProgress } from './lib/studio-progress'
+import { loadStudioProgress, recordLastStudied, useStudioProgress } from './lib/studio-progress'
 import { AniDramaWorkspace } from './modules/ani-drama/AniDramaWorkspace'
 import { BeginnerLabWorkspace } from './modules/beginner-lab/BeginnerLabWorkspace'
 import { GrammarSceneWorkspace } from './modules/grammar-scene/GrammarSceneWorkspace'
@@ -275,6 +275,15 @@ export function ChinchaNobinobiApp() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [activeModule, exitToDashboard, mobileNavOpen])
+
+  // Direct links and browser history bypass the dashboard navigation handlers.
+  useEffect(() => {
+    if (!activeModule) return
+    const saved = loadStudioProgress()
+    if (!saved.hasStarted || saved.lastModuleId !== activeModule) {
+      recordLastStudied({ moduleId: activeModule, lessonTitleJa: saved.courses[activeModule].lastLabelJa })
+    }
+  }, [activeModule])
 
   const currentCourseMeta = activeModule ? getCourseMeta(activeModule) : null
 

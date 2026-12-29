@@ -441,7 +441,7 @@ export function TravelRoleplayWorkspace({
                 className="w-full h-full object-contain transition-all duration-500"
               />
               <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-slate-950/65 to-transparent p-3.5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/20 px-3 py-1 text-xs font-extrabold text-white">
+                <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/20 px-3 py-1 text-xs font-extrabold text-white">
                   <MapPin className="w-3.5 h-3.5 text-[#d3fa99] shrink-0" />
                   <span className="truncate">{viewBadgeText}</span>
                 </span>
