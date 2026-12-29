@@ -9,6 +9,7 @@ export interface CourseProgressEntry {
   done: number
   total: number
   practicedTurns?: string[]
+  completedEpisodes?: number[]
   lastLabelJa: string
 }
 
@@ -50,12 +51,12 @@ export const DEFAULT_STUDIO_PROGRESS: StudioProgressState = {
   updatedAtIso: '',
   courses: {
     'real-voca': {
-      done: 1,
+      done: 0,
       total: 704, // 180 BASIC natural-scene words + 524 STEP-linked preview words
       lastLabelJa: '自然場面図鑑180語 ＋ 連動予習524語',
     },
     'beginner-lab': {
-      done: 1,
+      done: 0,
       total: 12, // 12 complete lessons (PART 1: 01~06 + PART 2: 07~12)
       lastLabelJa: '01課 · ハングルのしくみ＆基本母音10字',
     },
@@ -90,6 +91,9 @@ export function loadStudioProgress(): StudioProgressState {
     const parsed = JSON.parse(raw) as Partial<StudioProgressState> & {
       lastBeginnerSub?: string
     }
+    if (!parsed || (parsed.lastModuleId && !Object.hasOwn(DEFAULT_STUDIO_PROGRESS.courses, parsed.lastModuleId))) {
+      return DEFAULT_STUDIO_PROGRESS
+    }
     const migratedBeg: BeginnerSubCourseId =
       parsed.lastBeginnerSub && VALID_BEGINNER_IDS.has(parsed.lastBeginnerSub)
         ? (parsed.lastBeginnerSub as BeginnerSubCourseId)
@@ -115,7 +119,7 @@ export function loadStudioProgress(): StudioProgressState {
         'beginner-lab': {
           ...DEFAULT_STUDIO_PROGRESS.courses['beginner-lab'],
           ...(parsed.courses?.['beginner-lab'] ?? {}),
-          done: Math.min(12, parsed.courses?.['beginner-lab']?.done ?? 1),
+          done: Math.min(12, parsed.courses?.['beginner-lab']?.done ?? 0),
           total: 12,
         },
         'ani-drama': {
@@ -155,7 +159,7 @@ function saveStudioProgress(next: StudioProgressState) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
     window.dispatchEvent(new CustomEvent(PROGRESS_EVENT))
   } catch {
-    // Ignore storage quota errors
+    window.dispatchEvent(new Event('chincha:storage-error'))
   }
 }
 
@@ -183,12 +187,24 @@ export function recordLastStudied(patch: {
       ...prev.courses,
       [patch.moduleId]: {
         ...curCourse,
-        done: patch.moduleId === 'travel-roleplay' ? curCourse.done : Math.max(curCourse.done, 1),
+        done: curCourse.done,
         lastLabelJa: patch.lessonTitleJa,
       },
     },
   }
   saveStudioProgress(next)
+}
+
+export function finishEpisode(moduleId: 'ani-drama' | 'kdrama-nuance', episode: number) {
+  const state = loadStudioProgress()
+  const course = state.courses[moduleId]
+  const completedEpisodes = [...new Set([...(course.completedEpisodes ?? []), episode])]
+  // A legacy count cannot tell us which individual episodes were watched.
+  const done = Math.min(course.total, Math.max(course.done, completedEpisodes.length))
+  saveStudioProgress({
+    ...state, hasStarted: true, updatedAtIso: new Date().toISOString(),
+    courses: { ...state.courses, [moduleId]: { ...course, done, completedEpisodes } },
+  })
 }
 
 export function saveTravelPractice(ids: string[], total: number) {
@@ -217,7 +233,7 @@ export function updateCourseProgressCount(
   const prev = loadStudioProgress()
   const cur = prev.courses[moduleId]
   const safeTotal = totalCount ?? cur.total
-  const safeDone = Math.max(cur.done, Math.min(safeTotal, doneCount))
+  const safeDone = Math.max(moduleId === 'grammar-scene' || moduleId === 'real-voca' ? 0 : cur.done, Math.min(safeTotal, doneCount))
   if (safeDone === cur.done && (!lastLabelJa || lastLabelJa === cur.lastLabelJa)) {
     return
   }

@@ -757,10 +757,10 @@ export const BEGINNER_12_LESSONS: BeginnerLessonData[] = [
     ],
     quizzes: [
       { id: 'q06-1', promptJa: 'カフェや駅で「トイレ」を探すとき、どの看板を見つければいいですか？', audioSrc: '/audio/beginner-ko/b06-hwajangsil.mp3', spokenKo: '화장실', choices: ['편의점', '화장실', '약국', '출구'], correctChoice: '화장실', explanationJa: '漢字語「化粧室」にあたる「화장실（ファジャンシル）」がトイレの看板です！' },
-      { id: 'q06-2', promptJa: '地下鉄で外に出るときに探す「出口」のハングルはどれですか？', audioSrc: '/audio/beginner-ko/b06-chulguipgu.mp3', spokenKo: '출구', choices: ['입구', '출구', '역', '셀프'], correctChoice: '출구', explanationJa: '「출구（チュルグ）」が出口、「입구（イプック）」が入口です。' },
+      { id: 'q06-2', promptJa: '地下鉄で外に出るときに探す「出口」のハングルはどれですか？', audioSrc: '/audio/beginner-ko/q06-2.mp3', spokenKo: '출구', choices: ['입구', '출구', '역', '셀프'], correctChoice: '출구', explanationJa: '「출구（チュルグ）」が出口、「입구（イプック）」が入口です。' },
       { id: 'q06-3', promptJa: '音声を聞いて、「コンビニ（ピョニジョム）」の看板を選んでください', audioSrc: '/audio/beginner-ko/b06-pyeonijeom.mp3', spokenKo: '편의점', choices: ['백화점', '면세점', '편의점', '약국'], correctChoice: '편의점', explanationJa: '「편의점（便宜店）」が韓国語でコンビニを意味します。' },
       { id: 'q06-4', promptJa: '食堂の壁に「물 셀프」と貼ってありました。どういう意味ですか？', audioSrc: '/audio/beginner-ko/b06-mulself.mp3', spokenKo: '물 셀프', choices: ['お水は有料です', 'お水はセルフサービスです', 'お湯に注意してください', '飲み物持ち込み禁止'], correctChoice: 'お水はセルフサービスです', explanationJa: '「물（お水）」＋「셀프（Self）」＝お水は浄水器からセルフでどうぞ、という意味です！' },
-      { id: 'q06-5', promptJa: '音声を聞いて、注文しているメニューを選んでください', audioSrc: '/audio/beginner-ko/b06-takeout.mp3', spokenKo: '테이크아웃', choices: ['아메리카노', '카페라떼', '테이크아웃', '비빔밥'], correctChoice: '테이크아웃', explanationJa: '「테이크아웃（テイクアウト＝お持ち帰り）」です！これでPART 1の文字解読は完璧です！' },
+      { id: 'q06-5', promptJa: '音声を聞いて、聞こえた言葉を選んでください', audioSrc: '/audio/beginner-ko/b06-takeout.mp3', spokenKo: '테이크아웃', choices: ['아메리카노', '카페라떼', '테이크아웃', '비빔밥'], correctChoice: '테이크아웃', explanationJa: '「테이크아웃（テイクアウト＝お持ち帰り）」です！これでPART 1の文字解読は完璧です！' },
     ],
   },
 
@@ -956,9 +956,9 @@ export const BEGINNER_12_LESSONS: BeginnerLessonData[] = [
       { glyph: '걸', kana: 'ゴル', nameJa: '短縮形 걸（이걸＝これを）', hintJa: '「거」の下に「ㄹ」を書きます。', exampleWordKo: '이걸 주세요（これをください）', exampleWordJa: '이것을 が縮まった会話形', audioSrc: '/audio/beginner-ko/b08-igeol.mp3' },
     ],
     quizzes: [
-      { id: 'q08-1', promptJa: '「ご飯（밥）を食べます」の空欄に入る正しい助詞は？ → 밥（　） 먹어요.', audioSrc: '/audio/beginner-ko/b08-eulreul.mp3', spokenKo: '밥을', choices: ['를', '을', '는', '가'], correctChoice: '을', explanationJa: '「밥」にはパッチム「ㅂ」があるので、丸「ㅇ」で始まる「을」をつけて「밥을［바블］」になります！' },
-      { id: 'q08-2', promptJa: '「私は（저＋は）」の正しい韓国語はどれですか？', audioSrc: '/audio/beginner-ko/b08-eunneun.mp3', spokenKo: '저는', choices: ['저은', '저는', '저을', '저이'], correctChoice: '저는', explanationJa: '「저」にはパッチムがないので子音で始まる「는」をつけて「저는（私は）」になります。' },
-      { id: 'q08-3', promptJa: '「お水（물）があります」の正しい形はどれですか？', audioSrc: '/audio/beginner-ko/b08-iga.mp3', spokenKo: '물이', choices: ['물가 있어요', '물이 있어요', '물는 있어요', '물을 있어요'], correctChoice: '물이 있어요', explanationJa: '「물」にはパッチム「ㄹ」があるので「이」がつき、連音化して［무리 이써요］と響きます。' },
+      { id: 'q08-1', promptJa: '「ご飯（밥）を食べます」の空欄に入る正しい助詞は？ → 밥（　） 먹어요.', audioSrc: '/audio/beginner-ko/q08-1.mp3', spokenKo: '밥을', choices: ['를', '을', '는', '가'], correctChoice: '을', explanationJa: '「밥」にはパッチム「ㅂ」があるので、丸「ㅇ」で始まる「을」をつけて「밥을［바블］」になります！' },
+      { id: 'q08-2', promptJa: '「私は（저＋は）」の正しい韓国語はどれですか？', audioSrc: '/audio/beginner-ko/q08-2.mp3', spokenKo: '저는', choices: ['저은', '저는', '저을', '저이'], correctChoice: '저는', explanationJa: '「저」にはパッチムがないので子音で始まる「는」をつけて「저는（私は）」になります。' },
+      { id: 'q08-3', promptJa: '「お水（물）があります」の正しい形はどれですか？', audioSrc: '/audio/beginner-ko/q08-3.mp3', spokenKo: '물이 있어요.', choices: ['물가 있어요', '물이 있어요', '물는 있어요', '물을 있어요'], correctChoice: '물이 있어요', explanationJa: '「물」にはパッチム「ㄹ」があるので「이」がつき、連音化して［무리 이써요］と響きます。' },
       { id: 'q08-4', promptJa: '音声を聞いて、「私もいいです！」を選んでください', audioSrc: '/audio/beginner-ko/b08-jeodo.mp3', spokenKo: '저도 좋아요!', choices: ['저는 좋아요!', '저도 좋아요!', '저만 좋아요!', '저랑 좋아요!'], correctChoice: '저도 좋아요!', explanationJa: '「〜も」はパッチムの有無に関係なく「도」を使います。' },
       { id: 'q08-5', promptJa: '「パンと牛乳をください」の正しい文を選んでください', audioSrc: '/audio/beginner-ko/b08-ppanghago.mp3', spokenKo: '빵하고 우유 주세요.', choices: ['빵을 우유 주세요.', '빵하고 우유 주세요.', '빵은 우유 주세요.', '빵도 우유 있어요.'], correctChoice: '빵하고 우유 주세요.', explanationJa: '名詞と名詞を「〜と」でつなぐときはパッチム不問で使える「하고」が一番便利です！' },
     ],

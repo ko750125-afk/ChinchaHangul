@@ -120,6 +120,7 @@ export function GrammarSceneWorkspace({
   }
 
   const closeExplainModal = () => {
+    stopAll()
     stopLecture()
     setIsExplainOpen(false)
   }
@@ -140,24 +141,17 @@ export function GrammarSceneWorkspace({
 
   const toggleLessonCompleted = useCallback(() => {
     playUiTone('correct')
-    setCompletedIds((prev) => {
-      const next = prev.includes(currentLesson.id)
-        ? prev.filter((id) => id !== currentLesson.id)
-        : [...prev, currentLesson.id]
-      try {
-        window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // Ignore storage quota errors
-      }
-      return next
-    })
-  }, [currentLesson.id])
-
-  useEffect(() => {
-    if (completedIds.length > 0) {
-      updateCourseProgressCount('grammar-scene', completedIds.length, GRAMMAR_LESSONS.length)
+    const next = completedIds.includes(currentLesson.id)
+      ? completedIds.filter((id) => id !== currentLesson.id)
+      : [...completedIds, currentLesson.id]
+    setCompletedIds(next)
+    try {
+      window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(next))
+    } catch {
+      window.dispatchEvent(new Event('chincha:storage-error'))
     }
-  }, [completedIds])
+    updateCourseProgressCount('grammar-scene', next.length, GRAMMAR_LESSONS.length)
+  }, [completedIds, currentLesson.id])
 
   useEffect(() => {
     return () => stopAll()
@@ -311,7 +305,7 @@ export function GrammarSceneWorkspace({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setIsExplainOpen(true)}
+              onClick={() => { stopAll(); setIsExplainOpen(true) }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black border border-[#93c5fd] bg-white hover:bg-[#eff6ff] text-[#1e3a8a] transition cursor-pointer shadow-2xs"
             >
               <Headphones className="w-3.5 h-3.5 text-[#245e57]" />
@@ -320,7 +314,7 @@ export function GrammarSceneWorkspace({
 
             <button
               type="button"
-              onClick={() => setIsThreeCutOpen(true)}
+              onClick={() => { stopAll(); setThreeCutTextMode('none'); setIsThreeCutOpen(true) }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black border border-[#174a43] bg-[#245e57] hover:bg-[#1e3a8a] text-white transition cursor-pointer shadow-2xs"
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -367,7 +361,7 @@ export function GrammarSceneWorkspace({
               }`}
             >
               <div
-                onClick={() => setIsThreeCutOpen(true)}
+                onClick={() => { stopAll(); setThreeCutTextMode('none'); setIsThreeCutOpen(true) }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -618,6 +612,7 @@ export function GrammarSceneWorkspace({
                     stopAll()
                     setIsThreeCutOpen(false)
                   }}
+                  aria-label="スピーチを閉じる"
                   className="rounded-full p-1.5 text-[#64748b] hover:bg-[#eaf1ef] cursor-pointer"
                 >
                   <X className="w-5 h-5" />

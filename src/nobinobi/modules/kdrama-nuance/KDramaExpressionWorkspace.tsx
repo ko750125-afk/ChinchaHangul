@@ -17,7 +17,7 @@ import {
   X,
 } from 'lucide-react'
 import { playUiTone } from '../../lib/audio-player'
-import { updateCourseProgressCount } from '../../lib/studio-progress'
+import { finishEpisode } from '../../lib/studio-progress'
 
 export interface KDramaVocabNote {
   ko: string
@@ -195,7 +195,6 @@ export function KDramaExpressionWorkspace({
         setDuration(data.duration)
         setLineIndex(0)
         setCurrentTime(0)
-        updateCourseProgressCount('kdrama-nuance', data.number, KDRAMA_CATALOG.length)
       })
       .catch((e: Error) => {
         if (e.name !== 'AbortError') setLoadError(e.message)
@@ -248,6 +247,7 @@ export function KDramaExpressionWorkspace({
     }
 
     const onEnded = () => {
+      finishEpisode('kdrama-nuance', episode.number)
       setIsPlaying(false)
       if (autoAdvance && selectedEpNo < KDRAMA_CATALOG.length) {
         switchEpisode(selectedEpNo + 1, true)

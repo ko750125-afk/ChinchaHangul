@@ -55,7 +55,7 @@ function saveStoredList(key: string, items: string[]) {
   try {
     window.localStorage.setItem(key, JSON.stringify(items))
   } catch {
-    // ignore storage quota errors
+    window.dispatchEvent(new Event('chincha:storage-error'))
   }
 }
 
@@ -148,19 +148,17 @@ export function BeginnerLabWorkspace({
 
   const markLessonCompleted = useCallback(
     (lessonId: BeginnerLessonId) => {
-      setCompletedLessons((prev) => {
-        const next = prev.includes(lessonId) ? prev : [...prev, lessonId]
-        saveStoredList(COMPLETED_LESSONS_KEY, next)
-        updateCourseProgressCount(
-          'beginner-lab',
-          Math.max(1, next.length),
-          BEGINNER_12_LESSONS.length,
-          `${lesson.code} · ${lesson.titleJa}`
-        )
-        return next
-      })
+      const next = completedLessons.includes(lessonId) ? completedLessons : [...completedLessons, lessonId]
+      setCompletedLessons(next)
+      saveStoredList(COMPLETED_LESSONS_KEY, next)
+      updateCourseProgressCount(
+        'beginner-lab',
+        next.length,
+        BEGINNER_12_LESSONS.length,
+        `${lesson.code} · ${lesson.titleJa}`
+      )
     },
-    [lesson.code, lesson.titleJa]
+    [completedLessons, lesson.code, lesson.titleJa]
   )
 
   // Current slide

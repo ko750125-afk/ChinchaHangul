@@ -97,24 +97,36 @@ def build_lesson_script(lesson: dict) -> list[tuple[str, str, int]]:
             pause = end_pause_ms if idx == len(segs) - 1 else 140
             items.append((lang, seg, pause))
 
-    # 1. Intro + Summary
-    add_mixed(f"第{lesson_no}課の文法解説です。今回のコア文型は、{lesson['grammarNameJa']}です。", 360)
-    add_mixed(lesson["summaryJa"], 420)
-
-    # 2. Connection Rule
-    items.append(("ja", "接続ルールを確認しましょう。", 240))
-    add_mixed(lesson["connectRuleJa"], 420)
-
-    # 3. Top Nuance Point + Caution
-    nuances = lesson.get("nuancePointsJa") or []
-    if nuances:
-        items.append(("ja", "ネイティブの使い分けポイントです。", 220))
-        add_mixed(nuances[0], 380)
-
-    cautions = lesson.get("cautionJa") or []
-    if cautions:
-        items.append(("ja", "間違いやすい注意点も押さえておきましょう。", 220))
-        add_mixed(cautions[0], 420)
+    # Spoken explanations avoid reading symbols, isolated consonants and wrong examples.
+    spoken = [
+        "進行中の動作には、動詞の語幹に 고 있어요 をつけます。服や眼鏡を身につけている状態にも使います。座ったままの状態なら 앉아 있어요 と言います。",
+        "動作の結果が続いているときは、아 있어요 または 어 있어요 を使います。窓が開いているなら 창문이 열려 있어요 と言います。",
+        "何かを試した経験には、아 봤어요 または 어 봤어요 を使います。食べてみたなら 먹어 봤어요 です。",
+        "相手に何かを頼むときは、아 주세요 または 어 주세요 を使います。少し柔らかく頼むなら 사진 좀 찍어 주세요 と言えます。",
+        "自分の希望を述べたり相手の希望を尋ねたりするときは 고 싶어요、第三者の希望を外から説明するときは 고 싶어해요 を使います。",
+        "相手に約束するときは 제가 갈게요、一緒に行こうと誘うときは 같이 갈까요 と言えます。語尾の違いを聞いてみましょう。",
+        "これからの計画には 려고 해요 または 으려고 해요 を使います。作ろうと思っています、は 만들려고 해요 です。",
+        "決めたことや約束には 기로 했어요 を使います。내일 만나기로 해요 は、明日会うことにしましょう。내일 만나기로 했어요 は、明日会うことにしました、という意味です。",
+        "能力や状況による可能と不可能を表します。行けます、は 갈 수 있어요、行けません、は 갈 수 없어요 です。",
+        "義務や必要を表すとき、例えば行かなければなりません、は 가야 돼요 または 가야 해요 と言います。",
+        "許可を求めるなら 찍어도 돼요、撮ってはいけないと伝えるなら 찍으면 안 돼요 と言います。",
+        "推測をやわらかく伝える表現です。食べる前の、おいしそう、は 맛있을 것 같아요、食べてみて、おいしいと思う、は 맛있는 것 같아요 です。",
+        "아서 と 어서 は理由や動作の順序を示します。親切にしてもらったお礼には 도와주셔서 감사합니다 と言えます。",
+        "命令や提案の理由を伝えるときには 니까 または 으니까 が便利です。살다 は最後のパッチムが落ちて 사니까 になります。",
+        "条件には 면 または 으면 を使います。行けば、は 가면、食べれば、は 먹으면、住めば、は 살면 です。",
+        "はっきり対比するときは 지만、話の背景を伝えるときは 는데 などを使います。形容詞では 예쁜데、存在を表す場合は 있는데 となります。",
+        "動作の前は 기 전에、動作の後は、例えば食べた後なら 먹은 후에、作った後なら 만든 후에 と言います。",
+        "タイミングと同時進行の違いに注目しましょう。音楽を聴くときは 음악을 들을 때、音楽を聴きながらは 음악을 들으면서 です。",
+        "動詞で名詞を修飾します。昨日見た映画は 어제 본 영화、今見る映画は 지금 보는 영화、明日見る映画は 내일 볼 영화 です。",
+        "身につけた技能や方法を知っているかを表します。作り方を知っているなら 만들 줄 알아요、知らないなら 만들 줄 몰라요 です。",
+        "状態の変化と状況の変化を区別しましょう。暖かくなったなら 따뜻해졌어요、住むことになったなら 살게 됐어요 と言います。",
+        "直接感じた驚きには 네요、初めて知ったことへの納得には 군요 が便利です。遠いですね、は 머네요、そうなんですね、は 그렇군요 です。",
+        "相手と共有している事実を確認するなら 잖아요、相手が知らない背景を説明するなら 거든요 を使います。",
+        "聞いた内容を伝えます。行くそうです、は 간다고 해요、おいしいそうです、は 맛있다고 해요、来るように言いました、は 오라고 했어요 です。",
+    ]
+    add_mixed(f"第{lesson_no}課。{spoken[lesson_no - 1]}", 420)
+    add_mixed(lesson["sentences"][0]["koreanAnswer"], 320)
+    add_mixed(lesson["sentences"][0]["japanesePrompt"], 420)
 
     # 4. Extra Examples (native Korean + Japanese meaning)
     examples = lesson.get("extraExamples") or []
@@ -129,6 +141,9 @@ def build_lesson_script(lesson: dict) -> list[tuple[str, str, int]]:
 
 
 async def synth_segment(lang: str, text: str, out_mp3: Path, sem: asyncio.Semaphore) -> None:
+    if lang == "ja":
+        for kanji, reading in {"辛い":"からい", "市場":"いちば", "江南駅":"カンナム駅", "漢江を":"ハンガン沿いを", "聖水洞":"ソンスドン", "妹（弟）":"妹か弟", "済州島":"チェジュ島"}.items():
+            text = text.replace(kanji, reading)
     voice = KO_VOICE if lang == "ko" else JA_VOICE
     rate = "-4%" if lang == "ko" else "+2%"
     async with sem:

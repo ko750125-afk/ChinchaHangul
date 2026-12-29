@@ -47,14 +47,25 @@ function parseModuleFromHash(): ModuleId | null {
 export function ChinchaNobinobiApp() {
   const progress = useStudioProgress()
 
+  const [saveError, setSaveError] = useState(false)
+  useEffect(() => {
+    const warn = () => setSaveError(true)
+    window.addEventListener('chincha:storage-error', warn)
+    return () => window.removeEventListener('chincha:storage-error', warn)
+  }, [])
+  const lastNumber = (id: ModuleId, max: number) => {
+    const label = String(progress.courses[id].lastLabelJa)
+    const num = Number(label.match(/^(?:EP\s*)?(\d+)/)?.[1])
+    return num >= 1 && num <= max ? num : 1
+  }
   const [activeModule, setActiveModule] = useState<ModuleId | null>(parseModuleFromHash)
   const [beginnerSubCourse, setBeginnerSubCourse] = useState<BeginnerSubCourseId>(
     progress.lastBeginnerSub
   )
-  const [aniDramaEpNumber, setAniDramaEpNumber] = useState<number>(1)
-  const [travelEpIdx, setTravelEpIdx] = useState<number>(0)
-  const [grammarLessonIdx, setGrammarLessonIdx] = useState<number>(0)
-  const [kdramaEpNumber, setKdramaEpNumber] = useState<number>(1)
+  const [aniDramaEpNumber, setAniDramaEpNumber] = useState<number>(() => lastNumber('ani-drama', 12))
+  const [travelEpIdx, setTravelEpIdx] = useState<number>(() => lastNumber('travel-roleplay', 10) - 1)
+  const [grammarLessonIdx, setGrammarLessonIdx] = useState<number>(() => lastNumber('grammar-scene', 24) - 1)
+  const [kdramaEpNumber, setKdramaEpNumber] = useState<number>(() => lastNumber('kdrama-nuance', 12))
   const [sidebarNavSeq, setSidebarNavSeq] = useState<number>(0)
   const [vocaInitialTrack, setVocaInitialTrack] = useState<'basic' | 'step-linked'>(
     progress.lastVocaTrack
@@ -92,15 +103,15 @@ export function ChinchaNobinobiApp() {
       }
       recordLastStudied({
         moduleId: mod,
-        lessonTitleJa: firstReady
+        lessonTitleJa: progress.courses[mod].lastLabelJa || (firstReady
           ? `${firstReady.code} · ${firstReady.title}`
-          : meta.navTitle,
+          : meta.navTitle),
         vocaTrack: mod === 'real-voca' ? 'basic' : undefined,
       })
       setActiveModule(mod)
       pushModuleHistory(mod)
     },
-    [pushModuleHistory]
+    [pushModuleHistory, progress.courses]
   )
 
   const resumeLastSession = useCallback(() => {
@@ -292,6 +303,12 @@ export function ChinchaNobinobiApp() {
 
   return (
     <div className="nobinobi-theme min-h-screen bg-[#f4f7fc] text-[#0f172a] font-sans flex flex-col lg:flex-row">
+      {saveError && (
+        <button role="alert" onClick={() => setSaveError(false)}
+          className="fixed top-3 left-1/2 -translate-x-1/2 z-[200] bg-red-900 text-white rounded-xl p-3">
+          学習記録を保存できませんでした。空き容量とブラウザの保存設定をご確認ください。×
+        </button>
+      )}
       <StudioSidebarNav
         activeModule={activeModule}
         beginnerSubCourse={beginnerSubCourse}
@@ -414,7 +431,7 @@ export function ChinchaNobinobiApp() {
                       <div className="h-2.5 w-full rounded-full bg-[#e8effa] overflow-hidden">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-[#1e3a8a] to-[#3b82f6] transition-all duration-500"
-                          style={{ width: `${Math.max(8, resumePct)}%` }}
+                          style={{ width: `${resumePct}%` }}
                         />
                       </div>
                     </div>
@@ -595,7 +612,7 @@ export function ChinchaNobinobiApp() {
                         <div className="h-2 w-full rounded-full bg-[#eef3fa] overflow-hidden">
                           <div
                             className="h-full rounded-full bg-[#2563eb] transition-all duration-500"
-                            style={{ width: `${Math.max(5, vocaPct)}%` }}
+                            style={{ width: `${vocaPct}%` }}
                           />
                         </div>
                       </div>
@@ -678,7 +695,7 @@ export function ChinchaNobinobiApp() {
                                     ? 'bg-[#2563eb]'
                                     : 'bg-transparent'
                               }`}
-                              style={{ width: st.done > 0 ? `${Math.max(10, pct)}%` : '0%' }}
+                              style={{ width: st.done > 0 ? `${pct}%` : '0%' }}
                             />
                           </div>
                         </div>
@@ -735,15 +752,22 @@ export function ChinchaNobinobiApp() {
                 initialTrack={vocaInitialTrack}
                 initialBasicTopicId={vocaBasicTopicId}
                 initialLinkedStep={vocaLinkedStep}
-                initialLinkedSetIndex={vocaLinkedStep === 'travel-roleplay' ? travelEpIdx : 0}
+                initialLinkedSetIndex={
+                  vocaLinkedStep === 'travel-roleplay' ? travelEpIdx
+                    : vocaLinkedStep === 'ani-drama' ? aniDramaEpNumber - 1
+                    : vocaLinkedStep === 'kdrama-nuance' ? kdramaEpNumber - 1
+                    : grammarPreviewIndex(grammarLessonIdx)
+                }
                 onEnterLinkedStep={(step, index) => {
-                  if (step === 'travel-roleplay') {
-                    const item = getCourseMeta(step).sections
-                      .flatMap((section) => section.items)
-                      .find((entry) => entry.id === 'trv-ep' + String(index + 1).padStart(2, '0'))
-                    if (item) return selectCourseLesson(step, item)
-                  }
-                  enterModule(step)
+                  const prefix = { 'travel-roleplay': 'trv-ep', 'ani-drama': 'ani-ep',
+                    'kdrama-nuance': 'kd-ep', 'grammar-scene': 'grm-' }[step]
+                  const lesson = step !== 'grammar-scene' ? index + 1
+                    : index === grammarPreviewIndex(grammarLessonIdx) ? grammarLessonIdx + 1
+                    : [1, 2, 7, 13, 19][index]
+                  const item = getCourseMeta(step).sections.flatMap((section) => section.items)
+                    .find((entry) => entry.id === prefix + String(lesson).padStart(2, '0'))
+                  if (item) selectCourseLesson(step, item)
+                  else enterModule(step)
                 }}
                 onTrackStateChange={(track, step, basicTopicId) => {
                   setVocaInitialTrack(track)
@@ -831,4 +855,10 @@ export function ChinchaNobinobiApp() {
       </div>
     </div>
   )
+}
+
+
+// Lesson 1 has a dedicated pack. The other four packs are chapter reviews.
+function grammarPreviewIndex(lessonIndex: number) {
+  return lessonIndex === 0 ? 0 : Math.floor(lessonIndex / 6) + 1
 }

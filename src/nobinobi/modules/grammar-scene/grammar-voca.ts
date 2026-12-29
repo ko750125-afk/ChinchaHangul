@@ -728,12 +728,12 @@ export const GRAMMAR_02_24_VOCA_SETS: StepLinkedSet[] = [
       {
         id: "grm-ch4-v15",
         korean: "훨씬",
-        kana: "ファルッシン",
+        kana: "フウォルッシン",
         meaningJa: "ずっと・はるかに",
         posAndRule: "21課（形容詞 + 아/어졌어요 / 動詞 + 게 됐어요）必須表現",
         audioSrc: "/audio/step-voca-ko/grm-ch4-v15.mp3",
         episodeLineKo: "매일 연습해서 한국어가 훨씬 자연스러워졌어요.",
-        episodeLineJa: "毎日練習して韓国語がずっと上手になりました。",
+        episodeLineJa: "毎日練習して韓国語がずっと自然になりました。",
         episodeAudioSrc: "/audio/step03-ko/g21-s2.mp3",
       },
       {
@@ -744,7 +744,7 @@ export const GRAMMAR_02_24_VOCA_SETS: StepLinkedSet[] = [
         posAndRule: "21課（形容詞 + 아/어졌어요 / 動詞 + 게 됐어요）必須表現",
         audioSrc: "/audio/step-voca-ko/grm-ch4-v16.mp3",
         episodeLineKo: "매일 연습해서 한국어가 훨씬 자연스러워졌어요.",
-        episodeLineJa: "毎日練習して韓国語がずっと上手になりました。",
+        episodeLineJa: "毎日練習して韓国語がずっと自然になりました。",
         episodeAudioSrc: "/audio/step03-ko/g21-s2.mp3",
       },
     ],

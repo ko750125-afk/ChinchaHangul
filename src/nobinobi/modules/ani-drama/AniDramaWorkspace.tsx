@@ -11,7 +11,7 @@ import {
   Timer,
 } from 'lucide-react'
 import { playUiTone } from '../../lib/audio-player'
-import { updateCourseProgressCount } from '../../lib/studio-progress'
+import { finishEpisode } from '../../lib/studio-progress'
 import { AniDramaLineDialog } from './AniDramaLineDialog'
 import styles from './AniDramaTranscript.module.css'
 import { TranscriptPopup } from './TranscriptPopup'
@@ -466,7 +466,6 @@ export function AniDramaWorkspace({
         setScriptError(false)
         setPlayableEpisode(epData)
         setDuration(epData.duration)
-        updateCourseProgressCount('ani-drama', epData.number, EPISODE_CATALOG.length)
       })
       .catch(() => {
         if (!controller.signal.aborted) setScriptError(true)
@@ -1301,11 +1300,7 @@ export function AniDramaWorkspace({
                           } else {
                             stopRaf()
                             setIsPlaying(false)
-                            updateCourseProgressCount(
-                              'ani-drama',
-                              playableEpisode.number,
-                              EPISODE_CATALOG.length
-                            )
+                            finishEpisode('ani-drama', playableEpisode.number)
                             advanceSession()
                           }
                         }}

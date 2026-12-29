@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -82,7 +82,7 @@ function saveStoredIds(key: string, ids: string[]) {
   try {
     window.localStorage.setItem(key, JSON.stringify(ids))
   } catch {
-    // ignore storage errors
+    window.dispatchEvent(new Event('chincha:storage-error'))
   }
 }
 
@@ -112,7 +112,7 @@ export function RealVocaWorkspace({
   const [mode, setMode] = useState<'explore' | 'quiz'>('explore')
   const [selectedId, setSelectedId] = useState<string>(currentTopic.items[0].id)
   const [studiedIds, setStudiedIds] = useState<string[]>(() =>
-    loadStoredIds(BASIC_VOCA_STORAGE_KEY, [BASIC_VOCA_18_SCENES[0].items[0].id])
+    loadStoredIds(BASIC_VOCA_STORAGE_KEY, [])
   )
   const [showKana, setShowKana] = useState(true)
   const [blindKorean, setBlindKorean] = useState(false)
@@ -120,6 +120,8 @@ export function RealVocaWorkspace({
   const [playingSlot, setPlayingSlot] = useState<'word' | 'phrase' | null>(null)
 
   const [quizTarget, setQuizTarget] = useState<BasicVocaSceneItem>(currentTopic.items[0])
+  const quizTimer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(quizTimer.current), [mode, currentTopic.id])
   const [quizScore, setQuizScore] = useState(0)
   const [quizFeedback, setQuizFeedback] = useState<'idle' | 'correct' | 'wrong'>('idle')
   const [wrongShakeId, setWrongShakeId] = useState<string | null>(null)
@@ -148,6 +150,8 @@ export function RealVocaWorkspace({
     loadStoredIds(CHECKED_VOCA_STORAGE_KEY, [])
   )
   const [previewMiniQuizMode, setPreviewMiniQuizMode] = useState(false)
+  const previewTimer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(previewTimer.current), [previewMiniQuizMode, safeLinkedSetIdx])
   const [previewQuizIdx, setPreviewQuizIdx] = useState(0)
   const [previewQuizResult, setPreviewQuizResult] = useState<'idle' | 'correct' | 'wrong'>('idle')
 
@@ -200,6 +204,7 @@ export function RealVocaWorkspace({
 
   const handleSelectObject = (item: BasicVocaSceneItem) => {
     if (mode === 'quiz') {
+      if (quizFeedback === 'correct') return
       if (item.id === quizTarget.id) {
         playUiTone('correct')
         setQuizFeedback('correct')
@@ -216,7 +221,7 @@ export function RealVocaWorkspace({
           )
         }
         playWord(item)
-        window.setTimeout(() => {
+        quizTimer.current = window.setTimeout(() => {
           const pool = currentTopic.items.filter((x) => x.id !== item.id)
           const next = pool[Math.floor(Math.random() * pool.length)]
           setQuizTarget(next)
@@ -225,6 +230,7 @@ export function RealVocaWorkspace({
         }, 1050)
       } else {
         playUiTone('wrong')
+        setQuizScore(0)
         setQuizFeedback('wrong')
         setWrongShakeId(item.id)
         window.setTimeout(() => setWrongShakeId(null), 520)
@@ -248,6 +254,7 @@ export function RealVocaWorkspace({
 
   const startQuizMode = () => {
     playUiTone('click')
+    window.clearTimeout(quizTimer.current)
     setMode('quiz')
     const first =
       currentTopic.items[Math.floor(Math.random() * currentTopic.items.length)]
@@ -317,7 +324,7 @@ export function RealVocaWorkspace({
             <Layers className="w-5 h-5 shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs sm:text-sm font-black truncate">
+                <span className="text-xs sm:text-sm font-black break-words">
                   ① BASIC ボカ（自然場面タッチ図鑑・全18テーマ）
                 </span>
                 <span className="rounded-full bg-[#fde047] px-2 py-0.5 text-[10px] font-black text-[#0f172a] shrink-0">
@@ -325,7 +332,7 @@ export function RealVocaWorkspace({
                 </span>
               </div>
               <div
-                className={`text-[11px] font-semibold truncate ${
+                className={`text-[11px] font-semibold break-words ${
                   vocaTrack === 'basic' ? 'text-blue-100' : 'text-[#64748b]'
                 }`}
               >
@@ -351,7 +358,7 @@ export function RealVocaWorkspace({
             <BookOpenCheck className="w-5 h-5 shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs sm:text-sm font-black truncate">
+                <span className="text-xs sm:text-sm font-black break-words">
                   ② STEP連動 予習ボカ（全4コース連動・全524語）
                 </span>
                 <span className="rounded-full bg-[#fde047] px-2 py-0.5 text-[10px] font-black text-[#0f172a] shrink-0">
@@ -359,7 +366,7 @@ export function RealVocaWorkspace({
                 </span>
               </div>
               <div
-                className={`text-[11px] font-semibold truncate ${
+                className={`text-[11px] font-semibold break-words ${
                   vocaTrack === 'step-linked' ? 'text-blue-100' : 'text-[#64748b]'
                 }`}
               >
@@ -456,7 +463,7 @@ export function RealVocaWorkspace({
                           : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
                       }`}
                     >
-                      <div className="min-w-0 truncate text-xs font-extrabold">
+                      <div className="min-w-0 break-words text-xs font-extrabold">
                         <span
                           className={`mr-1.5 rounded px-1.5 py-0.5 font-mono text-[10px] ${
                             isCur ? 'bg-[#eff6ff] text-[#1e3a8a]' : 'bg-black/20 text-blue-100'
@@ -756,11 +763,11 @@ export function RealVocaWorkspace({
                             }`}
                           />
                         )}
-                        <div lang="ko" className="text-sm font-black truncate pr-4">
+                        <div lang="ko" className="text-sm font-black break-words pr-4">
                           {blindKorean ? '•••' : item.korean}
                         </div>
                         <div
-                          className={`mt-0.5 text-[11px] font-semibold truncate ${
+                          className={`mt-0.5 text-[11px] font-semibold break-words ${
                             active ? 'text-blue-100' : 'text-[#64748b]'
                           }`}
                         >
@@ -831,8 +838,8 @@ export function RealVocaWorkspace({
                   <span className="rounded-full bg-[#375385] px-3 py-0.5 text-[11px] font-black text-white">
                     {currentLinkedSet.stepBadge}
                   </span>
-                  <h3 className="text-sm sm:text-base font-black text-[#0f172a] truncate">
-                    {currentLinkedSet.episodeTitle} — 本編網羅 {currentLinkedSet.words.length}語
+                  <h3 className="text-sm sm:text-base font-black text-[#0f172a] break-words">
+                    {currentLinkedSet.episodeTitle} — {currentLinkedSet.stepKey === 'grammar-scene' ? '予習' : '本編網羅'} {currentLinkedSet.words.length}語
                   </h3>
                 </div>
                 <p className="text-xs text-[#475569] font-medium leading-relaxed">
@@ -919,15 +926,15 @@ export function RealVocaWorkspace({
                       }`}
                     >
                       <div className="min-w-0">
-                        <div lang="ko" className="text-[15px] font-black text-[#0f172a] truncate">
+                        <div lang="ko" className="text-[15px] font-black text-[#0f172a] break-words">
                           {w.korean}
                         </div>
                         {showKana && (
-                          <div className="text-[11px] font-bold text-[#2563eb] truncate">
+                          <div className="text-[11px] font-bold text-[#2563eb] break-words">
                             [{w.kana}]
                           </div>
                         )}
-                        <div className="text-xs font-semibold text-[#64748b] truncate">
+                        <div className="text-xs font-semibold text-[#64748b] break-words">
                           {w.meaningJa}
                         </div>
                       </div>
@@ -983,6 +990,7 @@ export function RealVocaWorkspace({
                       key={cand.id}
                       type="button"
                       onClick={() => {
+                        if (previewQuizResult === 'correct') return
                         if (cand.id === currentPreviewQuizWord.id) {
                           playUiTone('correct')
                           setPreviewQuizResult('correct')
@@ -997,7 +1005,7 @@ export function RealVocaWorkspace({
                               TOTAL_VOCA_UNITS
                             )
                           }
-                          window.setTimeout(() => {
+                          previewTimer.current = window.setTimeout(() => {
                             setPreviewQuizResult('idle')
                             setPreviewQuizIdx(
                               (i) => (i + 1) % currentLinkedSet.words.length

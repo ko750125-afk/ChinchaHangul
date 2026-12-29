@@ -730,10 +730,12 @@ function InnerTrackPlayer({
       audioEl.currentTime = 0
       audioEl.play().catch(() => {})
     }
-    return () => {
-      audioEl?.pause()
-    }
   }, [autoPlayOnMount, doorOpened, audioSrc])
+
+  useEffect(() => {
+    const audioEl = audioRef.current
+    return () => { audioEl?.pause() }
+  }, [audioSrc])
 
   useEffect(() => {
     if (!isPlaying) {
