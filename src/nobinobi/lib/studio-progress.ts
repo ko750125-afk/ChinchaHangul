@@ -8,6 +8,7 @@ const PROGRESS_EVENT = 'chincha:progress-updated'
 export interface CourseProgressEntry {
   done: number
   total: number
+  practicedTurns?: string[]
   lastLabelJa: string
 }
 
@@ -182,12 +183,29 @@ export function recordLastStudied(patch: {
       ...prev.courses,
       [patch.moduleId]: {
         ...curCourse,
-        done: Math.max(curCourse.done, 1),
+        done: patch.moduleId === 'travel-roleplay' ? curCourse.done : Math.max(curCourse.done, 1),
         lastLabelJa: patch.lessonTitleJa,
       },
     },
   }
   saveStudioProgress(next)
+}
+
+export function saveTravelPractice(ids: string[], total: number) {
+  const state = loadStudioProgress()
+  const course = state.courses['travel-roleplay']
+  // Older versions only stored a count. Do not guess which individual turns were practiced.
+  const previous = course.practicedTurns?.length ?? 0
+  const done = course.done > previous ? Math.max(course.done, ids.length) : ids.length
+  saveStudioProgress({
+    ...state,
+    hasStarted: true,
+    updatedAtIso: new Date().toISOString(),
+    courses: {
+      ...state.courses,
+      'travel-roleplay': { ...course, practicedTurns: ids, done, total },
+    },
+  })
 }
 
 export function updateCourseProgressCount(

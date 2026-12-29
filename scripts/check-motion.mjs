@@ -5,7 +5,7 @@ import pilot4 from '../src/features/step04-verbs/mini-lesson.json' with {type:'j
 import pilot5 from '../src/features/step05-daily/mini-lesson.json' with {type:'json'}
 import pilot6 from '../src/features/step06-conversation/mini-lesson.json' with {type:'json'}
 import narrations from '../src/features/step02-pronunciation/narrations.json' with {type:'json'}
-import { checkAsset, checkInstall, installAsset } from './asset-budget.mjs'
+import { checkAsset, checkInstall, installAsset, streamedEpisode } from './asset-budget.mjs'
 import { demonstrations, motionPlan, layout } from '../src/features/step02-pronunciation/change-motion.ts'
 import { strict as assert } from 'node:assert'
 import { readdirSync,readFileSync,statSync } from 'node:fs'
@@ -105,6 +105,11 @@ for (const bad of ['film.mp4','movie.MOV','backup.webm','preview.gif','demo.m4v'
 }
 assert.throws(()=>checkAsset('/guides/lesson-02.mp3',800001))
 assert.throws(()=>checkInstall(3500001))
+assert.ok(streamedEpisode('/ani-drama/hana-ep01/video.mp4'))
+assert.ok(streamedEpisode('/kdrama/ep12/video.mp4'))
+assert.ok(!streamedEpisode('/ani-drama/preview.mp4'))
+assert.ok(!installAsset('/audio/roleplay-ko/travel-ep10-t01-male.mp3',[]))
+assert.ok(!installAsset('/nb/roleplay/ep03-customer.webp',[]))
 assert.ok(!installAsset('/guides/lesson-01.mp3',[]))
 assert.ok(!installAsset('/assets/noto-sans-kr-91-hash.woff2',[]))
 assert.ok(!installAsset('/voice/rule-1700.mp3',[]))

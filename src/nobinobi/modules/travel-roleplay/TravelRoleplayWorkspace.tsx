@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react'
 import { playKoreanClip, playUiTone, stopGlobalAudio } from '../../lib/audio-player'
-import { updateCourseProgressCount } from '../../lib/studio-progress'
+import { loadStudioProgress, saveTravelPractice } from '../../lib/studio-progress'
 import { TRAVEL_ROLEPLAY_EPISODES, type RoleplayTurn } from './travel-episodes'
 
 type ViewMode = 'side-overview' | 'role-customer' | 'role-clerk'
@@ -26,11 +26,13 @@ type VoiceGenderMode = 'dual' | 'female-only' | 'male-only'
 const TOTAL_ALL_TURNS = TRAVEL_ROLEPLAY_EPISODES.reduce((sum, ep) => sum + ep.turns.length, 0)
 
 export interface TravelRoleplayWorkspaceProps {
+  onOpenGrammar?: (lesson: number) => void
   activeEpisodeIndex?: number
   onChangeEpisodeIndex?: (idx: number) => void
 }
 
 export function TravelRoleplayWorkspace({
+  onOpenGrammar,
   activeEpisodeIndex = 0,
   onChangeEpisodeIndex,
 }: TravelRoleplayWorkspaceProps = {}) {
@@ -42,7 +44,21 @@ export function TravelRoleplayWorkspace({
   const [rate, setRate] = useState<0.9 | 1 | 1.15>(1)
 
   const [activeTurnIdx, setActiveTurnIdx] = useState(0)
-  const [practicedIds, setPracticedIds] = useState<string[]>([])
+  const [practicedIds, setPracticedIds] = useState<string[]>(() => {
+    const saved = loadStudioProgress().courses['travel-roleplay'].practicedTurns
+    return TRAVEL_ROLEPLAY_EPISODES.flatMap((ep) => ep.turns)
+      .map((turn) => turn.id)
+      .filter((id) => Array.isArray(saved) && saved.includes(id))
+  })
+  const practiceRef = useRef(practicedIds)
+  const markPracticed = (id: string, toggle = false) => {
+    const prev = practiceRef.current
+    if (!toggle && prev.includes(id)) return
+    const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    practiceRef.current = next
+    setPracticedIds(next)
+    saveTravelPractice(next, TOTAL_ALL_TURNS)
+  }
   const [playingMode, setPlayingMode] = useState<'idle' | 'single' | 'full' | 'sim'>('idle')
   const [loopTurnId, setLoopTurnId] = useState<string | null>(null)
 
@@ -55,7 +71,8 @@ export function TravelRoleplayWorkspace({
   const [recordingTurnId, setRecordingTurnId] = useState<string | null>(null)
   const [recordedUrls, setRecordedUrls] = useState<Record<string, string>>({})
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const chunksRef = useRef<Blob[]>([])
+  const urlsRef = useRef<Record<string, string>>({})
+  const workspaceRef = useRef<HTMLDivElement>(null)
 
   // Modals
   const [isMameOpen, setIsMameOpen] = useState(false)
@@ -88,6 +105,16 @@ export function TravelRoleplayWorkspace({
 
   const stopAll = useCallback(() => {
     sessionTokenRef.current += 1
+    const recorder = mediaRecorderRef.current
+    if (recorder) {
+      recorder.onstop = null
+      if (recorder.state !== 'inactive') recorder.stop()
+      recorder.stream.getTracks().forEach((track) => track.stop())
+      mediaRecorderRef.current = null
+      setRecordingTurnId(null)
+    }
+    workspaceRef.current?.querySelectorAll('audio').forEach((audio) => audio.pause())
+    setRevealAnswerInSim(false)
     clearSimTimers()
     stopGlobalAudio()
     setPlayingMode('idle')
@@ -95,7 +122,11 @@ export function TravelRoleplayWorkspace({
   }, [clearSimTimers])
 
   useEffect(() => {
-    return () => stopAll()
+    const urls = urlsRef.current
+    return () => {
+      stopAll()
+      Object.values(urls).forEach((url) => URL.revokeObjectURL(url))
+    }
   }, [stopAll])
 
   const selectEpisode = (idx: number) => {
@@ -109,10 +140,14 @@ export function TravelRoleplayWorkspace({
     onChangeEpisodeIndex?.(idx)
   }
 
-  const navigateToCourse04 = () => {
+  const navigateToCourse04 = (turn?: RoleplayTurn) => {
     stopAll()
     playUiTone('click')
-    if (typeof window !== 'undefined') {
+    const bridge = turn?.bridge ?? currentTurns.find((item) => item.bridge)?.bridge
+    const lesson = Number(bridge?.courseCode.match(/(\d+)課/)?.[1])
+    if (lesson && onOpenGrammar) {
+      onOpenGrammar(lesson)
+    } else if (typeof window !== 'undefined') {
       window.location.hash = '#grammar-scene'
     }
   }
@@ -171,6 +206,7 @@ export function TravelRoleplayWorkspace({
       }
       const turn = currentTurns[idx]
       setActiveTurnIdx(idx)
+      setRevealAnswerInSim(false)
       playKoreanClip(resolveAudioUrl(turn), {
         rate,
         fallbackText: turn.korean,
@@ -232,11 +268,7 @@ export function TravelRoleplayWorkspace({
               window.clearInterval(simTimerRef.current)
               simTimerRef.current = null
             }
-            setPracticedIds((prev) => {
-              const next = prev.includes(turn.id) ? prev : [...prev, turn.id]
-              updateCourseProgressCount('travel-roleplay', next.length, TOTAL_ALL_TURNS)
-              return next
-            })
+            markPracticed(turn.id)
             setIsUserSpeakingTurn(false)
             window.setTimeout(() => stepTurn(idx + 1), 450)
           }
@@ -254,28 +286,40 @@ export function TravelRoleplayWorkspace({
       return
     }
     stopAll()
+    const token = sessionTokenRef.current
+    let stream: MediaStream | undefined
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      chunksRef.current = []
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (token !== sessionTokenRef.current) {
+        stream.getTracks().forEach((track) => track.stop())
+        return
+      }
+      const chunks: Blob[] = []
       const recorder = new MediaRecorder(stream)
       mediaRecorderRef.current = recorder
       recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data)
+        if (e.data.size > 0) chunks.push(e.data)
       }
       recorder.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop())
-        const blob = new Blob(chunksRef.current, { type: 'audio/webm' })
-        const url = URL.createObjectURL(blob)
-        setRecordedUrls((prev) => ({ ...prev, [turn.id]: url }))
-        setPracticedIds((prev) => {
-          const next = prev.includes(turn.id) ? prev : [...prev, turn.id]
-          updateCourseProgressCount('travel-roleplay', next.length, TOTAL_ALL_TURNS)
-          return next
-        })
+        recorder.stream.getTracks().forEach((track) => track.stop())
+        if (mediaRecorderRef.current !== recorder) return
+        mediaRecorderRef.current = null
+        setRecordingTurnId(null)
+        if (!chunks.length) return
+        const blob = new Blob(chunks, { type: chunks[0].type || recorder.mimeType })
+        const old = urlsRef.current[turn.id]
+        if (old) URL.revokeObjectURL(old)
+        urlsRef.current[turn.id] = URL.createObjectURL(blob)
+        setRecordedUrls({ ...urlsRef.current })
+        markPracticed(turn.id)
       }
       recorder.start()
+      setActiveTurnIdx(turn.order - 1)
       setRecordingTurnId(turn.id)
     } catch {
+      stream?.getTracks().forEach((track) => track.stop())
+      if (token !== sessionTokenRef.current) return
+      mediaRecorderRef.current = null
       alert('マイクへのアクセスを許可すると自分の韓国語発音を録音・比較できます。')
     }
   }
@@ -286,7 +330,7 @@ export function TravelRoleplayWorkspace({
   const epPracticedCount = currentTurns.filter((t) => practicedIds.includes(t.id)).length
 
   return (
-    <div className="w-full max-w-[1640px] mx-auto space-y-4 pb-14">
+    <div ref={workspaceRef} className="w-full max-w-[1640px] mx-auto space-y-4 pb-14">
       {/* 上段エピソードヘッダー＆メイン2列ロールプレイステージ（話数選択は左サイドバーで操作） */}
       <section className="rounded-3xl border border-[#c8d6ea] bg-[#eef3fa] p-4 sm:p-5 shadow-[0_6px_20px_rgba(23,74,67,0.08)] space-y-3.5">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
@@ -300,7 +344,7 @@ export function TravelRoleplayWorkspace({
               </span>
               <button
                 type="button"
-                onClick={navigateToCourse04}
+                onClick={() => navigateToCourse04()}
                 className="inline-flex items-center gap-1 rounded-full bg-[#e0f2fe] hover:bg-[#bae6fd] border border-[#7dd3fc] px-2.5 py-0.5 text-xs font-black text-[#0369a1] cursor-pointer"
               >
                 <Link2 className="w-3 h-3" />
@@ -314,7 +358,7 @@ export function TravelRoleplayWorkspace({
               {currentEp.epCode} · {currentEp.titleJa}
             </h2>
             <p className="text-xs sm:text-sm font-medium text-[#475569]">
-              {currentEp.subtitleJa}（初級3〜5語・1文ずつの安心設計）
+              {currentEp.subtitleJa}（初級向けの短い会話）
             </p>
           </div>
 
@@ -367,6 +411,7 @@ export function TravelRoleplayWorkspace({
                     type="button"
                     onClick={() => {
                       playUiTone('click')
+                      stopAll()
                       setViewMode(tab.id)
                     }}
                     className={`rounded-xl px-2.5 py-2 text-center transition cursor-pointer ${
@@ -393,7 +438,7 @@ export function TravelRoleplayWorkspace({
               <img
                 src={heroImageUrl}
                 alt={viewBadgeText}
-                className="w-full h-full object-cover transition-all duration-500"
+                className="w-full h-full object-contain transition-all duration-500"
               />
               <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-slate-950/65 to-transparent p-3.5 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/20 px-3 py-1 text-xs font-extrabold text-white">
@@ -413,7 +458,7 @@ export function TravelRoleplayWorkspace({
                       <span>あなたの番です！声に出して韓国語で話してみましょう</span>
                     </span>
                     <p className="text-xs text-emerald-100">
-                      日本語の意味を見て発話してください（残り {countdownSec} 秒）
+                      韓国語で話してください（残り {countdownSec} 秒）
                     </p>
                   </div>
                   <div className="w-12 h-12 rounded-full bg-[#d3fa99] text-[#102a25] font-black text-xl flex items-center justify-center shrink-0">
@@ -447,7 +492,7 @@ export function TravelRoleplayWorkspace({
                   {activeTurn.bridge && (
                     <button
                       type="button"
-                      onClick={navigateToCourse04}
+                      onClick={() => navigateToCourse04(activeTurn)}
                       className="inline-flex items-center gap-1 rounded-full bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/50 px-2.5 py-1 text-[11px] font-black text-sky-200 cursor-pointer"
                     >
                       <Link2 className="w-3 h-3" />
@@ -466,7 +511,7 @@ export function TravelRoleplayWorkspace({
                     <button
                       key={m.id}
                       type="button"
-                      onClick={() => setDisplayMode(m.id)}
+                      onClick={() => { setRevealAnswerInSim(false); setDisplayMode(m.id) }}
                       className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer ${
                         displayMode === m.id
                           ? 'bg-[#d3fa99] text-[#102a25]'
@@ -614,7 +659,7 @@ export function TravelRoleplayWorkspace({
                   ターン別ピンポン反復＆発音録音（全{currentTurns.length}ターン）
                 </h3>
                 <p className="text-xs text-[#64748b]">
-                  1文3〜5語の初級フレーズを声に出して定着させ、COURSE 04 のコア文型へつなげます
+                  短い初級フレーズを声に出して定着させ、COURSE 04 のコア文型へつなげます
                 </p>
               </div>
               <div className="inline-flex rounded-xl border border-[#c8d6ea] bg-white p-0.5">
@@ -646,7 +691,7 @@ export function TravelRoleplayWorkspace({
                 return (
                   <div
                     key={turn.id}
-                    onClick={() => setActiveTurnIdx(idx)}
+                    onClick={() => { stopAll(); setActiveTurnIdx(idx) }}
                     className={`rounded-2xl p-4 border transition cursor-pointer ${
                       isActive
                         ? 'bg-[#edf6f2] border-[#245e57] shadow-[0_6px_18px_rgba(36,94,87,0.12)]'
@@ -674,7 +719,7 @@ export function TravelRoleplayWorkspace({
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation()
-                              navigateToCourse04()
+                              navigateToCourse04(turn)
                             }}
                             className="inline-flex items-center gap-1 rounded-full bg-[#e0f2fe] hover:bg-[#bae6fd] border border-[#7dd3fc] px-2.5 py-0.5 text-[10px] font-black text-[#0369a1] cursor-pointer"
                           >
@@ -725,19 +770,9 @@ export function TravelRoleplayWorkspace({
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            setPracticedIds((prev) => {
-                              const next = prev.includes(turn.id)
-                                ? prev.filter((x) => x !== turn.id)
-                                : [...prev, turn.id]
-                              updateCourseProgressCount(
-                                'travel-roleplay',
-                                next.length,
-                                TOTAL_ALL_TURNS
-                              )
-                              return next
-                            })
-                          }
+                          aria-label={isDone ? '練習済みを取り消す' : '練習済みにする'}
+                          aria-pressed={isDone}
+                          onClick={() => markPracticed(turn.id, true)}
                           className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold border cursor-pointer ${
                             isDone
                               ? 'bg-[#e3f2df] border-[#72b86b] text-[#15803d]'
@@ -783,10 +818,10 @@ export function TravelRoleplayWorkspace({
                         <button
                           type="button"
                           onClick={() => {
+                            stopAll()
                             playKoreanClip(resolveAudioUrl(turn), {
                               onEnd: () => {
-                                const mine = new Audio(myRecordUrl)
-                                mine.play().catch(() => {})
+                                playKoreanClip(myRecordUrl)
                               },
                             })
                           }}
@@ -822,13 +857,15 @@ export function TravelRoleplayWorkspace({
                 </button>
               ) : (
                 <span className="text-xs font-black text-[#15803d]">
-                  🎉 COURSE 03 全10話コンプリート！
+                  {practicedIds.length === TOTAL_ALL_TURNS
+                    ? '🎉 COURSE 03 全10話コンプリート！'
+                    : `全10話の発話練習：${practicedIds.length} / ${TOTAL_ALL_TURNS} ターン`}
                 </span>
               )}
 
               <button
                 type="button"
-                onClick={navigateToCourse04}
+                onClick={() => navigateToCourse04()}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#0284c7] bg-[#e0f2fe] hover:bg-[#bae6fd] px-4 py-2.5 text-xs font-black text-[#0369a1] cursor-pointer"
               >
                 <Link2 className="w-3.5 h-3.5" />

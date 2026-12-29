@@ -43,7 +43,7 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "korean": "드시고 가실 건가요?",
         "kana": "トゥシゴ ガシル ッコンガヨ？",
         "meaningJa": "店内でお召し上がりですか？",
-        "posAndRule": "定番接客句 · 韓国カフェで必ず聞かれる一言",
+        "posAndRule": "定番接客句 · 韓国カフェでよく聞かれる一言",
         "audioSrc": "/audio/step-voca-ko/trv-ep01-v03.mp3",
         "episodeLineKo": "네! 드시고 가실 건가요?",
         "episodeLineJa": "はい！店内でお召し上がりですか？",
@@ -57,7 +57,7 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "posAndRule": "名詞 · センイルカフェ特典",
         "audioSrc": "/audio/step-voca-ko/trv-ep01-v04.mp3",
         "episodeLineKo": "네, 먹고 갈게요. 생일 컵홀더도 있어요?",
-        "episodeLineJa": "はい、飲んでいきます。誕生日カップホルダーもありますか？",
+        "episodeLineJa": "はい、店内でいただきます。誕生日カップホルダーもありますか？",
         "episodeAudioSrc": "/audio/roleplay-ko/seongsu-ep01-t04-female.mp3"
       },
       {
@@ -352,19 +352,19 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "meaningJa": "キムチチゲ",
         "posAndRule": "名詞 · 焼肉のお供の定番",
         "audioSrc": "/audio/step-voca-ko/trv-ep05-v04.mp3",
-        "episodeLineKo": "네! 김치찌개는 안 필요하세요?",
-        "episodeLineJa": "はい！キムチチゲはいりませんか？",
+        "episodeLineKo": "네! 김치찌개도 드릴까요?",
+        "episodeLineJa": "はい！キムチチゲもお持ちしましょうか？",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep05-t05-female.mp3"
       },
       {
         "id": "trv-ep05-v05",
-        "korean": "공기밥",
-        "kana": "コンギパプ",
+        "korean": "공깃밥",
+        "kana": "コンギッパプ",
         "meaningJa": "白ご飯（食堂）",
         "posAndRule": "名詞 · 食堂でご飯を頼むときの定番語",
         "audioSrc": "/audio/step-voca-ko/trv-ep05-v05.mp3",
-        "episodeLineKo": "네, 하나 주세요! 공기밥도 두 개 주세요.",
-        "episodeLineJa": "はい、1つください！ご飯も2つください。",
+        "episodeLineKo": "네, 하나 주세요! 공깃밥도 두 개 추가해 주세요.",
+        "episodeLineJa": "はい、1つください！ご飯も2つ追加してください。",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep05-t06-female.mp3"
       },
       {
@@ -374,8 +374,8 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "meaningJa": "サンチュ",
         "posAndRule": "名詞 · お肉を包む葉野菜",
         "audioSrc": "/audio/step-voca-ko/trv-ep05-v06.mp3",
-        "episodeLineKo": "저기요, 상추 좀 더 주세요!",
-        "episodeLineJa": "すみません、サンチュをもう少しください！",
+        "episodeLineKo": "저기요, 상추 좀 더 가져다주세요!",
+        "episodeLineJa": "すみません、サンチュをもう少し持ってきてください！",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep05-t08-female.mp3"
       }
     ]
@@ -404,8 +404,8 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "meaningJa": "グッズ",
         "posAndRule": "名詞 · コンサート公式グッズ",
         "audioSrc": "/audio/step-voca-ko/trv-ep06-v02.mp3",
-        "episodeLineKo": "네, 여기 있어요! 굿즈 어디예요?",
-        "episodeLineJa": "はい、こちらです！グッズ売り場はどこですか？",
+        "episodeLineKo": "네, 여기 있어요! 여기가 굿즈 줄이에요?",
+        "episodeLineJa": "はい、こちらです！ここがグッズの列ですか？",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep06-t02-female.mp3"
       },
       {
@@ -415,8 +415,8 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "meaningJa": "列に並ぶ",
         "posAndRule": "動詞句 · 줄 서 있어요(並んでいます)",
         "audioSrc": "/audio/step-voca-ko/trv-ep06-v03.mp3",
-        "episodeLineKo": "저쪽 오른쪽 부스에 줄 서 있어요.",
-        "episodeLineJa": "あちらの右側のブースに列ができています。",
+        "episodeLineKo": "네, 다들 굿즈 사려고 줄 서 있어요.",
+        "episodeLineJa": "はい、皆さんグッズを買おうと並んでいます。",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep06-t03-male.mp3"
       },
       {
@@ -613,9 +613,9 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "korean": "어디로",
         "kana": "オディロ",
         "meaningJa": "どちらへ",
-        "posAndRule": "疑問詞＋助詞 · 어디로 가드릴까요?(どちらまで参りましょうか？)",
+        "posAndRule": "疑問詞＋助詞 · 어디로 가 드릴까요?(どちらまで参りましょうか？)",
         "audioSrc": "/audio/step-voca-ko/trv-ep09-v01.mp3",
-        "episodeLineKo": "안녕하세요! 어디로 가드릴까요?",
+        "episodeLineKo": "안녕하세요! 어디로 가 드릴까요?",
         "episodeLineJa": "こんにちは！どちらまで参りましょうか？",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep09-t01-male.mp3"
       },
@@ -671,7 +671,7 @@ export const TRAVEL_ROLEPLAY_VOCA_PACKS: TravelEpisodeVocaPack[] = [
         "posAndRule": "名詞 · 여기 카드요(はい、カードです)",
         "audioSrc": "/audio/step-voca-ko/trv-ep09-v06.mp3",
         "episodeLineKo": "네, 여기 카드요. 감사합니다.",
-        "episodeLineJa": "はい、カードお願いします。ありがとうございます。",
+        "episodeLineJa": "はい、こちらがカードです。ありがとうございます。",
         "episodeAudioSrc": "/audio/roleplay-ko/travel-ep09-t08-female.mp3"
       }
     ]

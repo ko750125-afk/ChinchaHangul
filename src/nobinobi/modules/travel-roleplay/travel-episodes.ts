@@ -73,7 +73,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "korean": "어서 오세요! 주문하시겠어요?",
         "kana": "オソ オセヨ！ チュムナシゲッソヨ？",
         "japanese": "いらっしゃいませ！ご注文なさいますか？",
-        "tipJa": "韓国のカフェ・お店で100%最初に聞かれる定番フレーズです。",
+        "tipJa": "カフェで注文を受けるときの定番フレーズです。",
         "audioFemale": "/audio/roleplay-ko/seongsu-ep01-t01-female.mp3",
         "audioMale": "/audio/roleplay-ko/seongsu-ep01-t01-male.mp3"
       },
@@ -108,7 +108,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "speakerJa": "旅行客（あなた）",
         "korean": "네, 먹고 갈게요. 생일 컵홀더도 있어요?",
         "kana": "ネ、モッコ ガルッケヨ。センイル コプホルドド イッソヨ？",
-        "japanese": "はい、飲んでいきます。誕生日カップホルダーもありますか？",
+        "japanese": "はい、店内でいただきます。誕生日カップホルダーもありますか？",
         "tipJa": "「〜도 있어요?（〜もありますか？）」は特典・在庫確認に万能です！",
         "audioFemale": "/audio/roleplay-ko/seongsu-ep01-t04-female.mp3",
         "audioMale": "/audio/roleplay-ko/seongsu-ep01-t04-male.mp3"
@@ -166,7 +166,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "speakerJa": "旅行客（あなた）",
         "korean": "네, 여기 카드요! 감사합니다.",
         "kana": "ネ、ヨギ カドゥヨ！ カムサハムニダ。",
-        "japanese": "はい、カードお願いします！ありがとうございます。",
+        "japanese": "はい、こちらがカードです！ありがとうございます。",
         "tipJa": "カードを差し出しながら「여기 카드요!」と明るく言えば完璧です。",
         "audioFemale": "/audio/roleplay-ko/seongsu-ep01-t08-female.mp3",
         "audioMale": "/audio/roleplay-ko/seongsu-ep01-t08-male.mp3"
@@ -378,10 +378,10 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 3,
         "role": "clerk",
         "speakerJa": "フロントスタッフ",
-        "korean": "감사합니다. 이박 맞으세요?",
+        "korean": "감사합니다. 이 박 맞으세요?",
         "kana": "カムサハムニダ。イバク マジュセヨ？",
         "japanese": "ありがとうございます。2泊でお間違いないですか？",
-        "tipJa": "泊数は漢数詞＋「박（泊）」。1泊＝일박、2泊＝이박、3泊＝삼박。",
+        "tipJa": "泊数は漢数詞＋「박（泊）」。1泊＝일 박、2泊＝이 박、3泊＝삼 박。",
         "audioFemale": "/audio/roleplay-ko/travel-ep03-t03-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep03-t03-male.mp3"
       },
@@ -496,7 +496,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "korean": "안녕하세요! 찾으시는 거 있어요?",
         "kana": "アンニョンハセヨ！ チャジュシヌン ゴ イッソヨ？",
         "japanese": "こんにちは！お探しのものはありますか？",
-        "tipJa": "コスメショップや服屋で必ずかけられる声かけです。",
+        "tipJa": "コスメショップや服屋でよく耳にする表現です。",
         "audioFemale": "/audio/roleplay-ko/travel-ep04-t01-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep04-t01-male.mp3"
       },
@@ -578,7 +578,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "korean": "여권 있으세요? 면세 돼요.",
         "kana": "ヨクォン イッスセヨ？ ミョンセ ドェヨ。",
         "japanese": "パスポートはお持ちですか？免税できますよ。",
-        "tipJa": "オリーブヤングは1万5千ウォン以上でパスポート提示すればレジで即時免税！",
+        "tipJa": "「면세 돼요?（免税できますか？）」とレジで確認してみましょう。",
         "audioFemale": "/audio/roleplay-ko/travel-ep04-t07-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep04-t07-male.mp3"
       },
@@ -589,7 +589,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "speakerJa": "旅行客（あなた）",
         "korean": "네, 여기 여권하고 카드요!",
         "kana": "ネ、ヨギ ヨクォナゴ カドゥヨ！",
-        "japanese": "はい、パスポートとカードお願いします！",
+        "japanese": "はい、こちらがパスポートとカードです！",
         "tipJa": "「A하고 B요!（AとBです！）」で2つ一緒に渡せます。",
         "audioFemale": "/audio/roleplay-ko/travel-ep04-t08-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep04-t08-male.mp3"
@@ -600,7 +600,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "badge": "即時免税",
         "termKo": "즉시 환급 (면세)",
         "kana": "チュクシ ファングプ (ミョンセ)",
-        "descJa": "オリーブヤングではパスポート原本をレジで出せば、その場で税金分が引かれた金額で決済できます。"
+        "descJa": "即時免税の対象かどうかは、会計前にお店で確認しましょう。"
       },
       {
         "badge": "K-コスメ語彙",
@@ -680,9 +680,9 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 5,
         "role": "clerk",
         "speakerJa": "食堂のおばちゃん",
-        "korean": "네! 김치찌개는 안 필요하세요?",
-        "kana": "ネ！ キムチチゲヌン アン ピリョハセヨ？",
-        "japanese": "はい！キムチチゲはいりませんか？",
+        "korean": "네! 김치찌개도 드릴까요?",
+        "kana": "ネ！ キムチチゲド トゥリルッカヨ？",
+        "japanese": "はい！キムチチゲもお持ちしましょうか？",
         "tipJa": "韓国の焼肉屋さんではチゲやご飯を一緒に頼むのが定番です。",
         "audioFemale": "/audio/roleplay-ko/travel-ep05-t05-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep05-t05-male.mp3"
@@ -692,10 +692,10 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 6,
         "role": "customer",
         "speakerJa": "旅行客（あなた）",
-        "korean": "네, 하나 주세요! 공기밥도 두 개 주세요.",
-        "kana": "ネ、ハナ ジュセヨ！ コンギパプト トゥ ゲ ジュセヨ。",
-        "japanese": "はい、1つください！ご飯も2つください。",
-        "tipJa": "食堂で白ご飯を頼むときは「공기밥（コンギパプ）」と言います！",
+        "korean": "네, 하나 주세요! 공깃밥도 두 개 추가해 주세요.",
+        "kana": "ネ、ハナ ジュセヨ！ コンギッパプット トゥ ゲ チュガヘ ジュセヨ。",
+        "japanese": "はい、1つください！ご飯も2つ追加してください。",
+        "tipJa": "食堂で白ご飯を頼むときは「공깃밥（コンギッパプ）」と言います！",
         "audioFemale": "/audio/roleplay-ko/travel-ep05-t06-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep05-t06-male.mp3",
         "bridge": {
@@ -721,9 +721,9 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 8,
         "role": "customer",
         "speakerJa": "旅行客（あなた）",
-        "korean": "저기요, 상추 좀 더 주세요!",
-        "kana": "チョギヨ、サンチュ チョム ト ジュセヨ！",
-        "japanese": "すみません、サンチュをもう少しください！",
+        "korean": "저기요, 상추 좀 더 가져다주세요!",
+        "kana": "チョギヨ、サンチュ チョム ト カジョダジュセヨ！",
+        "japanese": "すみません、サンチュをもう少し持ってきてください！",
         "tipJa": "おかわりは「〜 좀 더 주세요（〜もう少しください）」で何でも通じます！",
         "audioFemale": "/audio/roleplay-ko/travel-ep05-t08-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep05-t08-male.mp3",
@@ -745,7 +745,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "badge": "おかわり無料",
         "termKo": "반찬 · 상추 리필",
         "kana": "パンチャン · サンチュ リピル",
-        "descJa": "韓国食堂のおかず（반찬）やサンチュはおかわり無料。「〜 좀 더 주세요」で気軽に頼めます。"
+        "descJa": "おかず（반찬）やサンチュのおかわりが無料かどうかはお店によります。「〜 좀 더 주세요」で気軽に頼めます。"
       }
     ]
   },
@@ -783,9 +783,9 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 2,
         "role": "customer",
         "speakerJa": "旅行客（あなた）",
-        "korean": "네, 여기 있어요! 굿즈 어디예요?",
-        "kana": "ネ、ヨギ イッソヨ！ クッチュ オディイェヨ？",
-        "japanese": "はい、こちらです！グッズ売り場はどこですか？",
+        "korean": "네, 여기 있어요! 여기가 굿즈 줄이에요?",
+        "kana": "ネ、ヨギ イッソヨ！ ヨギガ クッチュ チュリエヨ？",
+        "japanese": "はい、こちらです！ここがグッズの列ですか？",
         "tipJa": "コンサートグッズは韓国でも「굿즈（クッチュ）」または「MD」と言います。",
         "audioFemale": "/audio/roleplay-ko/travel-ep06-t02-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep06-t02-male.mp3"
@@ -795,9 +795,9 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 3,
         "role": "clerk",
         "speakerJa": "会場スタッフ",
-        "korean": "저쪽 오른쪽 부스에 줄 서 있어요.",
-        "kana": "チョッチョク オルンッチョク ブスエ チュル ソ イッソヨ。",
-        "japanese": "あちらの右側のブースに列ができています。",
+        "korean": "네, 다들 굿즈 사려고 줄 서 있어요.",
+        "kana": "ネ、タドゥル クッチュ サリョゴ チュル ソ イッソヨ。",
+        "japanese": "はい、皆さんグッズを買おうと並んでいます。",
         "tipJa": "「줄 서 있어요（列に並んでいる状態だ）」は結果の継続を表す「〜아/어 있어요」！",
         "audioFemale": "/audio/roleplay-ko/travel-ep06-t03-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep06-t03-male.mp3",
@@ -867,7 +867,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "speakerJa": "旅行客（あなた）",
         "korean": "네, 여기 카드요! 감사합니다.",
         "kana": "ネ、ヨギ カドゥヨ！ カムサハムニダ。",
-        "japanese": "はい、カードお願いします！ありがとうございます。",
+        "japanese": "はい、こちらがカードです！ありがとうございます。",
         "tipJa": "韓国のコンサート会場のグッズブースはカード決済が基本です。",
         "audioFemale": "/audio/roleplay-ko/travel-ep06-t08-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep06-t08-male.mp3"
@@ -1115,7 +1115,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "role": "customer",
         "speakerJa": "旅行客（あなた）",
         "korean": "우와, 진짜 맛있어요! 얼마예요?",
-        "kana": "ウワ、チンチャ マシッソヨ！ オルマイェヨ？",
+        "kana": "ウワ、チンチャ マシッソヨ！ オルマエヨ？",
         "japanese": "うわあ、本当に美味しいです！いくらですか？",
         "tipJa": "「진짜 맛있어요!（本当に美味しい！）」と伝えると屋台のおばちゃんも大喜び！",
         "audioFemale": "/audio/roleplay-ko/travel-ep08-t06-female.mp3",
@@ -1183,10 +1183,10 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "order": 1,
         "role": "clerk",
         "speakerJa": "タクシー運転手",
-        "korean": "안녕하세요! 어디로 가드릴까요?",
+        "korean": "안녕하세요! 어디로 가 드릴까요?",
         "kana": "アンニョンハセヨ！ オディロ カドゥリルッカヨ？",
         "japanese": "こんにちは！どちらまで参りましょうか？",
-        "tipJa": "韓国のタクシーに乗ると運転手さんが必ず聞く定番の第1声です。",
+        "tipJa": "韓国のタクシーに乗ると運転手さんがよく使う定番の第1声です。",
         "audioFemale": "/audio/roleplay-ko/travel-ep09-t01-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep09-t01-male.mp3"
       },
@@ -1274,7 +1274,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "speakerJa": "旅行客（あなた）",
         "korean": "네, 여기 카드요. 감사합니다.",
         "kana": "ネ、ヨギ カドゥヨ。カムサハムニダ。",
-        "japanese": "はい、カードお願いします。ありがとうございます。",
+        "japanese": "はい、こちらがカードです。ありがとうございます。",
         "tipJa": "降車時はシンプルに「여기 카드요. 감사합니다.」とカードを渡せば完璧です。",
         "audioFemale": "/audio/roleplay-ko/travel-ep09-t08-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep09-t08-male.mp3"
@@ -1285,7 +1285,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "badge": "タクシー安全",
         "termKo": "카카오 T / 우버 (Uber)",
         "kana": "カカオ ティー / ウーバー",
-        "descJa": "ソウルでは配車アプリで目的地を事前入力しておくと、言葉が不安でも確実に到着できます。"
+        "descJa": "ソウルでは配車アプリで目的地を事前入力しておくと、行き先を伝えやすくなります。"
       },
       {
         "badge": "降車フレーズ",
@@ -1373,7 +1373,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "korean": "봉투 필요하세요?",
         "kana": "ポントゥ ピリョハセヨ？",
         "japanese": "レジ袋は必要ですか？",
-        "tipJa": "韓国のお店で必ず聞かれる「봉투 필요하세요?（袋いりますか？）」！",
+        "tipJa": "韓国のお店でよく聞かれる「봉투 필요하세요?（袋いりますか？）」！",
         "audioFemale": "/audio/roleplay-ko/travel-ep10-t05-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep10-t05-male.mp3"
       },
@@ -1383,7 +1383,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "role": "customer",
         "speakerJa": "旅行客（あなた）",
         "korean": "네, 하나 주세요. 얼마예요?",
-        "kana": "ネ、ハナ ジュセヨ。オルマイェヨ？",
+        "kana": "ネ、ハナ ジュセヨ。オルマエヨ？",
         "japanese": "はい、1枚ください。いくらですか？",
         "tipJa": "袋が不要なときは「아니요, 괜찮아요（いいえ、大丈夫です）」と言えばOK。",
         "audioFemale": "/audio/roleplay-ko/travel-ep10-t06-female.mp3",
@@ -1397,7 +1397,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "korean": "만 오천 원입니다. 영수증 드릴까요?",
         "kana": "マン オチョン ウォニムニダ。ヨンスジュン ドゥリルッカヨ？",
         "japanese": "1万5千ウォンです。レシートはお渡ししましょうか？",
-        "tipJa": "韓国のお店で会計後に100%聞かれる「영수증 드릴까요?（レシートいりますか？）」。",
+        "tipJa": "韓国のお店で会計の際によく聞かれる「영수증 드릴까요?（レシートいりますか？）」。",
         "audioFemale": "/audio/roleplay-ko/travel-ep10-t07-female.mp3",
         "audioMale": "/audio/roleplay-ko/travel-ep10-t07-male.mp3"
       },
@@ -1411,12 +1411,7 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "japanese": "いいえ、大丈夫です！ありがとうございます。",
         "tipJa": "レシート不要のときは「아니요, 괜찮아요!（いいえ、大丈夫です！）」と答えるのが定番です！",
         "audioFemale": "/audio/roleplay-ko/travel-ep10-t08-female.mp3",
-        "audioMale": "/audio/roleplay-ko/travel-ep10-t08-male.mp3",
-        "bridge": {
-          "courseCode": "COURSE 04 · 07課",
-          "pattern": "~(으)려고 해요",
-          "labelJa": "意図「また来ようと思います」"
-        }
+        "audioMale": "/audio/roleplay-ko/travel-ep10-t08-male.mp3"
       }
     ],
     "mameList": [
@@ -1424,13 +1419,13 @@ export const TRAVEL_ROLEPLAY_EPISODES: TravelRoleplayEpisode[] = [
         "badge": "空港ショッピング",
         "termKo": "봉투 필요하세요?",
         "kana": "ポントゥ ピリョハセヨ",
-        "descJa": "コンビニ・免税店・マートすべてで聞かれます。「봉투（袋）」を聞き取れると一気に楽になります！"
+        "descJa": "コンビニやスーパーなどでよく聞かれます。「봉투（袋）」を聞き取れると一気に楽になります！"
       },
       {
         "badge": "帰国手続き",
         "termKo": "스마트패스 (Smart Pass)",
         "kana": "スマトゥペス",
-        "descJa": "仁川空港の顔認証アプリを事前登録しておくと、出国審査の専用レーンをスピーディに通過できます。"
+        "descJa": "仁川空港の顔認証サービスです。利用できる場所は空港の案内で確認しましょう。"
       }
     ]
   }

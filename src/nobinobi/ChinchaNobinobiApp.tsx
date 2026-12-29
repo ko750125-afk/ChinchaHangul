@@ -735,7 +735,16 @@ export function ChinchaNobinobiApp() {
                 initialTrack={vocaInitialTrack}
                 initialBasicTopicId={vocaBasicTopicId}
                 initialLinkedStep={vocaLinkedStep}
-                onEnterLinkedStep={(step) => enterModule(step)}
+                initialLinkedSetIndex={vocaLinkedStep === 'travel-roleplay' ? travelEpIdx : 0}
+                onEnterLinkedStep={(step, index) => {
+                  if (step === 'travel-roleplay') {
+                    const item = getCourseMeta(step).sections
+                      .flatMap((section) => section.items)
+                      .find((entry) => entry.id === 'trv-ep' + String(index + 1).padStart(2, '0'))
+                    if (item) return selectCourseLesson(step, item)
+                  }
+                  enterModule(step)
+                }}
                 onTrackStateChange={(track, step, basicTopicId) => {
                   setVocaInitialTrack(track)
                   setVocaLinkedStep(step)
@@ -764,6 +773,12 @@ export function ChinchaNobinobiApp() {
               <TravelRoleplayWorkspace
                 key={`trv-${sidebarNavSeq}`}
                 activeEpisodeIndex={travelEpIdx}
+                onOpenGrammar={(lesson) => {
+                  const item = getCourseMeta('grammar-scene').sections
+                    .flatMap((section) => section.items)
+                    .find((entry) => entry.id === 'grm-' + String(lesson).padStart(2, '0'))
+                  if (item) selectCourseLesson('grammar-scene', item)
+                }}
                 onChangeEpisodeIndex={(idx) => {
                   setTravelEpIdx(idx)
                   const meta = getCourseMeta('travel-roleplay')

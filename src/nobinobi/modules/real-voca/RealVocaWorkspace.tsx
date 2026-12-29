@@ -28,7 +28,8 @@ export interface RealVocaWorkspaceProps {
   initialTrack?: 'basic' | 'step-linked'
   initialBasicTopicId?: string
   initialLinkedStep?: LinkedStepKey
-  onEnterLinkedStep?: (step: LinkedStepKey) => void
+  initialLinkedSetIndex?: number
+  onEnterLinkedStep?: (step: LinkedStepKey, index: number) => void
   onTrackStateChange?: (
     track: 'basic' | 'step-linked',
     step: LinkedStepKey,
@@ -89,6 +90,7 @@ export function RealVocaWorkspace({
   initialTrack = 'basic',
   initialBasicTopicId = 'mart-fruits',
   initialLinkedStep = 'ani-drama',
+  initialLinkedSetIndex = 0,
   onEnterLinkedStep,
   onTrackStateChange,
 }: RealVocaWorkspaceProps) {
@@ -137,7 +139,7 @@ export function RealVocaWorkspace({
     const matched = STEP_LINKED_PREVIEW_SETS.filter((s) => s.stepKey === linkedStep)
     return matched.length > 0 ? matched : [STEP_LINKED_PREVIEW_SETS[0]]
   }, [linkedStep])
-  const [selectedLinkedSetIdx, setSelectedLinkedSetIdx] = useState(0)
+  const [selectedLinkedSetIdx, setSelectedLinkedSetIdx] = useState(initialLinkedSetIndex)
   const safeLinkedSetIdx =
     selectedLinkedSetIdx < setsForCurrentStep.length ? selectedLinkedSetIdx : 0
   const currentLinkedSet = setsForCurrentStep[safeLinkedSetIdx] ?? setsForCurrentStep[0]
@@ -361,7 +363,7 @@ export function RealVocaWorkspace({
                   vocaTrack === 'step-linked' ? 'text-blue-100' : 'text-[#64748b]'
                 }`}
               >
-                本編エピソードの全セリフ登場語彙を16語ずつ事前に完全予習
+                エピソードごとに会話で使う単語やフレーズを予習
               </div>
             </div>
           </button>
@@ -872,7 +874,7 @@ export function RealVocaWorkspace({
               {onEnterLinkedStep && (
                 <button
                   type="button"
-                  onClick={() => onEnterLinkedStep(currentLinkedSet.stepKey)}
+                  onClick={() => onEnterLinkedStep(currentLinkedSet.stepKey, safeLinkedSetIdx)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#245e57] hover:bg-[#174a43] px-4 py-2 text-xs sm:text-sm font-black text-white shadow-xs cursor-pointer"
                 >
                   <span>予習完了！本編へ進む</span>

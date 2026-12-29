@@ -1,4 +1,4 @@
-import { checkAsset,checkInstall,installAsset } from './asset-budget.mjs'
+import { checkAsset,checkInstall,installAsset,streamedEpisode } from './asset-budget.mjs'
 import clips from './motion-clips.json' with {type:'json'}
 import { courseKey } from '../src/shared/audio/course-key.ts'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -19,6 +19,7 @@ const core=[]
 let voiceBytes=0,initialBytes=0,initialFiles=0
 for(const p of paths){
   const id='/'+relative('dist',p).split(sep).join('/')
+  if(streamedEpisode(id)) continue
   const data=readFileSync(p)
   checkAsset(id,data.length)
   assets[id]=createHash('sha256').update(data).digest('hex').slice(0,20)
