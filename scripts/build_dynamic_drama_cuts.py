@@ -538,7 +538,9 @@ def render_animated_cuts_mp4(cut_specs: list[tuple[Path, int]], mix_wav: Path, o
     with TemporaryDirectory(prefix="dyn-cuts-") as tmpd:
         tmp = Path(tmpd)
         seg_files = []
-        for idx, (img_path, n_frames) in enumerate(cut_specs):
+        from drama_shots import reviewed_shot
+        for idx, (_, n_frames) in enumerate(cut_specs):
+            img_path, crop = reviewed_shot(cut_specs, idx)
             seg_mp4 = tmp / f"seg-{idx:02d}.mp4"
             # Supersample to 2560x1440 before zoompan to prevent 1px integer rounding jitter!
             mode = idx % 3
@@ -564,7 +566,7 @@ def render_animated_cuts_mp4(cut_specs: list[tuple[Path, int]], mix_wav: Path, o
                 [
                     "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
                     "-loop", "1", "-i", str(img_path),
-                    "-vf", f"{zp},setsar=1",
+                    "-vf", f"{crop}{zp},setsar=1",
                     "-frames:v", str(n_frames),
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
                     str(seg_mp4),
@@ -581,7 +583,7 @@ def render_animated_cuts_mp4(cut_specs: list[tuple[Path, int]], mix_wav: Path, o
                 "-i", str(mix_wav),
                 "-map", "0:v", "-map", "1:a",
                 "-c:v", "copy",
-                "-c:a", "aac", "-b:a", "160k",
+                *(["-c:a", "copy"] if mix_wav.suffix == ".mp4" else ["-c:a", "aac", "-b:a", "160k"]),
                 "-t", f"{total_dur:.2f}",
                 "-movflags", "+faststart",
                 str(out_mp4),
